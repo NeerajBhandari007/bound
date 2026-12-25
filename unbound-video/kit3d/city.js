@@ -1,0 +1,31 @@
+// THE CITY BEHIND A PLACE (owner 2026-12-20: "at the end of the house the background looks like a wall"): the ground of an outdoor place ended at its edge and the sky had only a flat band there.
+// Real house rows with windows, doors, trees and a pavement stand all round the place, a taller row behind them. Nobody can walk there, nothing there throws a shadow into the place.
+//   outdoor({ ..., city: true })   or   city: { gap: 3, y: (x, z) => ground height, skip: ['left' | 'right' | 'back' | 'front'], back: z, more: [{ at: [x, z], w, h, d, ry }] }      gap = pavement between the edge of the place and the houses
+//   a street that passes a car (outdoor `passing`): part 'sides' travels with the street and repeats with it, part 'ends' stands still far ahead and behind, where the road runs out
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+export function city(k, R, time, o, { rep, slab, glow }, part = 'all', P = 0) {
+  const { THREE, M, box, cyl, ball, plane } = k, night = time === 'night', dark = time !== 'day', gap = o.gap != null ? o.gap : 3, Y = o.y || (() => 0), skip = o.skip || [], r = rnd(o.seed || 23);
+  const far = new THREE.Color(night ? '#2c2f5c' : dark ? '#7a8aa0' : '#b9c3d8'), away = (c, u) => '#' + new THREE.Color(c).lerp(far, u).getHexString();      // the further away, the more it takes the colour of the sky
+  const WALL = ['#c4503a', '#f2e2b8', '#e07838', '#4f8fd0', '#f0d8a8', '#e8b440', '#6aa458', '#d8a070'], DOOR = ['#5d4a52', '#3f7a68', '#7a3f48', '#2f5f8a'];
+  const brick = {}, skin = (c, w, h) => { const t = brick[c] || (brick[c] = k.tex(256, 256, (g, s) => { g.fillStyle = c; g.fillRect(0, 0, s, s); g.fillStyle = 'rgba(50,25,35,0.14)'; for (let y = 0; y < s; y += 12) { g.fillRect(0, y, s, 1.5); for (let x = (y / 12 % 2) * 14; x < s; x += 28) g.fillRect(x, y, 1.5, 12); } })); return M('#ffffff', { map: rep(t, w / 3, h / 3) }); };
+  // one house: at = the middle of its front, ry = where the front looks. u = how far away it looks
+  const house = (x, z, w, h, d, ry, u, n, plain) => { const g = new THREE.Group(), put = m => { m.removeFromParent(); g.add(m); return m; }, c = away(WALL[n % WALL.length], u), trim = away('#ece2d4', u), fl = Math.max(2, Math.round(h / 3.1)), cols = Math.max(3, Math.round(w / 2.7)), fh = h / fl, cw = w / cols, y0 = Y(x, z), dc = plain ? -1 : Math.floor(cols / 2);
+    put(box(w, h + 5, d, n % 3 === 1 ? M(c) : skin(c, w, h), 0, h / 2 - 2.5, -d / 2)); put(box(w + 0.5, 0.35, d + 0.5, trim, 0, h + 0.1, -d / 2)); if (n % 2) put(box(1.0, 1.5, 1.0, away('#a8655a', u), w * 0.28, h + 0.9, -d * 0.5)); if (n % 3 === 2) { put(cyl(0.9, 0.9, 1.5, away('#7c6a72', u), -w * 0.22, h + 1.4, -d * 0.5)); put(cyl(0.1, 1.0, 0.5, away('#5d5068', u), -w * 0.22, h + 2.4, -d * 0.5)); }
+    for (let i = 0; i < fl; i++) { if (i) put(box(w + 0.1, 0.14, 0.12, trim, 0, i * fh + 0.02, 0.05)); for (let j = 0; j < cols; j++) { if (!i && j === dc) continue; const X = -w / 2 + (j + 0.5) * cw, y = i * fh + fh * 0.56, ww = Math.min(1.35, cw * 0.56), wh = fh * 0.52, on = r() < (night ? 0.4 : 0.3), pane = !dark ? (i + j + n) % 3 ? '#b7d0dd' : '#c6dbe4' : on ? '#ffd792' : night ? '#39406a' : '#6a6a94';
+      put(box(ww + 0.2, wh + 0.2, 0.08, trim, X, y, 0.04)); put(plane(ww, wh, glow(dark && on ? pane : away(pane, u * 0.6)), X, y, 0.09)); put(box(0.06, wh, 0.05, trim, X, y, 0.1)); if (!u) put(box(ww, 0.06, 0.05, trim, X, y + wh * 0.14, 0.1)); } }
+    if (!plain) { const X = -w / 2 + (dc + 0.5) * cw, a = DOOR[n % 4]; put(box(2.3, 2.6, 0.14, trim, X, 1.3, 0.05)); put(box(1.8, 2.3, 0.08, a, X, 1.15, 0.12)); put(box(3.0, 0.18, 1.1, n % 2 ? a : trim, X, 2.8, 0.5)); }
+    g.position.set(x, y0, z); g.rotation.y = ry; k.add(g, false); };
+  const tree = (x, z, n) => { const y = Y(x, z), c = n % 2 ? '#5c8a58' : '#6f9a5e', s = 0.9 + (n % 3) * 0.14; cyl(0.13, 0.18, 2.4, '#6b4a3e', x, y + 1.2, z); for (const [a, b, q, e] of [[0, 3.3, 0, 1.25], [0.75, 2.9, 0.3, 0.85], [-0.75, 3.0, -0.2, 0.9], [0.1, 4.1, 0.1, 0.85]]) ball(e * s, c, x + a, y + b, z + q); };
+  // a row along one side: from a to b, houses shoulder to shoulder, heights that go up and down
+  const row = (side, line, a, b, hs, u, trees) => { let p = a, n = Math.floor(r() * 8); while (p < b - 1) { let w = 10 + Math.floor(r() * 5); if (b - p - w < 7) w = b - p; const q = p + w / 2, h = hs[0] + r() * (hs[1] - hs[0]), v = side === 'back' || side === 'front', ry = { back: 0, front: Math.PI, left: Math.PI / 2, right: -Math.PI / 2 }[side]; n += 1 + Math.floor(r() * 2);
+      house(v ? q : line, v ? line : q, w + 0.02, h, 7, ry, u, n, u > 0.2); if (trees && gap > 2 && n % 3 !== 0) { const s = side === 'back' || side === 'left' ? 1.5 : -1.5; v ? tree(p + w * 0.2, line + s, n) : tree(line + s, p + w * 0.2, n); } p += w; } };
+  const g = k.furniture(part === 'ends' ? 'cityEnds' : 'city', { block: false, occlude: false, pad: 0 }, () => {
+    if (part === 'sides') { for (const [n, l, s] of [['left', R.xL - gap, -1], ['right', R.xR + gap, 1]]) { row(n, l, R.zB, R.zB + P, [9, 14], 0.12, true); row(n, l + s * 14, R.zB, R.zB + P, [16, 23], 0.42, false); } return; }
+    if (part === 'ends') { R = { ...R, zB: R.zB - P + 4, zF: R.zF + P - 4 }; }
+    const x0 = R.xL - gap, x1 = R.xR + gap, z0 = o.back != null ? o.back : R.zB - gap, z1 = R.zF + gap, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    if (gap > 0 && !o.y) { const m = plane(x1 - x0, z1 - z0, M('#ffffff', { map: rep(slab, (x1 - x0) / 3.2, (z1 - z0) / 3.2) }), cx, -0.012, cz, 0, -Math.PI / 2); m.userData.noLine = true; }
+    const S = { left: ['left', x0, z0 - 7, z1 + 7], right: ['right', x1, z0 - 7, z1 + 7], back: ['back', z0, x0, x1], front: ['front', z1, x0, x1] };
+    for (const [n, s] of Object.entries(S)) { if (skip.includes(n) || part === 'ends' && (n === 'left' || n === 'right')) continue; row(...s, [8, 13], 0.12, true); const out = n === 'back' || n === 'left' ? -14 : 14; row(s[0], s[1] + out, s[2] - 6, s[3] + 6, [15, 23], 0.42, false); }
+    for (const [i, v] of (o.more || []).entries()) house(v.at[0], v.at[1], v.w || 11, v.h || 9, v.d || 7, (v.ry || 0) * Math.PI / 180, 0.06, v.n != null ? v.n : i + 2, false); });
+  g.traverse(m => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } }); return g;
+}

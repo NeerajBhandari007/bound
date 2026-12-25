@@ -1,0 +1,5 @@
+# a car's side mirror held on with silver tape, 24 cm wide; front = -y
+shell = box(0.22,0.09,0.14,at=(0,0,0.07)) | bevel(all,0.03) | mat("shell",color=(0.36,0.62,0.66),roughness=0.6)
+glass = box(0.18,0.01,0.10,at=(0,-0.043,0.07)) | mat("glass",color=(0.78,0.86,0.95),roughness=0.2)
+tape = box(0.05,0.10,0.15,at=(0.08,0,0.07)) | bevel(all,0.02) | mat("tape",color=(0.78,0.79,0.84))
+arm = box(0.10,0.04,0.04,at=(0.14,0,0.05)) | mat("arm",color=(0.25,0.24,0.30))

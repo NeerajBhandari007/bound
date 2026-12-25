@@ -1,0 +1,5 @@
+# an anaesthetic face mask: clear cup with a soft blue rim, elbow and hose; opening towards -y, 14 cm
+cup = cone(0.058,0.016,0.062,segs=36) | scale(0.92,1.15,1) | rot(-90,0,0) | move(0,0.031,0.075) | mat("clear",color=(0.72,0.90,0.94),alpha=0.5,roughness=0.2)
+rim = torus(0.059,0.010,segs=36,rings=12) | scale(0.92,1.15,1) | rot(90,0,0) | move(0,-0.002,0.075) | mat("rim",color=(0.30,0.60,0.80),roughness=0.6)
+neck = cyl(0.015,0.030,segs=24,axis=y,at=(0,0.078,0.075)) | mat("neck",color=(0.90,0.93,0.95))
+hose = tube([(0,0.092,0.075),(0.0,0.125,0.082),(0.015,0.150,0.115),(0.03,0.160,0.165)],r=0.011) | mat("hose",color=(0.46,0.76,0.72))

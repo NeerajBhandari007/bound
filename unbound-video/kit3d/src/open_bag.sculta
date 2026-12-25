@@ -1,0 +1,10 @@
+# Ivy's black bag, zip open, seen from the front: folded clothes, toothbrush, 52 cm wide
+shell_ = box(0.52,0.27,0.25,at=(0,0,0.125)) | bevel(vertical,0.07,segs=4) | shell(0.012,open_top=true) | mat("bag",color=(0.15,0.14,0.18),roughness=0.8)
+trim = add([box(0.40,0.012,0.016,at=(0,-0.141,0.246)),box(0.40,0.012,0.016,at=(0,0.141,0.246)),box(0.040,0.006,0.20,at=(-0.13,-0.138,0.11)),box(0.040,0.006,0.20,at=(0.13,-0.138,0.11))]) | mat("strap",color=(0.36,0.34,0.42))
+lid = box(0.44,0.02,0.20,at=(0,0.180,0.335),rot=(-25,0,0)) | bevel(vertical,0.004) | mat("bag2",color=(0.15,0.14,0.18))
+c1 = cyl(0.045,0.21,segs=20,axis=y,at=(-0.16,0,0.225)) | mat("c1",color=(0.78,0.30,0.32),roughness=0.95)
+c2 = cyl(0.047,0.21,segs=20,axis=y,at=(-0.058,0,0.23)) | mat("c2",color=(0.52,0.50,0.62),roughness=0.95)
+c3 = cyl(0.045,0.21,segs=20,axis=y,at=(0.045,0,0.225)) | mat("c3",color=(0.90,0.86,0.78),roughness=0.95)
+c4 = box(0.10,0.20,0.05,at=(0.155,0,0.225)) | bevel(all,0.012,segs=2) | mat("c4",color=(0.36,0.52,0.66),roughness=0.95)
+brush = box(0.011,0.15,0.008,at=(0.155,-0.01,0.262),rot=(0,0,12)) | mat("brush",color=(0.95,0.62,0.30))
+bristle = box(0.012,0.026,0.016,at=(0.170,-0.072,0.270),rot=(0,0,12)) | mat("bristle",color=(0.96,0.97,0.98))

@@ -1,0 +1,2 @@
+// HAZE OFF (owner 2026-12-20, villain video: "yes turn the haze off"): episode style { "haze": false } = the same drawing without the two veils over the picture and without the depth haze. The house look keeps its haze everywhere else.
+export function hazeOff(st) { st.scene.fog = null; for (const m of Object.values(st.finisher.p)) { const u = m && m.uniforms || {}; if (u.hz) u.hz.value = 0; if (u.vc) u.vc.value.forEach(v => { v.w = 0; }); } }

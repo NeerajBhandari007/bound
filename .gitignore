@@ -1,0 +1,68 @@
+# ---- secrets (never push) ----
+.env
+**/.env
+!**/.env.example
+.claude/settings.local.json
+*.pem
+*.key
+cookies*.txt
+
+# ---- installed packages: get them back with npm i / pip install -r requirements.txt ----
+**/node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- big downloads: Blender portable etc. (fetch again when needed) ----
+unbound-video/_dl/
+
+# ---- research copies and old backups ----
+.playwright-mcp/
+_archive/
+reference/
+unbound-video/_archive/
+
+# ---- renders, test copies and backups (rebuilt by the tools) ----
+unbound-video/build/
+unbound-video/episodes/*/build/
+unbound-video/episodes/*/final/
+unbound-video/episodes/*/audio/
+
+# ---- videos and sound renders: too big for GitHub (100 MB limit) ----
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+
+# ---- system junk ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.log
+!**/phase.log
+
+# ---- left out of this copy (see README.md) ----
+unbound-video/assets/voice_cache/
+unbound-video/assets/library/rooms/*.jpg
+unbound-video/assets/library/rooms/*.png
+unbound-video/kit3d/bin/rhubarb/
+unbound-video/kit3d/data/sozai/
+node_modules
+
+# ---- not part of the builder: never push (owner 2026-12-25) ----
+unbound-video/episodes/
+unbound-video/tools/lab/*
+!unbound-video/tools/lab/n5_tl.json
+!unbound-video/tools/lab/field3_tl.json
+unbound-video/scripts/tests/questions_frozen.json
+unbound-video/tokens.target
+unbound-video/assets/.cache/
+unbound-video/references/idea-*
+unbound-video/references/month-rank-*
+unbound-video/references/series-log.md
+unbound-video/references/*-study-*
+*.pre_*
+*.bak*

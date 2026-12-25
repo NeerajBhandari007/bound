@@ -1,0 +1,5 @@
+# a tube of toothpaste, 16 cm, standing on its cap, squeezed in the middle
+tube1 = loft([(0.022,[(0.024*cos(k*pi/8),0.020*sin(k*pi/8)) for k in range(16)]),(0.07,[(0.027*cos(k*pi/8),0.013*sin(k*pi/8)) for k in range(16)]),(0.115,[(0.030*cos(k*pi/8),0.010*sin(k*pi/8)) for k in range(16)]),(0.155,[(0.033*cos(k*pi/8),0.002*sin(k*pi/8)) for k in range(16)])]) | smooth(50) | mat("white",color=(0.94,0.95,0.97),roughness=0.4)
+crimp = box(0.068,0.005,0.012,at=(0,0,0.158)) | mat("blue",color=(0.16,0.45,0.78))
+wave = box(0.046,0.030,0.020,at=(0,0,0.060)) | bevel(vertical,0.012,segs=3) | mat("blue2",color=(0.16,0.45,0.78))
+cap = cyl(0.016,0.022,segs=20,at=(0,0,0.011)) | mat("red",color=(0.86,0.25,0.24))

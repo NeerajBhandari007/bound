@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body>
+<canvas id="out" width="1920" height="1080"></canvas><script src="http://local/engine/lib/util.js"></script><script src="http://local/engine/lib/character.js"></script>
+<script type="module">
+// any room with Mike in it for size: frame 0 = its own view, 1 = from above (to check the layout). --q "room=plan/ward"
+import { openRoom } from 'http://local/kit3d/stage3d.js'; import { makeMike } from 'http://local/kit3d/mike3d.js'; import { loadMoves, frameAt, applyMove } from 'http://local/kit3d/moves.js';
+const q = new URLSearchParams(location.search), st = await openRoom(q.get('room')), mike = await makeMike(), M = await loadMoves('http://local/assets/library/moves3d/quaternius.glb', 'ual'), c = st.ROOM.camera, R = st.kit.R, at = (q.get('mike') || '0.2,0.4').split(',').map(Number);
+applyMove(mike, frameAt(M.Idle_Loop, 0.3), {}); mike.face('neutral'); mike.root.position.set(at[0], 0, at[1]); mike.root.rotation.y = 0.35; mike.root.updateMatrixWorld(true);
+const own = () => st.look(c.pos, c.at, c.fov), top = () => { const r = R.room; st.look([0, r.h * 0.97, r.zF - 0.2], [0, 0, (r.zB + r.zF) / 2 - 1.2], 78); };
+st.ready({ people: [mike], views: { own, top } }); window.renderFrame = f => { (+f ? top : own)(); st.draw(+f ? 'top' : 'own', 0); };
+window.BAKE = st.joined; window.FOCUS = window.PLAN; window.FRAMES = 2; window.READY = true;
+</script></body></html>

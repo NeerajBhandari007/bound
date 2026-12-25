@@ -1,0 +1,11 @@
+// How long and how quick the steps are:  node kit3d/teststeps.mjs [cfg.json]   (cfg = { name: { walker setting: value } })
+// real people: step length / leg length 0.65-0.70 slow, 0.75-0.80 normal, 0.85-0.95 brisk; pace normal = Froude 0.15-0.25 (v*v / (9.81 * leg))
+import path from 'node:path'; import fs from 'node:fs'; import { ROOT, browser, open } from './page.mjs';
+const cfg = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2])) : { now: {} }, page0 = path.join(ROOT, 'kit3d/teststeps.html'); fs.writeFileSync(page0, '<!doctype html><script type="importmap">{"imports":{"three":"http://local/three/build/three.module.js","three/addons/":"http://local/three/examples/jsm/"}}</script><script type="module">window.W = await import("http://local/kit3d/walker.js"); window.PART = (await import("http://local/kit3d/mike3d.js")).PART; window.THREE = await import("three"); window.READY = true;</script>');
+const B = await browser(); try { const page = await open(B, page0, '', {}, [320, 200]);
+  for (const [n, c] of Object.entries(cfg)) { const R = await page.evaluate(c => { globalThis.WCFG = c; const S = 0.845, leg = (PART.L1 + PART.L2 + PART.ANK) * S, out = [], w = W.makeWalker(() => 0);
+    for (const v of [0.5, 0.8, 1.1, 1.4, 1.7]) { const g = w.bake({ way: t => new THREE.Vector3(0, 0, Math.max(0, t) * v), from: -0.4, go: 0, to: 6, S, face: 0, faceEnd: 0 }); if (!g) { out.push([v, 'REJECTED']); continue; }
+      const hits = []; let was = null; for (let t = 1.5; t < 5; t += 1 / 60) { const q = g.at(t), d = q.f[1].foot.z - q.f[-1].foot.z; if (was != null) { if (hits.length === 0 || t - hits.at(-1).t > 0.2) { const e = g.at(t + 1 / 60), d2 = e.f[1].foot.z - e.f[-1].foot.z; if (Math.abs(d) > Math.abs(was) && Math.abs(d) >= Math.abs(d2) && Math.abs(d) > 0.1) hits.push({ t, d: Math.abs(d) * S }); } } was = d; }
+      const n = hits.length - 1, per = n / (hits.at(-1).t - hits[0].t), len = v / per; out.push([v, `fr ${(v * v / 9.81 / leg).toFixed(2)} step ${len.toFixed(2)} m = ${(len / leg).toFixed(2)} legs, ${per.toFixed(2)} steps/s, legs open ${(hits.reduce((s, h) => s + h.d, 0) / hits.length).toFixed(2)} m`]); } return [leg, out]; }, c);
+    console.log(n, JSON.stringify(c), 'leg', R[0].toFixed(2), 'm'); for (const r of R[1]) console.log('  ', r[0], 'm/s', r[1]); }
+} finally { await B.close(); fs.rmSync(page0, { force: true }); }

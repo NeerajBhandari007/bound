@@ -1,0 +1,10 @@
+// Is the movement smooth?  node kit3d/testsmooth.mjs <timeline.json> <who> [--shot 0] [--from 0 --to 7]
+// Reads every joint and the camera on every frame and names the frames where something jumps: numbers a still picture can never show.
+import path from 'node:path'; import fs from 'node:fs'; import { ROOT, browser, open } from './page.mjs';
+const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf(k); return i < 0 ? d : A[i + 1]; }, file = path.resolve(A[0]), who = A[1], TL = JSON.parse(fs.readFileSync(file)), fps = TL.fps || 30, shot = +opt('--shot', 0), S = TL.shots[shot], a = Math.ceil(+opt('--from', S.start) * fps), b = Math.floor(Math.min(+opt('--to', S.end), S.end) * fps) - 1;
+const B = await browser(); try { const page = await open(B, path.join(ROOT, 'kit3d/chapter.html'), `size=960x540&shots=${shot}`, { 'timeline.json': file }, [960, 540]), R = [];
+  for (let f = a; f < b; f++) R.push(await page.evaluate(([f, w]) => window.joints(f, w), [f, who])); const off = await page.evaluate(() => ({ off: REPORT().offPath, log: window.WALKLOG })); console.log('walk:', JSON.stringify(off.off)); if (A.includes('--log')) console.log((off.log || []).join('\n')); const keys = Object.keys(R.find(r => r) || {}), out = [];
+  for (const k of keys) { const n = R[0][k].length, d = (x, y) => Math.hypot(...x.map((v, i) => v - y[i])), V = [], J = []; for (let i = 1; i < R.length; i++) V.push(R[i] && R[i - 1] ? R[i][k].map((v, j) => (v - R[i - 1][k][j]) * fps) : null);
+    for (let i = 1; i < V.length; i++) J.push(V[i] && V[i - 1] ? d(V[i], V[i - 1]) : 0); const s = [...J].sort((x, y) => x - y), med = s[s.length >> 1], p95 = s[Math.floor(s.length * 0.95)], worst = J.map((v, i) => [v, (a + i + 1) / fps]).sort((x, y) => y[0] - x[0]).slice(0, 6); out.push({ k, med, p95, worst }); }
+  for (const o of out) console.log(o.k.padEnd(8), 'speed change per frame: middle', o.med.toFixed(3), ' high', o.p95.toFixed(3), ' worst', o.worst.map(([v, t]) => `${v.toFixed(2)}@${t.toFixed(2)}s`).join(' ')); if (opt('--json')) fs.writeFileSync(opt('--json'), JSON.stringify({ a, fps, R }));
+} finally { await B.close(); }

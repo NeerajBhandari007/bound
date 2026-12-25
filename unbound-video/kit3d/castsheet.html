@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#b9b2c4;overflow:hidden}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body><canvas id="out" width="1920" height="1080"></canvas>
+<script src="http://local/engine/lib/util.js"></script><script src="http://local/engine/lib/character.js"></script><script src="http://local/engine/lib/character_extra.js"></script>
+<script type="module">
+import * as THREE from 'three'; import { makePerson, settings, FACE } from 'http://local/kit3d/person3d.js'; import { makeDog } from 'http://local/kit3d/dog3d.js'; import { Faces } from 'http://local/kit3d/face2d.js';
+const C = await (await fetch('http://local/cast.json')).json(), names = window.NAMES = Object.keys(C);
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), antialias: true, stencil: true, preserveDrawingBuffer: true }); R.setSize(1920, 1080, false);
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#b9b2c4'); const L = new THREE.DirectionalLight('#fff', 2.6); L.position.set(-3, 5, 6); L.layers.enableAll(); sc.add(L);
+const cam = new THREE.OrthographicCamera(-4.8, 4.8, 2.7, -2.7, 0.1, 50); cam.position.set(0, 0.5, 12); cam.lookAt(0, 0, 0); cam.layers.enableAll(); window.warn = {};
+window.drawCast = async (from, views, per, sit) => {
+  sc.children.filter(o => o.userData.who).forEach(o => sc.remove(o)); const cols = per / 2, dx = 9.6 / cols;
+  for (let i = 0; i < per && from + i < names.length; i++) { const raw = C[names[from + i]], c = settings(raw), dog = raw.rig === 'dog', F = new Faces(THREE, c, FACE, 1024), w = dx / views.length; await F.load([{}]);
+    for (let v = 0; v < views.length; v++) { const r = await (dog ? makeDog(raw) : makePerson(c)); if (dog) r.pose({ name: raw.pose, t: 0.2, way: raw.pose === 'run' ? 0.25 : 0.1, v: raw.pose === 'run' ? 3 : raw.pose ? 1 : 0 }); if (r.warn.length) warn[names[from + i]] = r.warn; r.wear(F.get({})); r.root.userData.who = 1; r.root.scale.multiplyScalar(dog ? 1.05 : 1.5);
+      r.root.position.set(-4.8 + (i % cols) * dx + (v + 0.5) * w, i < cols ? 0.2 : -2.5, 0); r.root.rotation.y = views[v];
+      if (!dog) for (const s of [1, -1]) { r['sh' + s].rotation.z = s * 0.1; if (sit) { r['hip' + s].rotation.x = -1.45; r['kn' + s].rotation.x = 1.45; } } r.dress(); sc.add(r.root); } }
+  R.render(sc, cam); return R.info.render.calls; };
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,7 @@
+// what-if-crush-secret-villain (2026-12-20): Director Smith's office at night. One table under the lamp (leagueTable): the file lies there.
+import { dress } from 'http://local/kit3d/dress.js';
+import { plan } from 'http://local/kit3d/roomplan.js';
+export default plan({ place: 'office', time: 'night', nightHemi: 2.2, size: [6.6, 7.4, 2.9], door: 'right', lamps: [[0, 0.2]], put: [
+  { p: 'reading_table', id: 'leagueTable', at: [0, 0.2] }, { p: 'soft_chair', at: [-2.3, -1.6] }, { p: 'office_chair', at: [1.5, -1.3] },
+  { p: 'bookcase', wall: 'back', along: 0.15 }, { p: 'noticeboard', wall: 'back', along: 0.6, y: 1.3, h: 1.0 }, { p: 'chest_of_drawers', wall: 'left', along: 0.62 }, { p: 'globe', on: 'chest_of_drawers' },
+  { p: 'houseplant', corner: 'backRight', h: 1.3 }], extra(k, { R }) { const d = dress(k), C = [['#3f5f95', '#f0b83a', '#24305a'], ['#a8484c', '#f6ead8', '#3b2a3a'], ['#4f7f78', '#f0b83a', '#24305a']]; [0.2, 1.5, 2.8].forEach((z, i) => d.poster({ at: [R.xR - 0.01, 1.7, z], ry: -90, w: 0.75, h: 1.05, art: i === 1 ? 'star' : 'hero', cols: C[i], frame: '#d9b35a' })); d.poster({ at: [R.xL + 0.01, 1.7, 2.2], ry: 90, w: 1.2, h: 0.85, art: 'hill', cols: ['#5a6fa8', '#3f5f78'], frame: '#d9b35a' }); d.poster({ at: [2.1, 1.85, R.zB + 0.01], ry: 0, w: 0.6, h: 0.8, art: 'star', cols: C[0], frame: '#d9b35a' }); }, marks: { smith: [0.2, -0.9], mike: [0, 1.5], hazel: [-1.4, 1.5] } });

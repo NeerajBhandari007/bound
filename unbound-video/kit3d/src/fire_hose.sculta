@@ -1,0 +1,6 @@
+# the end of a fire hose: brass nozzle pointing forward (-y), thick red hose running back and down to the ground (what-if-crush-secret-villain 2026-12-20)
+hose = tube([(0,0.12,0.98),(0,0.35,0.95),(0.02,0.62,0.78),(0.04,0.85,0.45),(0.02,1.1,0.14),(-0.06,1.5,0.06),(0.05,2.1,0.06),(0.0,2.7,0.06)],r=0.052) | mat("hose",color=(0.80,0.22,0.18),roughness=0.85)
+band = add([cyl(0.064,0.05,segs=24,axis=y) | move(0,0.13,0.98), cyl(0.06,0.03,segs=24,axis=y) | move(0,-0.06,0.98)]) | mat("band",color=(0.62,0.45,0.20),metallic=0.3)
+nozzle = cone(0.056,0.034,0.36,segs=28) | rot(90,0,0) | move(0,-0.1,0.98) | mat("brass",color=(0.90,0.70,0.32),metallic=0.3,roughness=0.4)
+tip = cyl(0.044,0.04,segs=24,axis=y) | move(0,-0.28,0.98) | mat("tip",color=(0.30,0.27,0.32))
+grips = add([box(0.035,0.04,0.15,at=(0,0.0,0.87)), box(0.03,0.04,0.11,at=(0,0.02,1.07))]) | bevel(all,0.008) | mat("grips",color=(0.20,0.18,0.24))

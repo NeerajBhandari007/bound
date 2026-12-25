@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="out" width="2560" height="1440"></canvas>
+<script type="importmap">{"imports":{"three":"http://local/three.module.min.js"}}</script>
+<script type="module">
+// Miko-style kitchen at midnight: muted real-world colours, only things a real kitchen has,
+// cool moonlight from the window + one warm pendant lamp, thin soft outlines, soft painted shading.
+import * as THREE from 'three';
+const W = 2560, H = 1440;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping;
+const S = new THREE.Scene(); S.background = new THREE.Color('#1b2033');
+const grad = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 1; const g = c.getContext('2d'); ['#7a7a7a', '#a8a8a8', '#d6d6d6', '#ffffff'].forEach((col, i) => { g.fillStyle = col; g.fillRect(i, 0, 1, 1); });
+  const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.LinearFilter; return t; })();
+const M = (color, extra = {}) => new THREE.MeshToonMaterial(Object.assign({ color, gradientMap: grad }, extra));
+const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } t.anisotropy = 8; return t; };
+const INK = new THREE.MeshBasicMaterial({ color: '#2a2633', side: THREE.BackSide, transparent: true, opacity: 0.75 });
+function add(m, line = true) { m.castShadow = m.receiveShadow = true;
+  if (line && m.geometry.parameters) { const p = m.geometry.parameters, e = 0.014, o = new THREE.Mesh(m.geometry, INK);
+    if (p.width) o.scale.set((p.width + e) / p.width, (p.height + e) / p.height, (p.depth + e) / (p.depth || 1)); else o.scale.setScalar(1.03); m.add(o); }
+  S.add(m); return m; }
+const box = (w, h, d, c, x, y, z, line = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'string' ? M(c) : c); m.position.set(x, y, z); return add(m, line); };
+const cyl = (rt, rb, h, c, x, y, z, line = true, seg = 24) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), M(c)); m.position.set(x, y, z); return add(m, line); };
+const ball = (rad, c, x, y, z, line = true) => { const m = new THREE.Mesh(new THREE.SphereGeometry(rad, 18, 12), M(c)); m.position.set(x, y, z); return add(m, line); };
+const plane = (w, h, mat, x, y, z, ry = 0, rx = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.receiveShadow = true; S.add(m); return m; };
+// subtle painted texture (no pattern): slight blotchy variation so flat walls don't look like plastic
+const paint = (base, var1, rep) => tex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); let s = 11;
+  for (let i = 0; i < 260; i++) { s = (s * 16807) % 2147483647; const x = s % w; s = (s * 16807) % 2147483647; const y = s % h; s = (s * 16807) % 2147483647;
+    g.fillStyle = var1; g.globalAlpha = 0.05 + (s % 100) / 1400; g.beginPath(); g.arc(x, y, 10 + (s % 30), 0, 7); g.fill(); } g.globalAlpha = 1; }, rep);
+
+// ---- room: back wall z=-3.6, side walls x=±4.6, ceiling 3.0
+const wallT = paint('#b9b2a6', '#8f8a80', [3, 1]);
+plane(9.2, 3.0, M('#ffffff', { map: wallT }), 0, 1.5, -3.6);
+plane(8, 3.0, M('#ffffff', { map: wallT }), -4.6, 1.5, 0.4, Math.PI / 2); plane(8, 3.0, M('#ffffff', { map: wallT }), 4.6, 1.5, 0.4, -Math.PI / 2);
+plane(9.2, 8, M('#9c968c'), 0, 3.0, 0.4, 0, Math.PI / 2);
+// floor: worn wooden planks
+const planks = tex(512, 512, (g, w, h) => { const cols = ['#7b6150', '#755b4a', '#80665a', '#725848'];
+  for (let i = 0; i < 8; i++) { g.fillStyle = cols[i % 4]; g.fillRect(0, i * 64, w, 64); g.fillStyle = 'rgba(40,28,22,0.55)'; g.fillRect(0, i * 64, w, 3); g.fillRect(((i * 197) % w), i * 64, 3, 64); } }, [5, 6]);
+plane(9.2, 8, M('#ffffff', { map: planks }), 0, 0, 0.4, 0, -Math.PI / 2);
+// skirting
+box(9.2, 0.12, 0.03, '#d8d2c6', 0, 0.06, -3.58, false);
+// splashback: plain small off-white tiles with soft grout
+const spl = tex(256, 128, (g) => { g.fillStyle = '#d9d4ca'; g.fillRect(0, 0, 256, 128); g.strokeStyle = '#b9b3a8'; g.lineWidth = 2; for (let x = 0; x <= 256; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 0; y <= 128; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } }, [8, 1]);
+plane(7.4, 0.62, M('#fff', { map: spl }), 0.3, 1.3, -3.59);
+// base cabinets: muted sage-grey, stone worktop, small metal handles
+const cab = '#6f8079';
+box(7.4, 0.9, 0.62, cab, 0.3, 0.45, -3.27); box(7.5, 0.05, 0.68, '#cfc8bb', 0.3, 0.925, -3.25);
+box(7.4, 0.1, 0.56, '#3e4744', 0.3, 0.05, -3.24, false); // toe kick shadow
+for (let i = 0; i < 7; i++) { box(0.012, 0.8, 0.012, '#56645f', -3.0 + i * 1.06, 0.5, -2.955, false); box(0.12, 0.02, 0.02, '#a9aeae', -3.3 + i * 1.06, 0.82, -2.945, false); }
+// upper cabinets (no open shelf of random jars)
+box(2.0, 0.75, 0.36, cab, -2.4, 2.15, -3.42); box(2.0, 0.75, 0.36, cab, 3.0, 2.15, -3.42);
+for (const x of [-2.4, 3.0]) { box(0.012, 0.7, 0.01, '#56645f', x, 2.15, -3.235, false); box(0.02, 0.1, 0.02, '#a9aeae', x - 0.08, 1.9, -3.23, false); box(0.02, 0.1, 0.02, '#a9aeae', x + 0.08, 1.9, -3.23, false); }
+// stove + hood + one kettle
+box(0.9, 0.9, 0.62, '#c9c6c0', 1.6, 0.45, -3.27); box(0.72, 0.4, 0.03, '#26272c', 1.6, 0.45, -2.955, false);
+[[1.4, -3.3], [1.8, -3.3], [1.4, -3.1], [1.8, -3.1]].forEach(([x, z]) => cyl(0.09, 0.09, 0.015, '#2c2d31', x, 0.96, z, false));
+cyl(0.11, 0.14, 0.22, '#8e9497', 1.8, 1.07, -3.3); ball(0.035, '#2c2d31', 1.8, 1.2, -3.3, false);
+box(0.95, 0.28, 0.5, '#a8aaa8', 1.6, 2.3, -3.35);
+// sink + tap under the window
+box(0.8, 0.015, 0.4, '#8e9599', -0.6, 0.955, -3.22, false);
+const tap = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.02, 8, 16, Math.PI), M('#b8bcbe')); tap.position.set(-0.6, 1.1, -3.46); add(tap, false);
+// window: night street outside (houses, a few lit windows, moon)
+const night = tex(512, 340, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#141a33'); gr.addColorStop(1, '#2d3a5e'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#dfe6ff'; g.globalAlpha = 0.9; g.beginPath(); g.arc(400, 70, 26, 0, 7); g.fill(); g.globalAlpha = 0.15; g.beginPath(); g.arc(400, 70, 60, 0, 7); g.fill(); g.globalAlpha = 1;
+  const roofs = [[0, 210, 120], [110, 180, 140], [240, 220, 110], [340, 190, 180]]; roofs.forEach(([x, y, ww]) => { g.fillStyle = '#121626'; g.beginPath(); g.moveTo(x, h); g.lineTo(x, y); g.lineTo(x + ww / 2, y - 40); g.lineTo(x + ww, y); g.lineTo(x + ww, h); g.fill(); });
+  g.fillStyle = '#f2c46d'; [[30, 250], [150, 230], [190, 280], [380, 240], [450, 275]].forEach(([x, y]) => g.fillRect(x, y, 16, 20)); });
+plane(1.4, 0.95, new THREE.MeshBasicMaterial({ map: night }), -0.6, 1.98, -3.58);
+const fr = '#d8d2c6'; box(1.52, 0.06, 0.08, fr, -0.6, 2.48, -3.54); box(1.52, 0.06, 0.08, fr, -0.6, 1.48, -3.54); box(0.06, 1.06, 0.08, fr, -1.34, 1.98, -3.54); box(0.06, 1.06, 0.08, fr, 0.14, 1.98, -3.54); box(0.04, 0.95, 0.06, fr, -0.6, 1.98, -3.54);
+box(1.6, 0.05, 0.16, fr, -0.6, 1.44, -3.5);
+// plain linen curtains
+box(0.2, 1.2, 0.03, '#6e6460', -1.47, 1.98, -3.49); box(0.2, 1.2, 0.03, '#6e6460', 0.27, 1.98, -3.49);
+// counter: things a real kitchen has (toaster, bread board, knife block, dish rack, fruit bowl)
+box(0.36, 0.22, 0.22, '#9aa0a3', -2.7, 1.06, -3.28); box(0.26, 0.015, 0.05, '#2c2d31', -2.7, 1.175, -3.28, false);
+box(0.5, 0.025, 0.32, '#a07c5a', -2.05, 0.96, -3.22); box(0.18, 0.12, 0.1, '#c99a62', -2.0, 1.03, -3.24); // bread on board
+box(0.14, 0.26, 0.16, '#5b4535', 2.6, 1.08, -3.35);
+box(0.42, 0.16, 0.26, '#a9aeae', 0.4, 1.03, -3.25); for (let i = 0; i < 4; i++) cyl(0.09, 0.09, 0.012, '#d9d6cf', 0.28 + i * 0.08, 1.12, -3.25, false);
+cyl(0.2, 0.13, 0.1, '#7a6a5c', 3.35, 1.0, -3.2); ball(0.065, '#b5553e', 3.29, 1.08, -3.18); ball(0.065, '#c8a44a', 3.41, 1.08, -3.22);
+// the cake (story object) on the counter edge: half eaten, under the lamp
+cyl(0.24, 0.24, 0.025, '#e3ded4', -1.45, 0.965, -3.05); const cake = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.14, 24, 1, false, 0, Math.PI * 1.1), M('#4a2c22')); cake.position.set(-1.45, 1.05, -3.05); add(cake, false);
+// fridge: off-white, realistic, a couple of plain notes
+box(0.95, 2.0, 0.72, '#d6d2ca', 4.0, 1.0, -2.95); box(0.93, 0.015, 0.02, '#a8a49c', 4.0, 1.35, -2.585, false);
+box(0.035, 0.4, 0.04, '#a8a49c', 3.62, 1.65, -2.57, false); box(0.035, 0.5, 0.04, '#a8a49c', 3.62, 0.95, -2.57, false);
+box(0.16, 0.2, 0.01, '#f1ecdf', 4.05, 1.75, -2.585, false); box(0.12, 0.12, 0.01, '#e7d9b7', 4.25, 1.55, -2.585, false);
+// left wall: dark doorway to the hall, wall clock (3 a.m.), light switch
+plane(1.0, 2.1, new THREE.MeshBasicMaterial({ color: '#141722' }), -4.58, 1.05, -1.4, Math.PI / 2);
+box(0.08, 2.18, 0.08, '#d8d2c6', -4.55, 1.09, -0.88); box(0.08, 2.18, 0.08, '#d8d2c6', -4.55, 1.09, -1.92); box(0.08, 0.08, 1.12, '#d8d2c6', -4.55, 2.17, -1.4);
+box(0.02, 0.12, 0.08, '#e6e1d6', -4.58, 1.25, -0.6, false);
+const clk = tex(128, 128, (g) => { g.fillStyle = '#ece7dc'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#4a4650'; g.lineWidth = 6; g.stroke(); g.strokeStyle = '#2a2633'; g.lineWidth = 5; g.beginPath(); g.moveTo(64, 64); g.lineTo(94, 64); g.moveTo(64, 64); g.lineTo(64, 18); g.stroke(); });
+plane(0.36, 0.36, new THREE.MeshBasicMaterial({ map: clk, transparent: true }), 0.6, 2.72, -3.58);
+// tall plant in the corner (muted green)
+cyl(0.2, 0.16, 0.4, '#6b5a4e', -3.95, 0.2, -3.05); for (let i = 0; i < 9; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), M(i % 2 ? '#4c6650' : '#5a7559')); l.scale.set(0.55, 1.4, 0.55); l.position.set(-3.95 + Math.sin(i * 0.7) * 0.25, 0.7 + (i % 4) * 0.26, -3.05 + Math.cos(i * 0.7) * 0.25); l.rotation.z = Math.sin(i) * 0.5; add(l); }
+// kitchen table + two chairs in the foreground-left (the room is lived in)
+box(1.3, 0.05, 0.8, '#8a6a52', -2.9, 0.76, -0.4); for (const [dx, dz] of [[-0.58, -0.33], [0.58, -0.33], [-0.58, 0.33], [0.58, 0.33]]) box(0.05, 0.74, 0.05, '#6d533f', -2.9 + dx, 0.37, -0.4 + dz);
+for (const dx of [-0.35, 0.35]) { box(0.42, 0.04, 0.42, '#7a5d47', -2.9 + dx, 0.46, 0.2); box(0.42, 0.5, 0.04, '#7a5d47', -2.9 + dx, 0.72, 0.4); }
+cyl(0.05, 0.04, 0.1, '#e6e1d6', -2.7, 0.83, -0.45);
+// one pendant lamp (on) over the counter
+const sh = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.24, 28, 1, true), M('#c4a26a', { side: THREE.DoubleSide })); sh.position.set(-1.2, 2.55, -2.2); add(sh); box(0.008, 0.36, 0.008, '#333', -1.2, 2.85, -2.2, false);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff3d0' })); bulb.position.set(-1.2, 2.45, -2.2); S.add(bulb);
+// lights: dim cool night fill, moonlight through the window, warm lamp pool
+S.add(new THREE.HemisphereLight('#7f8bb5', '#4a3d3a', 0.9));
+const moon = new THREE.DirectionalLight('#9fb4ff', 0.7); moon.position.set(-1.5, 4, -9); moon.target.position.set(0.5, 0, 1); S.add(moon.target); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, far: 30 }); moon.shadow.bias = -0.0008; S.add(moon);
+const lamp = new THREE.PointLight('#ffc98a', 9, 7, 1.6); lamp.position.set(-1.2, 2.35, -2.2); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.002; S.add(lamp);
+const fill = new THREE.DirectionalLight('#c9b8d8', 0.35); fill.position.set(3, 4, 6); S.add(fill);
+const cams = { main: [[0.2, 1.35, 2.6], [0.2, 1.1, -3.6], 54] };
+const out = document.getElementById('out'), o2 = out.getContext('2d');
+window.shoot = (name) => { const [p, t, fov] = cams[name]; const c = new THREE.PerspectiveCamera(fov, W / H, 0.05, 60); c.position.set(...p); c.lookAt(...t); r.render(S, c);
+  o2.drawImage(r.domElement, 0, 0);
+  // warm lamp glow + soft atmosphere (screen-blended radial light), then a cool haze toward the top
+  o2.globalCompositeOperation = 'screen'; let g = o2.createRadialGradient(W * 0.37, H * 0.42, 10, W * 0.37, H * 0.42, W * 0.32); g.addColorStop(0, 'rgba(255,190,120,0.35)'); g.addColorStop(1, 'rgba(255,190,120,0)'); o2.fillStyle = g; o2.fillRect(0, 0, W, H);
+  g = o2.createRadialGradient(W * 0.36, H * 0.42, 10, W * 0.36, H * 0.42, W * 0.12); g.addColorStop(0, 'rgba(140,165,255,0.18)'); g.addColorStop(1, 'rgba(140,165,255,0)'); o2.fillStyle = g; o2.fillRect(0, 0, W, H);
+  o2.globalCompositeOperation = 'multiply'; g = o2.createRadialGradient(W * 0.45, H * 0.5, W * 0.25, W * 0.45, H * 0.5, W * 0.75); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(70,72,110,1)'); o2.fillStyle = g; o2.fillRect(0, 0, W, H);
+  o2.globalCompositeOperation = 'source-over';
+  const img = o2.getImageData(0, 0, W, H), d = img.data; let s = 7; for (let i = 0; i < d.length; i += 4) { s = (s * 16807) % 2147483647; const n = ((s & 255) - 128) * 0.05; d[i] += n; d[i + 1] += n; d[i + 2] += n; } o2.putImageData(img, 0, 0);
+  return true; };
+window.READY = true;
+</script></body></html>

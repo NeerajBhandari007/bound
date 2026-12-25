@@ -1,0 +1,4 @@
+Display.ttf = Archivo Black (Omnibus-Type), SIL Open Font License 1.1 (see OFL-ArchivoBlack.txt)
+Body.ttf = Poppins Bold (Indian Type Foundry), SIL Open Font License 1.1
+Both are free to use commercially and to bundle.
+Heavy.ttf = Poppins Black (Indian Type Foundry), SIL Open Font License 1.1 (see OFL-Poppins.txt); used by the timer/headline/daystamp/punch-bubble overlays (--ub-heavy)

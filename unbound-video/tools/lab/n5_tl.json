@@ -1,0 +1,144 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 1,
+ "cast": {
+  "H": {
+   "rig": "v2",
+   "build": "hero",
+   "shape2": "clean",
+   "view": "front",
+   "hands": "ball",
+   "shoeStyle": "oval",
+   "hoodCollar": false,
+   "skin": "#f7f3ee",
+   "outfit2": "cardigan",
+   "top": "#28604D",
+   "strings": "#f4efe4",
+   "pants": "#B49A73",
+   "shoes": "#F3EBDD",
+   "sole": "#3a3530",
+   "thinCuff": true,
+   "lineW": 3.4,
+   "faceX": 0.42,
+   "hair": "#222222",
+   "hairLight": "#4a4652",
+   "pocket": true,
+   "dims": {
+    "R": 66,
+    "neckW": 13,
+    "neckL": 12,
+    "tw": 97,
+    "ww": 97,
+    "th": 136,
+    "rs": 30,
+    "shDrop": 10,
+    "armW": [
+     31,
+     27,
+     25
+    ],
+    "a1": 64,
+    "a2": 58,
+    "shB": 54,
+    "shF": 38,
+    "legW": [
+     34,
+     36,
+     30
+    ],
+    "hipX": 34,
+    "l1": 76,
+    "l2": 72,
+    "hand": 13.5,
+    "handOpen": 20,
+    "shoe": 0.85
+   },
+   "hairStyle2": "spikeback",
+   "cuffs": true,
+   "buckle": "#c9a050",
+   "browStyle": "medium",
+   "browColor": "#1c1a20",
+   "inner": "#F3EBDD",
+   "collarShirt": false,
+   "cuff": "#1f4d3e"
+  }
+ },
+ "style": {
+  "vignette": 0
+ },
+ "captions": "off",
+ "shots": [
+  {
+   "set": {
+    "time": "day",
+    "items": [
+     {
+      "type": "custom",
+      "z": 0.02,
+      "svg": "<rect x=\"-2000\" y=\"-2000\" width=\"6000\" height=\"5000\" fill=\"#e9e4d8\"/>"
+     }
+    ]
+   },
+   "start": 0,
+   "end": 1,
+   "camera": {
+    "frame": "ews",
+    "move": "none"
+   },
+   "actors": [
+    {
+     "who": "H",
+     "id": "hidle",
+     "x": 240,
+     "y": 1000,
+     "pose": "idle",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    },
+    {
+     "who": "H",
+     "id": "htalk",
+     "x": 530,
+     "y": 1000,
+     "pose": "talk",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    },
+    {
+     "who": "H",
+     "id": "hwalk",
+     "x": 820,
+     "y": 1000,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    },
+    {
+     "who": "H",
+     "id": "hpoint",
+     "x": 1110,
+     "y": 1000,
+     "pose": "point",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    },
+    {
+     "who": "H",
+     "id": "hshock",
+     "x": 1400,
+     "y": 1000,
+     "pose": "shock",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    }
+   ]
+  }
+ ]
+}

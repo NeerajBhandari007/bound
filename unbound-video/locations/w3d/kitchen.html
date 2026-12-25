@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'http://local/three.module.min.js';
+const W = 1920, H = 1080;
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+const S = new THREE.Scene();
+const L = { BG: 0, FG: 1, CH: 2 };
+const M = (color, extra = {}) => new THREE.MeshLambertMaterial(Object.assign({ color }, extra));
+const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } t.anisotropy = 8; return t; };
+const lineM = new THREE.MeshBasicMaterial({ color: '#2a1f2e', side: THREE.BackSide });
+function add(m, layer = L.BG, line = true, x, y, z) {
+  if (x !== undefined) m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true; m.layers.set(layer);
+  if (line) { const p = m.geometry.parameters || {}; const o = new THREE.Mesh(m.geometry, lineM); const e = 0.025;
+    o.scale.set(p.width ? (p.width + e) / p.width : 1.04, p.height ? (p.height + e) / p.height : 1.04, p.depth ? (p.depth + e) / p.depth : 1.04); o.layers.set(layer); m.add(o); }
+  S.add(m); return m; }
+const box = (w, h, d, mat, x, y, z, layer = L.BG, line = true) => add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat), layer, line, x, y, z);
+const plane = (w, h, mat, x, y, z, ry = 0, rx = 0, layer = L.BG) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.rotation.set(rx, ry, 0); return add(m, layer, false, x, y, z); };
+
+// ---- room 9 x 3.2 x 8 (back wall z=-4, left wall x=-4.5)
+const wall = M('#d9a27a'), wall2 = M('#c98f6a');
+plane(9, 3.2, wall, 0, 1.6, -4); plane(8, 3.2, wall2, -4.5, 1.6, 0, Math.PI / 2); plane(8, 3.2, wall2, 4.5, 1.6, 0, -Math.PI / 2);
+plane(9, 8, M('#e8c3a0'), 0, 3.2, 0, 0, Math.PI / 2);
+const tiles = tex(256, 256, (g) => { const c = ['#a86a52', '#bd8a6c', '#9c604c', '#c49478']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = c[(i * 3 + j * 5) % 4]; g.fillRect(i * 64, j * 64, 64, 64); }
+  g.strokeStyle = '#7a4a3c'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 256); g.moveTo(0, i * 64); g.lineTo(256, i * 64); g.stroke(); } }, [6, 5]);
+plane(9, 8, M('#ffffff', { map: tiles }), 0, 0, 0, 0, -Math.PI / 2);
+// splashback tiles
+const splash = tex(256, 128, (g) => { g.fillStyle = '#efe4d2'; g.fillRect(0, 0, 256, 128); g.strokeStyle = '#cdbfa8'; g.lineWidth = 3; for (let x = 0; x <= 256; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 0; y <= 128; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } }, [6, 1]);
+plane(6.5, 0.75, M('#fff', { map: splash }), 0.9, 1.33, -3.99);
+// counters + cabinets (green) along back wall
+const green = M('#6f9a6b'), greenD = M('#5d8559'), top = M('#e6d5b8');
+box(6.5, 0.9, 0.65, green, 0.9, 0.45, -3.65); box(6.6, 0.06, 0.72, top, 0.9, 0.93, -3.62);
+for (let i = 0; i < 6; i++) box(0.02, 0.8, 0.02, greenD, -2.0 + i * 1.08, 0.45, -3.31, L.BG, false);
+box(1.6, 0.85, 0.4, green, -1.3, 2.35, -3.8); box(1.9, 1.4, 0.4, green, 3.0, 2.2, -3.8);
+// sink + tap
+box(0.9, 0.02, 0.45, M('#8e9aa3'), 0.9, 0.965, -3.6, L.BG, false);
+const tap = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.025, 8, 16, Math.PI), M('#d7dde2')); tap.position.set(0.9, 1.2, -3.85); add(tap, L.BG, false);
+box(0.05, 0.25, 0.05, M('#d7dde2'), 0.75, 1.05, -3.85, L.BG, false);
+// bottles + jars on counter
+[['#3e6b4a', 0.5], ['#7a2f3d', 0.35], ['#3e6b4a', 0.42]].forEach(([c, h], i) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, h, 12), M(c)); b.position.set(-0.4 + i * 0.16, 0.96 + h / 2, -3.75); add(b, L.BG, false); });
+box(0.5, 0.35, 0.35, M('#c4c4c4'), 2.6, 1.14, -3.7); box(0.38, 0.22, 0.02, M('#222'), 2.58, 1.14, -3.52, L.BG, false); // microwave
+// window with night street (emissive)
+const street = tex(512, 384, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2b2546'); gr.addColorStop(1, '#4a3550'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  [['#5a3d4a', 0, 60, 240], ['#4d3445', 250, 30, 262]].forEach(([c, x, y, ww]) => { g.fillStyle = c; g.fillRect(x, y, ww, h - y);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j * 3) % 3 ? '#ffd58a' : '#2b2233'; g.fillRect(x + 20 + i * 58, y + 25 + j * 80, 34, 50); } });
+  for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect((i * 97) % w, (i * 53) % 60, 2, 2); } });
+plane(1.3, 1.0, new THREE.MeshBasicMaterial({ map: street }), 0.9, 1.95, -3.98);
+const fr = M('#3a2a33'); box(1.42, 0.06, 0.08, fr, 0.9, 2.47, -3.95); box(1.42, 0.06, 0.08, fr, 0.9, 1.43, -3.95); box(0.06, 1.1, 0.08, fr, 0.2, 1.95, -3.95); box(0.06, 1.1, 0.08, fr, 1.6, 1.95, -3.95); box(0.04, 1.0, 0.06, fr, 0.9, 1.95, -3.95);
+// doorway on left wall + hallway glow + picture
+plane(1.1, 2.3, new THREE.MeshBasicMaterial({ color: '#f1d9b5' }), -4.48, 1.15, -1.0, Math.PI / 2);
+box(0.1, 2.4, 0.08, fr, -4.45, 1.2, -0.42); box(0.1, 2.4, 0.08, fr, -4.45, 1.2, -1.58); box(0.1, 0.08, 1.25, fr, -4.45, 2.38, -1.0);
+const pic = tex(200, 260, (g) => { g.fillStyle = '#e9d6c0'; g.fillRect(0, 0, 200, 260); g.fillStyle = '#c0614a'; g.beginPath(); g.moveTo(100, 50); g.lineTo(170, 200); g.lineTo(30, 200); g.fill(); g.fillStyle = '#6f9a6b'; g.beginPath(); g.moveTo(100, 110); g.lineTo(140, 200); g.lineTo(60, 200); g.fill(); });
+box(0.04, 0.75, 0.58, M('#fff', { map: pic }), -4.47, 1.75, 1.0);
+// shelf with jars on right wall
+box(0.3, 0.05, 1.6, M('#8a5a3c'), 4.35, 1.9, -2.2); ['#e4b363', '#c45a5a', '#7fa3c6', '#e4b363'].forEach((c, i) => { const j = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.22, 12), M(c)); j.position.set(4.35, 2.04, -2.8 + i * 0.4); add(j); });
+// clock
+const clk = tex(128, 128, (g) => { g.fillStyle = '#f5ead8'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#3a2a33'; g.lineWidth = 8; g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 24); g.moveTo(64, 64); g.lineTo(92, 74); g.stroke(); });
+plane(0.45, 0.45, new THREE.MeshBasicMaterial({ map: clk, transparent: true }), -2.6, 2.5, -3.98);
+// hanging lamp
+const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.45, 0.35, 24, 1, true), M('#d98f52', { side: THREE.DoubleSide, emissive: '#6a3010' })); add(shade, L.BG, false, -0.6, 2.55, -0.4);
+box(0.01, 0.5, 0.01, M('#222'), -0.6, 2.95, -0.4, L.BG, false);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff3d0' })); bulb.position.set(-0.6, 2.42, -0.4); S.add(bulb);
+// foreground: table + chairs + glass (layer FG = blurred)
+const wood = M('#b07a4c'), woodD = M('#8a5a3c');
+box(1.8, 0.07, 1.0, wood, -0.9, 0.78, 1.6, L.FG); [[-1.7, 1.2], [-0.1, 1.2], [-1.7, 2.0], [-0.1, 2.0]].forEach(([x, z]) => box(0.07, 0.75, 0.07, woodD, x, 0.38, z, L.FG));
+const chair = (x, z, ry) => { const g = new THREE.Group(); const s = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.5), woodD); s.position.y = 0.48; const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 0.05), woodD); b.position.set(0, 0.8, -0.23);
+  g.add(s, b); g.position.set(x, 0, z); g.rotation.y = ry; g.traverse(o => { o.castShadow = true; o.layers.set(L.BG); }); S.add(g); };
+chair(-1.5, 0.75, 0.2); chair(-0.2, 0.7, -0.15);
+const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.16, 16), M('#e5b3b8', { transparent: true, opacity: 0.85 })); add(glass, L.FG, false, -0.5, 0.9, 1.4);
+box(0.9, 2.0, 0.8, M('#b9bcc4'), 2.9, 1.0, 2.7, L.FG); // fridge edge, right foreground
+// ---- characters: flat 2D cards (Miko style: round head, outline)
+function charTex(o) { return tex(512, 1024, (g) => { const ol = '#2a1f2e'; g.lineJoin = g.lineCap = 'round'; g.lineWidth = 10; g.strokeStyle = ol;
+  if (o.glow) { g.shadowColor = o.glow; g.shadowBlur = 40; }
+  // legs
+  g.fillStyle = '#2c3550'; g.fillRect(205, 690, 40, 300); g.fillRect(270, 690, 40, 300); g.strokeRect(205, 690, 40, 300); g.strokeRect(270, 690, 40, 300);
+  // body
+  g.fillStyle = o.top; g.beginPath(); g.roundRect(150, 430, 215, 290, 40); g.fill(); g.stroke(); g.shadowBlur = 0;
+  // arms
+  g.lineWidth = 46; g.strokeStyle = ol; g.beginPath(); g.moveTo(170, 470); g.lineTo(140, 640); g.stroke(); g.lineWidth = 32; g.strokeStyle = o.top; g.stroke();
+  g.lineWidth = 46; g.strokeStyle = ol; g.beginPath(); g.moveTo(345, 470); g.lineTo(o.armUp ? 420 : 375, o.armUp ? 560 : 640); g.stroke(); g.lineWidth = 32; g.strokeStyle = o.top; g.stroke();
+  g.fillStyle = '#f4efe9'; g.strokeStyle = ol; g.lineWidth = 8; [[140, 650], [o.armUp ? 425 : 375, o.armUp ? 570 : 650]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill(); g.stroke(); });
+  // neck + head
+  g.fillStyle = '#efe9e4'; g.fillRect(242, 390, 30, 50); g.strokeRect(242, 390, 30, 50);
+  g.beginPath(); g.arc(257, 265, 140, 0, 7); g.fill(); g.lineWidth = 10; g.stroke();
+  // hair
+  g.fillStyle = o.hair; g.beginPath(); if (o.bob) { g.arc(257, 250, 150, Math.PI * 1.02, Math.PI * 1.98); g.lineTo(405, 360); g.lineTo(360, 360); g.lineTo(360, 210); g.lineTo(150, 210); g.lineTo(150, 360); g.lineTo(108, 360); g.closePath(); }
+  else { g.arc(257, 250, 145, Math.PI * 1.05, Math.PI * 1.95); g.quadraticCurveTo(330, 190, 180, 200); g.closePath(); } g.fill(); g.stroke();
+  // face
+  g.lineWidth = 9; g.beginPath(); g.moveTo(195, 255); g.lineTo(235, 262); g.moveTo(320, 262); g.lineTo(280, 255); g.stroke();
+  g.fillStyle = ol; g.beginPath(); g.ellipse(220, 290, 10, 13, 0, 0, 7); g.ellipse(295, 290, 10, 13, 0, 0, 7); g.fill();
+  g.lineWidth = 7; g.beginPath(); g.moveTo(240, 350); g.lineTo(275, 348); g.stroke(); }); }
+function person(o, x, z, scale = 1) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.85 * scale, 1.7 * scale), new THREE.MeshBasicMaterial({ map: charTex(o), transparent: true, alphaTest: 0.05, toneMapped: false }));
+  m.position.set(x, 0.85 * scale, z); m.layers.set(L.CH); S.add(m);
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(0.28 * scale, 24), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.28 })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.45; sh.position.set(x, 0.005, z + 0.02); S.add(sh); return m; }
+const ann = person({ top: '#8fbf72', hair: '#5a3a28', bob: true }, -0.95, 0.15, 1.05);
+const tom = person({ top: '#b83a3e', hair: '#6a4630', armUp: true }, 1.25, -2.6, 1.05);
+// ---- lights: warm lamp key, cool window, low purple ambient
+S.add(new THREE.HemisphereLight('#c9b6e6', '#5a3a3a', 0.9));
+const lamp = new THREE.PointLight('#ffb86b', 9, 9, 1.6); lamp.position.set(-0.6, 2.35, -0.4); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.002; S.add(lamp);
+const win = new THREE.DirectionalLight('#9fb4ff', 0.9); win.position.set(1, 3, -8); S.add(win);
+const fill = new THREE.PointLight('#ffd9a8', 3, 6); fill.position.set(-4, 1.5, -1); S.add(fill); // hallway spill
+S.traverse(o => { if (o.isLight) o.layers.enableAll(); });
+const shots = {
+  wide: { p: [-2.2, 1.55, 3.8], t: [0.4, 1.25, -2.0], fov: 52, bgBlur: 0.6, fgBlur: 7 },
+  cu: { p: [-0.9, 1.4, 1.75], t: [-0.95, 1.38, 0.15], fov: 36, bgBlur: 4, fgBlur: 10 },
+  night: { p: [2.2, 1.45, 1.3], t: [-2.5, 1.1, -1.8], fov: 58, bgBlur: 0.6, fgBlur: 7, mood: 'night' },
+};
+const out = document.getElementById('out'), o2 = out.getContext('2d');
+const grab = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(r.domElement, 0, 0); return c; };
+window.shoot = (name) => {
+  const s = shots[name], cam = new THREE.PerspectiveCamera(s.fov, W / H, 0.05, 60); cam.position.set(...s.p); cam.lookAt(...s.t);
+  lamp.intensity = s.mood === 'night' ? 13 : 9; win.intensity = s.mood === 'night' ? 0.4 : 0.9; r.setClearColor(0x000000, 0);
+  const pass = (layer) => { cam.layers.set(layer); r.render(S, cam); return grab(); };
+  const bg = pass(L.BG), ch = pass(L.CH), fg = pass(L.FG);
+  o2.clearRect(0, 0, W, H); o2.filter = `blur(${s.bgBlur}px) saturate(0.82)`; o2.drawImage(bg, 0, 0);
+  o2.filter = 'blur(28px) brightness(1.1)'; o2.globalCompositeOperation = 'screen'; o2.globalAlpha = 0.28; o2.drawImage(bg, 0, 0); // glow
+  o2.globalCompositeOperation = 'source-over'; o2.globalAlpha = 1; o2.filter = 'none'; o2.drawImage(ch, 0, 0);
+  o2.filter = `blur(${s.fgBlur}px)`; o2.drawImage(fg, 0, 0); o2.filter = 'none';
+  // grade: purple shadows / warm highlights, vignette, dust, letterbox
+  o2.globalCompositeOperation = 'soft-light'; o2.fillStyle = s.mood === 'night' ? '#3b2f6e' : '#6b4a7a'; o2.globalAlpha = 0.45; o2.fillRect(0, 0, W, H);
+  o2.globalCompositeOperation = 'multiply'; o2.globalAlpha = 1; const v = o2.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(1, 'rgba(40,20,50,1)'); o2.fillStyle = v; o2.fillRect(0, 0, W, H);
+  o2.globalCompositeOperation = 'screen'; for (let i = 0; i < 70; i++) { const x = (i * 733) % W, y = (i * 391 + 120) % H, rr = 1 + (i % 4); o2.globalAlpha = 0.18 + (i % 5) * 0.08; o2.fillStyle = '#fff1d8'; o2.beginPath(); o2.arc(x, y, rr, 0, 7); o2.fill(); }
+  o2.globalCompositeOperation = 'source-over'; o2.globalAlpha = 1; o2.fillStyle = '#000'; o2.fillRect(0, 0, W, 64); o2.fillRect(0, H - 64, W, 64);
+  return true; };
+window.READY = true;
+</script></body></html>

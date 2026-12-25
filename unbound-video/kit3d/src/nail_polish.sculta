@@ -1,0 +1,5 @@
+# a tiny bottle of black nail polish, 9 cm (a little bigger than life)
+glass = box(0.034,0.024,0.042,at=(0,0,0.021)) | bevel(vertical,0.007,segs=3) | mat("polish",color=(0.10,0.08,0.14),roughness=0.15)
+label = box(0.022,0.0015,0.014,at=(0,-0.0125,0.021)) | mat("label",color=(0.92,0.80,0.88))
+neck = cyl(0.0085,0.008,segs=20,at=(0,0,0.045)) | mat("gold",color=(0.86,0.70,0.40))
+cap = cone(0.0105,0.0075,0.042,segs=24) | move(0,0,0.069) | mat("cap",color=(0.28,0.25,0.34),roughness=0.4)

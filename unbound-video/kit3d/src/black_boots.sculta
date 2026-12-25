@@ -1,0 +1,7 @@
+# a pair of chunky black ankle boots side by side, toes towards -y, 24 cm high
+def shaft(x) = loft([(0.075,[(x-0.045,-0.02),(x+0.045,-0.02),(x+0.048,0.085),(x-0.048,0.085)]),(0.15,[(x-0.046,-0.005),(x+0.046,-0.005),(x+0.050,0.085),(x-0.050,0.085)]),(0.24,[(x-0.054,-0.022),(x+0.054,-0.022),(x+0.056,0.092),(x-0.056,0.092)])]) | bevel(vertical,0.02,segs=3)
+def foot(x) = add([sphere(0.055,segs=26) | scale(0.98,1.35,0.95) | move(x,-0.085,0.075), box(0.098,0.15,0.085,at=(x,0.012,0.075)) | bevel(vertical,0.02,segs=3)]) | cut(box(0.3,0.5,0.1,at=(x,0,-0.015)))
+boots = add([shaft(-0.075),foot(-0.075),shaft(0.075),foot(0.075)]) | smooth(40) | mat("leather",color=(0.11,0.10,0.14),roughness=0.45)
+soles = add([box(0.108,0.255,0.036,at=(x,-0.033,0.018)) | bevel(vertical,0.045,segs=4) for x in [-0.075,0.075]]) | mat("sole",color=(0.24,0.22,0.28),roughness=0.8)
+laces = add([box(0.056,0.020,0.008,at=(x,-0.010,0.125+0.026*i)) for (x,i) in [(-0.075,0),(-0.075,1),(-0.075,2),(-0.075,3),(0.075,0),(0.075,1),(0.075,2),(0.075,3)]]) | mat("lace",color=(0.55,0.53,0.62))
+loops = add([box(0.022,0.006,0.035,at=(x,0.094,0.232)) for x in [-0.075,0.075]]) | mat("loop",color=(0.55,0.53,0.62))

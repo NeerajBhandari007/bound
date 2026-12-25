@@ -1,0 +1,4 @@
+# a knobbly piece of ginger lying down, 13 cm, one end freshly cut
+root = add([sphere(0.026,segs=28) | scale(1.9,0.95,0.95) | move(0,0,0.026), sphere(0.021,segs=24) | scale(1.5,0.95,0.95) | rot(0,-35,0) | move(-0.048,0,0.042), sphere(0.019,segs=24) | scale(1,0.95,1.5) | move(0.012,0,0.058), sphere(0.017,segs=24) | scale(1.5,0.95,0.95) | rot(0,-30,0) | move(0.048,0,0.044), sphere(0.013,segs=20) | scale(1,1,1.3) | move(-0.018,-0.006,0.052)]) | mat("skin",color=(0.83,0.64,0.40),roughness=0.9)
+cutend = cyl(0.0165,0.006,segs=24) | rot(0,60,0) | move(0.068,0,0.056) | mat("flesh",color=(0.98,0.88,0.50),roughness=0.8)
+rings = add([torus(0.0235,0.0016) | rot(0,90,0) | move(-0.018,0,0.026), torus(0.0235,0.0016) | rot(0,90,0) | move(0.022,0,0.026), torus(0.0165,0.0015) | move(0.012,0,0.070)]) | mat("ring",color=(0.62,0.43,0.26),roughness=0.9)

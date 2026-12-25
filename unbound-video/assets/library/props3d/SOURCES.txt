@@ -1,0 +1,202 @@
+chair	polyfork	dining-chair-530532	free, no credit needed (polyfork.dev/licensing)
+laptop	polyfork	laptop-e775ba	free, no credit needed (polyfork.dev/licensing)
+globe	polyfork	classroom-globe-16a96e	free, no credit needed (polyfork.dev/licensing)
+book_stack	polyfork	exercise-book-stack-266d9d	free, no credit needed (polyfork.dev/licensing)
+backpack	polyfork	pupil-backpack-d9b5fb	free, no credit needed (polyfork.dev/licensing)
+houseplant	polyfork	floor-houseplant-8fad17	free, no credit needed (polyfork.dev/licensing)
+waste_basket	polyfork	wire-trash-basket-269c1c	free, no credit needed (polyfork.dev/licensing)
+mug	polyfork	office-mug-8afee0	free, no credit needed (polyfork.dev/licensing)
+headphones	polyfork	headphones-d3e940	free, no credit needed (polyfork.dev/licensing)
+smartphone	polyfork	smartphone-5f05e5	free, no credit needed (polyfork.dev/licensing)
+alarm_clock	sculta	kit3d/src/alarm_clock.sculta	our own
+table_lamp	sozai	kaykit:furniture-bits/lamp_table	CC0-1.0
+hospital_bed	polyfork	hospital-bed-31132d	free, no credit needed (polyfork.dev/licensing)
+bedside_locker	polyfork	bedside-locker-0e1723	free, no credit needed (polyfork.dev/licensing)
+bed_head_panel	polyfork	bed-head-service-panel-67f6f6	free, no credit needed (polyfork.dev/licensing)
+iv_stand	polyfork	iv-drip-stand-20ab17	free, no credit needed (polyfork.dev/licensing)
+vital_monitor	polyfork	vital-signs-monitor-632560	free, no credit needed (polyfork.dev/licensing)
+privacy_curtain	polyfork	privacy-curtain-panel-1e1593	free, no credit needed (polyfork.dev/licensing)
+overbed_table	polyfork	overbed-table-7409a5	free, no credit needed (polyfork.dev/licensing)
+waiting_chair	polyfork	waiting-room-chair-5e20cc	free, no credit needed (polyfork.dev/licensing)
+crash_cart	polyfork	crash-cart-201b46	free, no credit needed (polyfork.dev/licensing)
+scrub_sink	polyfork	scrub-sink-station-3cefec	free, no credit needed (polyfork.dev/licensing)
+medicine_cabinet	polyfork	medicine-cabinet-a9f13d	free, no credit needed (polyfork.dev/licensing)
+wheelchair	polyfork	wheelchair-0584dc	free, no credit needed (polyfork.dev/licensing)
+hand_sanitiser	polyfork	hand-sanitiser-dispenser-a48460	free, no credit needed (polyfork.dev/licensing)
+clinical_bin	polyfork	clinical-waste-bin-471ff3	free, no credit needed (polyfork.dev/licensing)
+bistro_table	polyfork	bistro-table-877a6d	free, no credit needed (polyfork.dev/licensing)
+bistro_chair	polyfork	bistro-chair-7c354d	free, no credit needed (polyfork.dev/licensing)
+service_counter	polyfork	service-counter-module-3072ff	free, no credit needed (polyfork.dev/licensing)
+pastry_case	polyfork	pastry-display-case-8bcce5	free, no credit needed (polyfork.dev/licensing)
+espresso_machine	polyfork	espresso-machine-a2db84	free, no credit needed (polyfork.dev/licensing)
+pos_terminal	polyfork	pos-terminal-f1273c	free, no credit needed (polyfork.dev/licensing)
+back_bar_shelf	polyfork	back-bar-shelf-unit-11ab89	free, no credit needed (polyfork.dev/licensing)
+menu_board	polyfork	chalkboard-menu-board-a24d9d	free, no credit needed (polyfork.dev/licensing)
+olive_tree	polyfork	potted-olive-tree-7eee05	free, no credit needed (polyfork.dev/licensing)
+coffee_cup	polyfork	takeaway-coffee-cup-1fd6dd	free, no credit needed (polyfork.dev/licensing)
+cake_stand	polyfork	cake-stand-ee7396	free, no credit needed (polyfork.dev/licensing)
+herb_pot	polyfork	table-herb-pot-3c0cf4	free, no credit needed (polyfork.dev/licensing)
+drinks_fridge	polyfork	glass-door-drinks-fridge-21f077	free, no credit needed (polyfork.dev/licensing)
+wall_sconce	polyfork	cafe-wall-sconce-1ee40b	free, no credit needed (polyfork.dev/licensing)
+coffee_grinder	polyfork	coffee-grinder-6f962a	free, no credit needed (polyfork.dev/licensing)
+bed	polyfork	bed-6e10e8	free, no credit needed (polyfork.dev/licensing)
+bedside_table	polyfork	bedside-table-3f2b80	free, no credit needed (polyfork.dev/licensing)
+wardrobe	polyfork	wardrobe-f3b2f2	free, no credit needed (polyfork.dev/licensing)
+chest_of_drawers	polyfork	chest-of-drawers-cbe3e7	free, no credit needed (polyfork.dev/licensing)
+office_desk	polyfork	office-desk-021eb3	free, no credit needed (polyfork.dev/licensing)
+office_chair	polyfork	office-chair-7c9874	free, no credit needed (polyfork.dev/licensing)
+rug	polyfork	wool-rug-ab2bd1	free, no credit needed (polyfork.dev/licensing)
+wall_art	polyfork	framed-wall-art-d2c8a2	free, no credit needed (polyfork.dev/licensing)
+dressing_mirror	polyfork	dressing-mirror-7c0871	free, no credit needed (polyfork.dev/licensing)
+laundry_basket	polyfork	laundry-basket-16ed8e	free, no credit needed (polyfork.dev/licensing)
+bath	polyfork	bath-fad968	free, no credit needed (polyfork.dev/licensing)
+vanity	polyfork	vanity-basin-unit-3becd9	free, no credit needed (polyfork.dev/licensing)
+toilet	polyfork	toilet-2edbd9	free, no credit needed (polyfork.dev/licensing)
+shower	polyfork	shower-enclosure-a50c16	free, no credit needed (polyfork.dev/licensing)
+towel_rail	polyfork	towel-rail-81254f	free, no credit needed (polyfork.dev/licensing)
+mirror_cabinet	polyfork	mirror-cabinet-3cb9fd	free, no credit needed (polyfork.dev/licensing)
+basket	polyfork	woven-storage-basket-983d80	free, no credit needed (polyfork.dev/licensing)
+whiteboard	polyfork	writing-wall-whiteboard-a3163e	free, no credit needed (polyfork.dev/licensing)
+bookshelf	polyfork	bookshelf-5e881a	free, no credit needed (polyfork.dev/licensing)
+noticeboard	polyfork	noticeboard-wall-run-1f7ea8	free, no credit needed (polyfork.dev/licensing)
+teacher_desk	polyfork	faculty-office-desk-a6575a	free, no credit needed (polyfork.dev/licensing)
+lockers	polyfork	locker-bank-1784b8	free, no credit needed (polyfork.dev/licensing)
+school_chair	polyfork	seminar-chair-stacking-4f7734	free, no credit needed (polyfork.dev/licensing)
+class_board	polyfork	whiteboard-ea98f7	free, no credit needed (polyfork.dev/licensing)
+market_stall	polyfork	christmas-market-stall-e0ebe9	free, no credit needed (polyfork.dev/licensing)
+crate	polyfork	wooden-crate-b9c96a	free, no credit needed (polyfork.dev/licensing)
+cargo_crate	polyfork	cargo-crate-696892	free, no credit needed (polyfork.dev/licensing)
+dining_table	polyfork	dining-table-7af83a	free, no credit needed (polyfork.dev/licensing)
+lounge_sofa	polyfork	lounge-sofa-c34b3e	free, no credit needed (polyfork.dev/licensing)
+chandelier	polyfork	crystal-chandelier-55d279	free, no credit needed (polyfork.dev/licensing)
+layer_cake	polyfork	layer-cake-45d142	free, no credit needed (polyfork.dev/licensing)
+bookcase	sculta	kit3d/src/bookcase.sculta	our own
+egg	sculta	kit3d/src/egg.sculta	our own
+water_bottle	sculta	kit3d/src/water_bottle.sculta	our own
+briefcase	polyfork	briefcase-fbb052	free, no credit needed (polyfork.dev/licensing)
+broken_egg	polyfork	fried-egg-bdcd3f	free, no credit needed (polyfork.dev/licensing)
+egg_tray	sculta	kit3d/src/egg_tray.sculta	our own
+door_handle	sculta	kit3d/src/door_handle.sculta	our own
+trombone	polyfork	trombone-f9069e	free, no credit needed (polyfork.dev/licensing)
+kit_bag	polyfork	kit-bag-7d617f	free, no credit needed (polyfork.dev/licensing)
+throw_blanket	polyfork	throw-blanket-f1ab26	free, no credit needed (polyfork.dev/licensing)
+bowl	sozai	kaykit:restaurant-bits/bowl	CC0-1.0
+hedge	polyfork	clipped-hedge-run-6b1e58	free, no credit needed (polyfork.dev/licensing)
+bush	polyfork	bush-8bb596	free, no credit needed (polyfork.dev/licensing)
+television	polyfork	flat-screen-television-97b1f3	free, no credit needed (polyfork.dev/licensing)
+soft_chair	polyfork	lounge-armchair-5a72ca	free, no credit needed (polyfork.dev/licensing)
+lecture_seats	polyfork	lecture-theatre-seating-run-71475a	free, no credit needed (polyfork.dev/licensing)
+lecture_riser	polyfork	lecture-theatre-riser-run-5f246a	free, no credit needed (polyfork.dev/licensing)
+bus_shelter	polyfork	bus-stop-shelter-3355c2	free, no credit needed (polyfork.dev/licensing)
+floor_lamp	polyfork	floor-lamp-f0ba3f	free, no credit needed (polyfork.dev/licensing)
+shade_tree	polyfork	broad-canopy-shade-tree-e7c4a2	free, no credit needed (polyfork.dev/licensing)
+birch_tree	polyfork	birch-tree-181b33	free, no credit needed (polyfork.dev/licensing)
+street_light	polyfork	avenue-street-light-b7000e	free, no credit needed (polyfork.dev/licensing)
+park_bench	polyfork	park-bench-3059dc	free, no credit needed (polyfork.dev/licensing)
+street_bin	polyfork	street-litter-bin-005526	free, no credit needed (polyfork.dev/licensing)
+bicycle	polyfork	parked-bicycle-d07a59	free, no credit needed (polyfork.dev/licensing)
+old_hatchback	polyfork	hatchback-80s-e95554	free, no credit needed (polyfork.dev/licensing)
+compact_car	polyfork	compact-hatchback-386417	free, no credit needed (polyfork.dev/licensing)
+ambulance	polyfork	ambulance-van-29919a	free, no credit needed (polyfork.dev/licensing)
+vending_machine	polyfork	vending-machine-471c29	free, no credit needed (polyfork.dev/licensing)
+traffic_light	polyfork	traffic-light-pole-1d24fa	free, no credit needed (polyfork.dev/licensing)
+fire_extinguisher	polyfork	fire-extinguisher-74d502	free, no credit needed (polyfork.dev/licensing)
+reading_table	polyfork	reading-table-lit-lamps-efeb3e	free, no credit needed (polyfork.dev/licensing)
+library_shelf	polyfork	library-shelf-run-570904	free, no credit needed (polyfork.dev/licensing)
+book_stacks	polyfork	library-book-stack-double-ce8d7f	free, no credit needed (polyfork.dev/licensing)
+water_fountain	polyfork	water-fountain-bottle-filler-919fbb	free, no credit needed (polyfork.dev/licensing)
+projector_screen	sozai	polyhaven:projector_screen	CC0-1.0
+flower_bed	polyfork	flower-bed-708e73	free, no credit needed (polyfork.dev/licensing)
+bike_rack	polyfork	bicycle-parking-rack-282058	free, no credit needed (polyfork.dev/licensing)
+burger	sozai	kaykit:restaurant-bits/food_burger	CC0-1.0
+beanbag	sculta	kit3d/src/beanbag.sculta	our own
+round_bush	sculta	kit3d/src/round_bush.sculta	our own
+salad	sculta	kit3d/src/salad.sculta	our own
+fries	sculta	kit3d/src/fries.sculta	our own
+fry	sculta	kit3d/src/fry.sculta	our own
+fork	sculta	kit3d/src/fork.sculta	our own
+toothpaste	sculta	kit3d/src/toothpaste.sculta	our own
+wallet	sculta	kit3d/src/wallet.sculta	our own
+charger	sculta	kit3d/src/charger.sculta	our own
+black_marker	sculta	kit3d/src/black_marker.sculta	our own
+teddy_bear	sculta	kit3d/src/teddy_bear.sculta	our own
+nail_polish	sculta	kit3d/src/nail_polish.sculta	our own
+black_boots	sculta	kit3d/src/black_boots.sculta	our own
+oxygen_mask	sculta	kit3d/src/oxygen_mask.sculta	our own
+open_bag	sculta	kit3d/src/open_bag.sculta	our own
+tape_car	polyfork	hatchback-80s-e95554 + our own tape (kit3d/tape.py)	free, no credit needed (polyfork.dev/licensing)
+taxi	polyfork	yellow-cab-8df4a0	free, no credit needed (polyfork.dev/licensing)
+pillow	sculta	kit3d/src/pillow.sculta	our own
+tray	sculta	kit3d/src/tray.sculta	our own
+trombone_case	sculta	kit3d/src/trombone_case.sculta	our own
+pencil_cup	sculta	kit3d/src/pencil_cup.sculta	our own
+side_mirror	sculta	kit3d/src/side_mirror.sculta	our own
+premium_car	sketchfab	https://sketchfab.com/3d-models/tesla-2018-model-3-5ef9b845aaf44203b6d04e2c677e444f	CC-BY 4.0, CREDIT NEEDED: "Tesla 2018 Model 3" by Ameer Studio (changed: colours, badges removed)
+premium_car_shell	sketchfab	https://sketchfab.com/3d-models/tesla-2018-model-3-5ef9b845aaf44203b6d04e2c677e444f	CC-BY 4.0, CREDIT NEEDED: "Tesla 2018 Model 3" by Ameer Studio (changed: colours, badges removed)
+wheeled_suitcase	polyfork	spinner-suitcase-1a55f1	free, no credit needed (polyfork.dev/licensing)
+old_suitcase	polyfork	suitcase-6c392f	free, no credit needed (polyfork.dev/licensing)
+box_truck	polyfork	box-truck-7ac56a	free, no credit needed (polyfork.dev/licensing)
+city_bus	polyfork	apron-passenger-bus-c46aef	free, no credit needed (polyfork.dev/licensing)
+train_car	polyfork	commuter-train-car-58ad69	free, no credit needed (polyfork.dev/licensing)
+trash_can	sozai	polyhaven:metal_trash_can	CC0-1.0
+oak_leaf	polyfork	fallen-oak-leaf-5b15fe	free, no credit needed (polyfork.dev/licensing)
+bakery_shop	poly.pizza	6BGhNQlUzRR	CC-BY | CREDIT: "Bakery" by Poly by Google, CC-BY 3.0, via Poly Pizza https://poly.pizza/m/6BGhNQlUzRR
+red_shoe	sculta	kit3d/src/red_shoe.sculta	our own
+red_shoes	sculta	kit3d/src/red_shoes.sculta	our own
+toilet_brush	sculta	kit3d/src/toilet_brush.sculta	our own
+mattress	sculta	kit3d/src/mattress.sculta	our own
+metal_bin	poly.pizza	eYNKnGlhon	CC0
+green_leaf	sculta	kit3d/src/green_leaf.sculta	our own
+lemon	polyfork	lemon-1c574f	free, no credit needed (polyfork.dev/licensing)
+ginger_root	sozai	polyhaven:food_ginger_01	CC0-1.0
+jacket	sculta	kit3d/src/jacket.sculta	our own
+soda_can	poly.pizza	KOLcdOATw6	CC0
+coat	sculta	kit3d/src/coat.sculta	our own
+ginger	sculta	kit3d/src/ginger.sculta	our own
+ginger_ale	sculta	kit3d/src/ginger_ale.sculta	our own
+clock_tower	polyfork	clock-tower-752081	free, no credit needed (polyfork.dev/licensing)
+bleacher_stand	polyfork	bleacher-stand-run-1627c2	free, no credit needed (polyfork.dev/licensing)
+street_mailbox	polyfork	mailbox-8e36e8	free, no credit needed (polyfork.dev/licensing)
+fruit_stand	polyfork	fruit-stand-4cc7d7	free, no credit needed (polyfork.dev/licensing)
+tripod_camera	polyfork	35-mm-reflex-camera-dc12e7	free, no credit needed (polyfork.dev/licensing)
+folding_chair	polyfork	folding-lawn-chair-b7ddbe	free, no credit needed (polyfork.dev/licensing)
+clipboard_board	polyfork	waybill-clipboard-05bd4a	free, no credit needed (polyfork.dev/licensing)
+muffin_cake	polyfork	muffin-e3bd16	free, no credit needed (polyfork.dev/licensing)
+vase_mid	sozai	polygonalmind:crystal-crossroads/Vase_Mid	CC0-1.0
+broken_vase_mid	sozai	polygonalmind:crystal-crossroads/Vase_Broken	CC0-1.0
+chain_fence	polyfork	chain-link-fence-run-6c3d68	free, no credit needed (polyfork.dev/licensing)
+rubble_mound	polyfork	collapse-rubble-mound-4fbfed	free, no credit needed (polyfork.dev/licensing)
+block_wall	polyfork	concrete-block-wall-02c715	free, no credit needed (polyfork.dev/licensing)
+bank_building	polyfork	bank-414f6b	free, no credit needed (polyfork.dev/licensing)
+night_train_car	polyfork	commuter-train-car-58ad69	free, no credit needed (polyfork.dev/licensing)
+hoarding	polyfork	construction-hoarding-c286ac	free, no credit needed (polyfork.dev/licensing)
+security_cam	sozai	polyhaven:security_camera_01	CC0-1.0
+station_clock	polyfork	station-clock-post-eaaf63	free, no credit needed (polyfork.dev/licensing)
+police_barricade	polyfork	police-barricade-0bbf37	free, no credit needed (polyfork.dev/licensing)
+giant_screen	polyfork	giant-video-screen-41eb12	free, no credit needed (polyfork.dev/licensing)
+lecturer_podium	polyfork	lecturer-s-podium-e77fe6	free, no credit needed (polyfork.dev/licensing)
+low_apartments	polyfork	low-apartment-block-18d65d	free, no credit needed (polyfork.dev/licensing)
+apartment_tower	polyfork	apartment-tower-ceadb5	free, no credit needed (polyfork.dev/licensing)
+parking_garage	polyfork	parking-garage-6e4f2c	free, no credit needed (polyfork.dev/licensing)
+corner_shop	polyfork	corner-shop-5aec8c	free, no credit needed (polyfork.dev/licensing)
+wooden_hammer	sozai	polyhaven:wooden_hammer_01	CC0-1.0
+bench_desk	polyfork	bench-desk-module-23c16f	free, no credit needed (polyfork.dev/licensing)
+ruined_gable	polyfork	ruined-gable-end-834895	free, no credit needed (polyfork.dev/licensing)
+clipboard	polyfork	waybill-clipboard-05bd4a	free, no credit needed (polyfork.dev/licensing)
+muffin	polyfork	muffin-e3bd16	free, no credit needed (polyfork.dev/licensing)
+vase	sozai	polygonalmind:crystal-crossroads/Vase_Mid	CC0-1.0
+broken_vase	sozai	polygonalmind:crystal-crossroads/Vase_Broken	CC0-1.0
+broken_mug	sculta	kit3d/src/broken_mug.sculta	our own
+soup_tray	sculta	kit3d/src/soup_tray.sculta	our own
+muffin_tray	sculta	kit3d/src/muffin_tray.sculta	our own
+burned_toast	sculta	kit3d/src/burned_toast.sculta	our own
+fire_hose	sculta	kit3d/src/fire_hose.sculta	our own
+walkie_talkie	sculta	kit3d/src/walkie_talkie.sculta	our own
+gavel	sculta	kit3d/src/gavel.sculta	our own
+wooden_spoon	sculta	kit3d/src/wooden_spoon.sculta	our own
+sandwich	sculta	kit3d/src/sandwich.sculta	our own
+bent_train	sculta	kit3d/src/bent_train.sculta	our own
+# 2026-12-21: the poly.pizza jacket (eeKk3ObCbf, CC0) read as a dark lump; kept in _archive/props3d_replaced/jacket_polypizza.glb, replaced by our own Sculta jacket
+kit3d/vendor/pinata/three-pinata.es.js: @dgreenheck/three-pinata 2.0.1 (MIT, Dan Greenheck), breaks a mesh into Voronoi pieces. npm, 2026-12-22.
+kit3d/vendor/rapier/rapier.mjs: @dimforge/rapier3d-deterministic-compat 0.19.3 (Apache-2.0, Dimforge), physics that gives the same result on every run. npm, 2026-12-22.
+escalator	polyfork	escalator-flight-139f86	free, no credit needed (polyfork.dev/licensing)

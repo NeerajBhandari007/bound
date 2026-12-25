@@ -1,0 +1,10 @@
+// what-if-crush-secret-villain (2026-12-20): level one of the Fifth Street Garage, the pieces both rooms share. garage_night = the night it came down (the ceiling sags and stays up over the blue car), garage_gap = a year later by daylight.
+// The car, the two shoe prints and the cracks are at the same spots in both.
+import { crack } from 'http://local/kit3d/storybits.js';
+export const CAR = [0, -1.5], PRINT = [0.55, 0.75];
+export function prints(k) { const { THREE } = k; return k.furniture('shoePrints', { movable: true, block: false, occlude: false, pad: 0 }, () => {
+  const shoe = q => { const s = new THREE.Shape(), b = (...a) => s.bezierCurveTo(...a.map(v => v * q)); s.moveTo(-0.045 * q, -0.13 * q); b(-0.07, -0.02, -0.07, 0.1, -0.02, 0.14); b(0.05, 0.17, 0.075, 0.06, 0.05, -0.02); b(0.045, -0.08, 0.055, -0.12, 0.03, -0.15); b(0, -0.17, -0.035, -0.165, -0.045, -0.13); return new THREE.ShapeGeometry(s, 16); };
+  for (const s of [-1, 1]) for (const [q, c, y] of [[1.28, '#d8d2ce', 0.02], [1.1, '#6f6a74', 0.024], [0.94, '#2a2530', 0.028]]) { const m = new THREE.Mesh(shoe(q), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.rotation.set(-Math.PI / 2, 0, -s * 0.16); m.scale.x = s; m.position.set(PRINT[0] + s * 0.13, y, PRINT[1]); m.userData.noLine = true; k.add(m, false); } }); }
+export function cracks(k) { let L = []; const [x, z] = PRINT; k.furniture('kickCracks', { movable: true, block: false, occlude: false, pad: 0 }, () => {
+  L = [[[x, 0.016, z + 0.1], [x + 0.35, 0.016, z + 2.4], [x - 0.3, 0.016, z + 5], [x + 0.5, 0.016, z + 9.5]], [[x - 0.15, 0.016, z], [x - 1.3, 0.016, z + 1.3], [x - 2.1, 0.016, z + 3.2]], [[x + 0.15, 0.016, z], [x + 1.5, 0.016, z + 1.0], [x + 2.6, 0.016, z + 2.8]]].map((p, i) => crack(k, p, { w: i ? 0.08 : 0.15, n: 7, jag: 0.42, branch: 0.55, color: '#1f1a26', seed: 4 + i * 3 })); });
+  const draw = u => L.forEach(f => f(u)); k.motion('kickCracks', { run: (t, p) => draw(Math.min(0.999, t / (p.dur || 1.2))), stay: () => draw(1) }, () => draw(1)); draw(1); return draw; }

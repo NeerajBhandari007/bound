@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script src="http://local/engine/lib/util.js"></script><script src="http://local/engine/lib/character.js"></script>
+<script type="module">
+// any props of ours in the real room, light and look: python -I kit3d/props.py look table_lamp mug globe
+// every prop is scaled to the same size here; its real size in metres is printed
+import * as THREE from 'three'; import { openRoom } from 'http://local/kit3d/stage3d.js'; import { loadProp } from 'http://local/kit3d/props.js';
+const Q = new URLSearchParams(location.search), [X, Z] = (Q.get('at') || '0.1,-0.6').split(',').map(Number) /* &room=<place>&at=x,z : another place, for example one in daylight */, names = Q.get('p').split(','), st = await openRoom(Q.get('room') || 'bedroom_day', { without: ['chair'] }), n = names.length, gap = Math.min(0.75, 2.4 / n), info = {};
+const shapes = []; let i = 0; for (const x of names) { const p = await loadProp(`http://local/assets/library/props3d/${x}.glb`), s = p.userData.size, big = Math.max(s.x, s.y, s.z), k = gap * 0.8 / big; info[x] = { metres: s.toArray().map(v => +v.toFixed(2)), paints: p.userData.paints }; p.scale.setScalar(k); p.position.set((i++ - (n - 1) / 2) * gap + X, 0, Z); p.rotation.y = +(Q.get('turn') || 0.5) /* &turn=radians: a label turned to the camera (2026-12-19) */; shapes.push(p.clone()); st.scene.add(p); }
+const view = () => st.look([X, 0.8, Z + 1.6], [X, 0.24, Z], 44); st.ready({ views: { all: view } });
+// frame 1 = only the outline of the things, white on black: cuts them out of frame 0 (pictures for thought bubbles, 2026-12-19)
+const mask = () => { const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }), s = new THREE.Scene(), w = new THREE.MeshBasicMaterial({ color: '#fff', side: THREE.DoubleSide }); r.setSize(1920, 1080, false); s.background = new THREE.Color('#000'); shapes.forEach(p => { p.traverse(m => { if (m.isMesh) m.material = w; }); s.add(p); }); r.render(s, st.camera); r.domElement.style.zIndex = 9; document.body.appendChild(r.domElement); };
+window.renderFrame = f => { view(); if (+f === 1) mask(); else st.draw('all', 0); }; window.BAKE = st.joined; window.FOCUS = info; window.FRAMES = 1; window.READY = true;
+</script></body></html>

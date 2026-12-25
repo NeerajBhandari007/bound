@@ -1,0 +1,6 @@
+# a toilet brush, bristles up, held by the stick: 46 cm
+stick = cyl(0.011,0.32,segs=20,at=(0,0,0.16)) | mat("stick",color=(0.95,0.95,0.98),roughness=0.4)
+knob = sphere(0.018,segs=20) | move(0,0,0.0) | mat("knob",color=(0.36,0.66,0.80))
+neck = cyl(0.018,0.03,segs=20,at=(0,0,0.325)) | mat("neck",color=(0.36,0.66,0.80))
+head = revolve([(0,0.335),(0.032,0.338),(0.046,0.36),(0.05,0.395),(0.044,0.43),(0.026,0.452),(0,0.456)],segs=30) | smooth(60) | mat("bristle",color=(0.78,0.87,0.93),roughness=1)
+rings = add([torus(R,0.004,segs=30,rings=8) | move(0,0,z) for (R,z) in [(0.045,0.36),(0.0495,0.385),(0.048,0.41),(0.039,0.437)]]) | mat("ring",color=(0.52,0.68,0.80),roughness=1)

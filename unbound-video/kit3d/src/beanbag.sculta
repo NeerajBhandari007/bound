@@ -1,0 +1,5 @@
+# a big soft beanbag, dented where people sit, 95 cm wide; front = -y
+_b = revolve([(0,0),(0.36,0),(0.45,0.07),(0.475,0.18),(0.44,0.32),(0.33,0.47),(0.19,0.60),(0.08,0.69),(0.0,0.71)],segs=40)
+bag = _b | cut(sphere(0.42,segs=36), at=(0,-0.40,0.66)) | smooth(50) | mat("cloth",color=(0.86,0.42,0.30),roughness=0.95)
+seams = add([tube([(0.452*sin(a),0.452*cos(a),0.075),(0.479*sin(a),0.479*cos(a),0.18),(0.445*sin(a),0.445*cos(a),0.32),(0.335*sin(a),0.335*cos(a),0.47),(0.195*sin(a),0.195*cos(a),0.60),(0.07*sin(a),0.07*cos(a),0.695)],r=0.006) for a in [0,0.9,-0.9]]) | mat("seam",color=(0.62,0.27,0.20),roughness=0.95)
+loop = torus(0.035,0.009,segs=20,rings=8) | rot(90,0,0) | move(0,0.03,0.735) | mat("seam2",color=(0.62,0.27,0.20))

@@ -1,0 +1,9 @@
+# a canteen tray with his lunch: a plate with a burger, a carton and an apple, 44 x 32 cm; front = -y
+base = box(0.44,0.32,0.012,at=(0,0,0.006)) | bevel(all,0.004) | mat("tray",color=(0.86,0.45,0.24),roughness=0.7)
+rim = add([box(0.44,0.012,0.026,at=(0,0.154,0.016)),box(0.44,0.012,0.026,at=(0,-0.154,0.016)),box(0.012,0.32,0.026,at=(0.214,0,0.016)),box(0.012,0.32,0.026,at=(-0.214,0,0.016))]) | mat("rim",color=(0.74,0.35,0.18),roughness=0.7)
+plate = cyl(0.105,0.014,segs=32,at=(-0.07,0,0.014)) | mat("plate",color=(0.95,0.94,0.92))
+bun = add([cyl(0.062,0.022,segs=28,at=(-0.07,0,0.028)), sphere(0.066,segs=28) | scale(1,1,0.62) | move(-0.07,0,0.072)]) | smooth(50) | mat("bun",color=(0.87,0.60,0.30),roughness=0.85)
+patty = cyl(0.067,0.017,segs=28,at=(-0.07,0,0.051)) | mat("patty",color=(0.38,0.20,0.13))
+leaf = cyl(0.073,0.007,segs=12,at=(-0.07,0,0.068)) | mat("leaf",color=(0.42,0.70,0.30))
+milk = box(0.06,0.06,0.1,at=(0.125,0.07,0.062)) | bevel(all,0.003) | mat("milk",color=(0.62,0.80,0.95))
+apple = sphere(0.037,segs=24) | move(0.125,-0.065,0.05) | mat("apple",color=(0.86,0.24,0.22),roughness=0.5)

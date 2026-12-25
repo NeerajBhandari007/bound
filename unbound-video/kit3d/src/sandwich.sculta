@@ -1,0 +1,7 @@
+# a thick sandwich lying flat, its layers seen from every side, drawn bigger than real so it reads in a hand (what-if-crush-secret-villain 2026-12-20)
+crust = add([box(0.17,0.15,0.028,at=(0,0,0.014)), box(0.17,0.15,0.03,at=(0,0,0.095))]) | mat("crust",color=(0.70,0.42,0.20),roughness=0.95)
+bread = add([box(0.15,0.13,0.034,at=(0,0,0.014)), box(0.15,0.13,0.036,at=(0,0,0.095))]) | mat("bread",color=(0.96,0.86,0.66),roughness=1.0)
+ham = box(0.178,0.158,0.014,at=(0,0,0.036)) | mat("ham",color=(0.90,0.48,0.50),roughness=0.8)
+cheese = box(0.172,0.166,0.012,at=(0.004,0,0.050)) | mat("cheese",color=(0.98,0.76,0.22),roughness=0.8)
+tomato = add([cyl(0.046,0.014,segs=20) | move(-0.045,-0.036,0.063), cyl(0.046,0.014,segs=20) | move(0.045,-0.036,0.063), cyl(0.046,0.014,segs=20) | move(-0.045,0.036,0.063), cyl(0.046,0.014,segs=20) | move(0.045,0.036,0.063)]) | mat("tomato",color=(0.85,0.20,0.16),roughness=0.7)
+lettuce = box(0.188,0.170,0.012,at=(0,0,0.076)) | mat("lettuce",color=(0.40,0.70,0.28),roughness=0.9)

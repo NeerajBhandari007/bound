@@ -1,0 +1,255 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="importmap">{"imports":{"three":"http://local/three.module.min.js","three/addons/":"http://local/jsm/"}}</script>
+<script type="module">
+// Renders one room (rooms/<name>.js) for tools/room3d.mjs: the background plate, an occluder cut-out per piece of
+// furniture, and the stage data (projection, floor, doors, furniture footprints, marks) -> room.json.
+// World = the engine's 1920x1080 frame coordinates. The plate covers RECT (25% overscan) so the camera can move.
+import * as THREE from 'three';
+import { makeKit } from './kit.js';
+import * as miko from './miko.js';
+import { EffectComposer } from 'http://local/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'http://local/jsm/postprocessing/RenderPass.js';
+import { GTAOPass } from 'http://local/jsm/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'http://local/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'http://local/jsm/postprocessing/OutputPass.js';
+const SQ = new URLSearchParams(location.search); let LOOK = false; const SOFT = { rad: +(SQ.get('rad') || 28), ao: +(SQ.get('ao') || 1.6), bloom: +(SQ.get('bloom') || 0.2), rough: +(SQ.get('rough') || 0.8), expo: +(SQ.get('expo') || 1.05) };
+const q = new URLSearchParams(location.search); const name = q.get('room');
+const mod0 = await import('./rooms/' + name + '.js'), mod = mod0.default || mod0; if (mod.load) await mod.load();   // ready-made 3D furniture and short-list rooms (kit3d/rooms) too, as in kit3d/stage3d.js (2026-12-16)
+ LOOK = mod.look === 'soft' || SQ.get('soft') === '1'; if (mod.softOpts && !SQ.get('ao')) Object.assign(SOFT, mod.softOpts);   // a room can tune its soft light (indoor: gentler corners, less glow)
+// HOUSE STYLE (owner 2026-12-11 "a skill which handles everything"): every room not built with the room kit gets our look
+// automatically (miko.js restyle / housePost / grade: one main light, haze, our colour numbers). ?house=0 = the old look.
+let HOUSE = mod.recipe !== 'miko' && SQ.get('house') !== '0'; if (HOUSE) { LOOK = true; Object.assign(SOFT, miko.soft(mod.time === 'night' || mod.time === 'any')); }
+const QUICK = SQ.get('quick') === '1';   // quick look test: half size, picture only (no cut-outs)
+const PW = QUICK ? 2400 : 4800, PH = QUICK ? 1350 : 2700, RECT = [-240, -135, 2160, 1215]; // plate pixels; world rect x0, y0, x1, y1
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(PW, PH); r.shadowMap.enabled = true; r.shadowMap.type = LOOK ? THREE.VSMShadowMap : THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = LOOK ? THREE.NeutralToneMapping : THREE.NoToneMapping; r.toneMappingExposure = LOOK ? SOFT.expo : 1;
+const S = new THREE.Scene(); S.background = new THREE.Color(mod.background || '#20242c');
+const k = makeKit(S); mod.build(k); if (HOUSE && !k.R.room) { HOUSE = false; LOOK = false; }
+// DROP STEP (owner 2026-12-12 "yes do it"): furniture with settle: true falls onto the surface below it (slopes, steps,
+// tables), lowest first, so hand-worked heights can't leave loose things floating or sunk. Rays start at the item's top.
+{ const all = []; S.traverse(o => { if (o.isMesh && o.visible && !o.userData.ink && !o.userData.backdrop) all.push(o); });
+  const rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), box3 = g => { g.updateMatrixWorld(true); return new THREE.Box3().setFromObject(g, true); };
+  const list = k.R.furniture.filter(f => f.settle).map(f => ({ f, bb: box3(f.group) })).sort((a, b) => a.bb.min.y - b.bb.min.y);
+  for (const { f } of list) { const g = f.group, bb = box3(g), own = new Set(); g.traverse(o => own.add(o));
+    const ex = (bb.max.x - bb.min.x) * 0.3, ez = (bb.max.z - bb.min.z) * 0.3, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2; let top = -Infinity;
+    for (const [px, pz] of [[cx, cz], [cx - ex, cz - ez], [cx + ex, cz - ez], [cx - ex, cz + ez], [cx + ex, cz + ez]]) {
+      rc.set(new THREE.Vector3(px, bb.max.y + 0.01, pz), dn); rc.far = bb.max.y - bb.min.y + 4; const h = rc.intersectObjects(all, false).find(q => !own.has(q.object)); if (h) top = Math.max(top, h.point.y); }
+    if (top === -Infinity && k.R.room) top = 0; if (top === -Infinity) continue;
+    g.position.y += top - bb.min.y; const nb = box3(g); f.box = [nb.min.x, nb.max.x, nb.min.z, nb.max.z]; f.top = nb.max.y; } }   // not a place (space, a screen): no room look (Miko check 2026-12-11)
+const HCAM = HOUSE ? miko.restyle(k, mod, SQ.get('view')) : null;   // the house step may angle the camera (Miko view)
+// SOFT LIGHT (owner 2026-12-11, locked: "soft light + pastel colours", after comparing with a smooth-shaded channel):
+// smooth lit materials instead of toon steps, no ink lines on the room, soft blurred shadows, darker corners (GTAO),
+// a gentle glow, neutral tone mapping. Day rooms get a brighter sky light (toon rooms were lit dark on purpose).
+// ONLY for rooms with  export const look = 'soft'  : indoor rooms (night kitchen, classroom) came out too dark with
+// smudged corners on 2026-12-11; they keep the toon look until the indoor soft light is tuned and approved.
+if (LOOK) { const cache = new Map(); S.traverse(o => { if (!o.isMesh) return; if (o.userData.ink) { if (SQ.get('ink') !== '1') o.visible = false; return; }   // ink=1: test outlines in the soft look
+  const m = o.material; if (!m || !m.isMeshToonMaterial) return; if (!cache.has(m)) cache.set(m, new THREE.MeshStandardMaterial({ color: m.color, map: m.map,
+    emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, transparent: m.transparent, opacity: m.opacity, side: m.side, roughness: SOFT.rough, metalness: 0 }));
+  o.material = cache.get(m); });
+  // round lamps (point lights) draw swirl rings with the soft (VSM) shadows (night kitchen, 2026-12-12). For EVERY room in the
+  // soft look: a round lamp never casts; its shadow comes from a soft spot light pointing down from it (the pool under a table).
+  { const pts = []; S.traverse(o => { if (o.isPointLight && o.castShadow) pts.push(o); });
+    for (const L of pts) { L.castShadow = false; const p = L.getWorldPosition(new THREE.Vector3());
+      const Sp = new THREE.SpotLight(L.color, L.intensity, (L.distance || 4) * 1.4, 1.1, 0.7, L.decay); Sp.position.copy(p); Sp.target.position.set(p.x, 0, p.z);
+      Sp.castShadow = true; Sp.shadow.mapSize.set(2048, 2048); Sp.shadow.bias = -0.0005; L.intensity *= 0.6; S.add(Sp, Sp.target); } }   // the round light keeps most of its glow on the walls around it (bedroom 2026-12-12: 0.15 lost the warm lamp corner)
+  S.traverse(o => { if (o.isLight && o.castShadow) { o.shadow.radius = SOFT.rad; o.shadow.blurSamples = 25; } });
+  // softOpts.keepLights: the room sets its own light (one main source falling off into shade, Miko-style test 2026-12-11)
+  if ((mod.time || 'day') !== 'night' && !(mod.softOpts && mod.softOpts.keepLights)) S.traverse(o => { if (o.isHemisphereLight) o.intensity = Math.max(o.intensity, 0.95);
+    else if (o.isDirectionalLight) { if (o.castShadow) o.intensity = Math.min(o.intensity, 2.0); else o.intensity = Math.max(o.intensity, 0.25); } }); }
+let cv = HCAM || mod.camera; if (SQ.get('high')) { const h = +SQ.get('high'); cv = Object.assign({}, cv, { pos: [cv.pos[0], cv.pos[1] + h, cv.pos[2]], at: [cv.at[0], cv.at[1] - h * 0.6, cv.at[2]] }); }
+// high=<m>: test a higher camera looking down
+const cam = new THREE.PerspectiveCamera(cv.fov, PW / PH, 0.05, 80); cam.position.set(...cv.pos); cam.lookAt(...cv.at); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+const out = document.createElement('canvas'); out.width = PW; out.height = PH; const o2 = out.getContext('2d');
+
+// metres -> world (engine) coordinates: a 3x4 matrix (rows), homogeneous
+const Mx = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).elements; // column-major
+const row = (i) => [Mx[i], Mx[4 + i], Mx[8 + i], Mx[12 + i]];
+const [m0, m1, , m3] = [row(0), row(1), row(2), row(3)];
+const rw = RECT[2] - RECT[0], rh = RECT[3] - RECT[1];
+const P = [m0.map((v, j) => rw / 2 * v + (RECT[0] + rw / 2) * m3[j]), m1.map((v, j) => -rh / 2 * v + (RECT[1] + rh / 2) * m3[j]), m3];
+const proj = (x, y, z) => { const h = P.map(R => R[0] * x + R[1] * y + R[2] * z + R[3]); return [h[0] / h[2], h[1] / h[2]]; };
+
+const comp = LOOK ? new EffectComposer(r) : null; if (LOOK) { comp.setSize(PW, PH); comp.addPass(new RenderPass(S, cam));
+if (SOFT.ao > 0) { const ao = new GTAOPass(S, cam, PW, PH); ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1, scale: SOFT.ao, samples: 16 }); ao.blendIntensity = SOFT.ao; { const ov = ao.overrideVisibility.bind(ao); ao.overrideVisibility = () => { ov(); S.traverse(o => { if (o.userData.beam) { ao._visibilityCache.set(o, o.visible); o.visible = false; } }); }; } comp.addPass(ao); }   // window beams (see-through light) are not solid: no corner shade from them
+if (SOFT.bloom > 0) comp.addPass(new UnrealBloomPass(new THREE.Vector2(PW / 4, PH / 4), SOFT.bloom, 0.6, 0.82));
+comp.addPass(new OutputPass()); }
+// LINES (owner 2026-12-12: "miko is crisper due to these lines"): Miko draws a bold dark line on every edge - object
+// outlines, creases, wall corners, door panels - about 0.25% of the frame wide. Found from what the camera sees (surface
+// direction + depth), so every room and every object gets the same line; texture patterns (bricks, planks) get none.
+const LINES = LOOK && SQ.get('lines') !== '0';   // every room in the soft look gets the thin set lines, kit rooms too (owner 2026-12-12: "did you add crisp to the kitchen")   // default for every place with the house look (owner 2026-12-12: "good for default"; Miko has them indoors and out, day and night)
+function edgeMask() {
+  const mk = () => new THREE.WebGLRenderTarget(PW, PH, { depthBuffer: true }), rtN = mk(), rtI = mk(), hid = [], saved = [];
+  const decal = o => !o.userData.solid && o.geometry && o.geometry.type === 'PlaneGeometry' && (() => { const v = new THREE.Vector3(); o.getWorldScale(v); return o.geometry.parameters.width * o.geometry.parameters.height * v.x * v.y < 6; })();   // paint on a surface (court lines, labels): Miko gives it no outline; a doorway (userData.solid) is not paint: it hides the wall trim behind it (classroom 2026-12-12)
+  const softFx = o => o.isMesh && o.material && o.material.transparent && o.material.depthWrite === false;   // smoke, glows, haze cards (garage fire 2026-12-12): soft see-through, no outline round the card
+  S.traverse(o => { if (o.visible && (o.userData.ink || o.userData.beam || o.isPoints || o.isLine || softFx(o) || (o.isMesh && decal(o)))) { hid.push(o); o.visible = false; } });
+  const bg = S.background, fog = S.fog; S.background = null; S.fog = null; const tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0x000000, 0);
+  S.overrideMaterial = new THREE.MeshNormalMaterial(); r.setRenderTarget(rtN); r.clear(); r.render(S, cam); S.overrideMaterial = null;
+  let id = 1; S.traverse(o => { if (o.isMesh && o.visible) { saved.push([o, o.material]); const c = (id++ * 2654435761) >>> 8; o.material = new THREE.MeshBasicMaterial({ color: c & 0xffffff, side: o.material.side }); } });   // one flat colour per object
+  r.setRenderTarget(rtI); r.clear(); r.render(S, cam); saved.forEach(([o, m]) => { o.material.dispose(); o.material = m; });
+  S.background = bg; S.fog = fog; hid.forEach(o => { o.visible = true; });
+  const rad = Math.max(1.0, PW * 0.0005);   // Miko set lines are thin (~1.5 px of 1280); only the characters get the bold outline
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { tN: { value: rtN.texture }, tI: { value: rtI.texture }, px: { value: new THREE.Vector2(rad / PW, rad / PH) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform sampler2D tN; uniform sampler2D tI; uniform vec2 px; varying vec2 vUv;
+      vec3 N(vec2 u){ return texture2D(tN, u).xyz * 2.0 - 1.0; }
+      void main(){ vec3 n0 = N(vUv); vec4 i0 = texture2D(tI, vUv); float e = 0.0;
+        for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; vec2 o = vec2(cos(a), sin(a)) * px; vec4 ia = texture2D(tI, vUv + o);
+          if (distance(ia, i0) > 0.004) e = 1.0;                                            // another object starts here: its outline
+          e = max(e, smoothstep(0.25, 0.45, 1.0 - dot(n0, N(vUv + o)))); }                  // a crease of the same object (box edge, wall corner)
+        gl_FragColor = vec4(e, 0.0, 0.0, 1.0); }` }));
+  const qs = new THREE.Scene(); qs.add(q); const rt2 = mk(); r.setRenderTarget(rt2); r.render(qs, new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1));
+  const px = new Uint8Array(PW * PH * 4); r.readRenderTargetPixels(rt2, 0, 0, PW, PH, px); r.setRenderTarget(null); r.toneMapping = tm; [rtN, rtI, rt2].forEach(t => t.dispose());
+  return px;
+}
+let EDGE = null;
+function drawLines(o2) {
+  if (!EDGE) EDGE = edgeMask();
+  const im = o2.getImageData(0, 0, PW, PH), d = im.data, ink = [42, 34, 48];
+  for (let y = 0; y < PH; y++) { const sy = (PH - 1 - y) * PW; for (let x = 0; x < PW; x++) { const e = EDGE[(sy + x) * 4] / 255 * 0.5; if (e <= 0) continue; const i = (y * PW + x) * 4;   // a darker shade of the surface itself (Miko), not black ink
+    d[i] *= 1 - e; d[i + 1] *= 1 - e * 0.95; d[i + 2] *= 1 - e * 0.85; } }
+  o2.putImageData(im, 0, 0);
+}
+const shoot = () => {
+  if (LOOK) comp.render(); else r.render(S, cam); o2.drawImage(r.domElement, 0, 0);
+  if (HOUSE) miko.housePost(o2, PW, PH); else if (mod.post) mod.post(o2, PW, PH);
+  if (LINES) drawLines(o2);
+  // contrast numbers for the fog check (tools/room3d.mjs): luminance percentiles over the neutral frame
+  const tone = (() => { const fx0 = Math.round(PW * 0.1), fy0 = Math.round(PH * 0.1), fw = Math.round(PW * 0.8), fh = Math.round(PH * 0.8), q = o2.getImageData(fx0, fy0, fw, fh).data, L = [];
+    let sat = 0; for (let i = 0; i < q.length; i += 4 * 97) { const r = q[i] / 255, g = q[i + 1] / 255, b = q[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b); L.push(0.2126 * r + 0.7152 * g + 0.0722 * b); sat += (mx - mn) / (mx + 1e-6); }
+    L.sort((a, b) => a - b); const pc = (p) => L[Math.floor(p * (L.length - 1))]; return { p5: pc(0.05), p50: pc(0.5), p95: pc(0.95), sat: sat / L.length }; })();
+  // light unsharp mask (amount 0.6, 3x3): the plate is shown at 1-2x; without it edges read soft next to the inked characters
+  if (!LOOK) { const im = o2.getImageData(0, 0, PW, PH), s0 = new Uint8ClampedArray(im.data), dd = im.data, rw4 = PW * 4;
+    for (let y = 1; y < PH - 1; y++) for (let x = 1; x < PW - 1; x++) { const i = y * rw4 + x * 4;
+      for (let c = 0; c < 3; c++) { const k = i + c, blur = (s0[k - 4] + s0[k + 4] + s0[k - rw4] + s0[k + rw4] + 4 * s0[k]) / 8; dd[k] = s0[k] + 0.6 * (s0[k] - blur); } }
+    o2.putImageData(im, 0, 0); }
+  const img = o2.getImageData(0, 0, PW, PH), d = img.data; let s = 7; for (let i = 0; i < d.length; i += 4) { s = (s * 16807) % 2147483647; const n = ((s & 255) - 128) * 0.035; d[i] += n; d[i + 1] += n; d[i + 2] += n; } o2.putImageData(img, 0, 0);
+  return { tone, jpg: out.toDataURL('image/jpeg', 0.93) };
+};
+// cut-out masks must be pure white: the soft look's tone mapping turned white into light grey, so cut-outs came out
+// see-through (owner 2026-12-11: Dad's body showed through the counter)
+const maskRender = () => { const tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.render(S, cam); r.toneMapping = tm; };
+// fill check (owner 2026-12-11: "this doesn't look miko style" - an empty gym): Miko rooms are lived-in, things everywhere.
+// Rays from the camera over a 48x27 grid: the share that lands on things (furniture, props, pictures, windows) and not on
+// bare shell (walls, floor, ceiling). tools/room3d.mjs fails a room under the bar measured from the approved Miko rooms.
+function fillOf() {
+  const rc = new THREE.Raycaster(), objs = [], v = new THREE.Vector3(); S.traverse(o => { if (o.isMesh && o.visible && !o.userData.ink && !o.userData.backdrop) objs.push(o); });
+  let n = 0, t = 0;
+  for (let j = 0; j < 27; j++) for (let i = 0; i < 48; i++) { rc.setFromCamera({ x: (i + 0.5) / 48 * 2 - 1, y: 1 - (j + 0.5) / 27 * 2 }, cam); const h = rc.intersectObjects(objs, false)[0]; if (!h) continue; t++;
+    const o = h.object, g = o.geometry; let shell;
+    if (g.type === 'PlaneGeometry') { o.getWorldScale(v); shell = g.parameters.width * g.parameters.height * v.x * v.y > 6; }
+    else { const s = new THREE.Box3().setFromObject(o).getSize(v), d = [s.x, s.y, s.z].sort((a, b) => b - a); shell = d[0] * d[1] > 12; }
+    if (!shell) n++; }
+  return t ? n / t : 0;
+}
+window.render = () => {
+  if (SQ.get('dbg') === 'nospot') S.traverse(o => { if (o.isSpotLight) o.castShadow = false; });
+  if (SQ.get('dbg') === 'nosun') S.traverse(o => { if (o.isDirectionalLight) o.castShadow = false; });
+  if (SQ.get('dbg') === 'nodir') S.traverse(o => { if (o.isDirectionalLight) o.intensity = 0; });
+  if (SQ.get('dbg') === 'open') S.traverse(o => { if (o.userData.doorLeaf) o.visible = false; });
+  if (SQ.get('dbg') === 'nopoint') S.traverse(o => { if (o.isPointLight) o.castShadow = false; });
+  if (SQ.get('dbg') === 'shadow') S.traverse(o => { if (o.isMesh && o.castShadow && o.visible) { const bb = new THREE.Box3().setFromObject(o); if (bb.min.y > 1.2) { let n = ''; for (let q = o; q && !n; q = q.parent) n = q.name; console.log('SHADOW ' + (n || o.geometry.type) + ' ' + [bb.min.x, bb.min.y, bb.min.z, bb.max.y].map(v => v.toFixed(2)).join(',')); } } });
+  const { tone, jpg: plate } = shoot();
+  const fill = fillOf();
+  if (QUICK) return { plate, tone, fill, quick: true };
+
+  // occluders: a mask render per piece of furniture (white = it, black = everything else, same depth test)
+  const BLACK = new THREE.MeshBasicMaterial({ color: '#000' }), WHITE = new THREE.MeshBasicMaterial({ color: '#fff' }), WHITEB = new THREE.MeshBasicMaterial({ color: '#fff', side: THREE.BackSide });
+  const meshes = []; S.traverse(o => { if (o.isMesh) meshes.push([o, o.material]); });
+  const bg = S.background; S.background = new THREE.Color('#000'); const fogWas = S.fog; S.fog = null;   // fog off for the masks: it tinted the black 'everything else' grey, so every cut-out held a faint copy of the whole scene and hid people everywhere (school_field 2026-12-13)
+  const lightsOff = []; S.traverse(o => { if (o.isLight) { lightsOff.push([o, o.castShadow]); o.castShadow = false; } });
+  const mk = document.createElement('canvas'); mk.width = PW; mk.height = PH; const m2 = mk.getContext('2d', { willReadFrequently: true });
+  const occluders = [];
+  // see-through glass (a shop window) does not hide what is behind it in the cut-out masks (2026-12-11: the bakery
+  // counter behind the window got no occluder, so Dad stood in front of the counter)
+  const glassy = meshes.filter(([o, m]) => m && m.transparent && (m.opacity == null || m.opacity < 0.5)).map(([o]) => o);
+  glassy.forEach(o => { o.visible = false; });
+  for (const f of k.R.furniture) {
+    if (!f.occlude) continue;
+    const mine = new Set(); f.group.traverse(o => { if (o.isMesh) mine.add(o); });
+    meshes.forEach(([o]) => { o.material = mine.has(o) ? (o.userData.ink ? WHITEB : WHITE) : BLACK; });
+    maskRender(); m2.clearRect(0, 0, PW, PH); m2.drawImage(r.domElement, 0, 0);
+    const md = m2.getImageData(0, 0, PW, PH).data; let x0 = PW, y0 = PH, x1 = -1, y1 = -1;
+    for (let y = 0; y < PH; y += 2) for (let x = 0; x < PW; x += 2) if (md[(y * PW + x) * 4] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) continue;
+    x0 = Math.max(0, x0 - 4); y0 = Math.max(0, y0 - 4); x1 = Math.min(PW - 1, x1 + 4); y1 = Math.min(PH - 1, y1 + 4);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, c = document.createElement('canvas'); c.width = w; c.height = h; const c2 = c.getContext('2d');
+    c2.drawImage(out, x0, y0, w, h, 0, 0, w, h); const cd = c2.getImageData(0, 0, w, h), mm = m2.getImageData(x0, y0, w, h).data;
+    for (let i = 0; i < cd.data.length; i += 4) cd.data[i + 3] = mm[i]; c2.putImageData(cd, 0, 0);
+    const [bx0, bx1, bz0, bz1] = f.box, ys = proj((bx0 + bx1) / 2, 0, (bz0 + bz1) / 2)[1];
+    occluders.push({ id: f.id, png: c.toDataURL('image/png'), rect: [RECT[0] + x0 * rw / PW, RECT[1] + y0 * rh / PH, rw * w / PW, rh * h / PH], ySort: ys });
+  }
+  glassy.forEach(o => { o.visible = true; });
+  meshes.forEach(([o, m]) => { o.material = m; }); S.background = bg; S.fog = fogWas; lightsOff.forEach(([o, c]) => { o.castShadow = c; });
+
+  // movable pieces (owner 2026-12-08: "isn't the vending machine 3D"): a piece that moves in a story (tips, slides) gets
+  // (1) a plate WITHOUT it and (2) a whole lit sprite of it (nothing cut away by what stands in front), so the engine can
+  // move the real 3D piece instead of a 2D drawing. feet = its floor corners in world px, for the tip pivot.
+  const sprites = [];
+  for (const f of k.R.furniture) {
+    if (!f.movable) continue;
+    const mine = new Set(); f.group.traverse(o => { if (o.isMesh) mine.add(o); });
+    // cutByScene (draft 1 2026-12-13, the lorry's cab tipped over the bridge edge was drawn over the deck): the rest of the
+    // room stays as an invisible depth wall, so the parts of the piece behind it are cut out of the sprite
+    const hid = [], DEPTH = new THREE.MeshBasicMaterial({ colorWrite: false }), dep = [];
+    meshes.forEach(([o]) => { if (!mine.has(o) && o.visible) { if (f.cutByScene && o.isMesh) { dep.push([o, o.material, o.renderOrder]); o.material = DEPTH; o.renderOrder = -1e6; } else { hid.push(o); o.visible = false; } } });
+    const sb = S.background; S.background = new THREE.Color('#000');
+    r.render(S, cam); const lit = document.createElement('canvas'); lit.width = PW; lit.height = PH; lit.getContext('2d').drawImage(r.domElement, 0, 0); if (HOUSE) miko.grade(lit.getContext('2d'), PW, PH);   // the sprite gets the same colour as the plate
+    if (LINES) { EDGE = null; const dv = dep.map(([o]) => { o.visible = false; return o; }); drawLines(lit.getContext('2d')); dv.forEach(o => { o.visible = true; }); EDGE = null; }   // and the same lines (only the piece is visible here; depth walls draw no lines)
+    meshes.forEach(([o]) => { if (mine.has(o)) o.material = o.userData.ink ? WHITEB : WHITE; else if (f.cutByScene && o.visible) o.material = DEPTH; }); lightsOff.forEach(([o]) => { o.castShadow = false; });
+    maskRender(); m2.clearRect(0, 0, PW, PH); m2.drawImage(r.domElement, 0, 0);
+    meshes.forEach(([o, m]) => { o.material = m; }); lightsOff.forEach(([o, c]) => { o.castShadow = c; }); hid.forEach(o => { o.visible = true; }); dep.forEach(([o, m, ro]) => { o.material = m; o.renderOrder = ro; }); S.background = sb;
+    const md = m2.getImageData(0, 0, PW, PH).data; let x0 = PW, y0 = PH, x1 = -1, y1 = -1;
+    for (let y = 0; y < PH; y += 2) for (let x = 0; x < PW; x += 2) if (md[(y * PW + x) * 4] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) continue;
+    x0 = Math.max(0, x0 - 4); y0 = Math.max(0, y0 - 4); x1 = Math.min(PW - 1, x1 + 4); y1 = Math.min(PH - 1, y1 + 4);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, c = document.createElement('canvas'); c.width = w; c.height = h; const c2 = c.getContext('2d');
+    c2.drawImage(lit, x0, y0, w, h, 0, 0, w, h); const cd = c2.getImageData(0, 0, w, h), mm = m2.getImageData(x0, y0, w, h).data;
+    for (let i = 0; i < cd.data.length; i += 4) cd.data[i + 3] = mm[i]; c2.putImageData(cd, 0, 0);
+    f.group.visible = false; EDGE = null; const without = shoot().jpg; f.group.visible = true; EDGE = null;   // no lines left behind where the piece was
+    const [bx0, bx1, bz0, bz1] = f.box, P2 = (x, z) => proj(x, 0, z).map(v => +v.toFixed(1));
+    sprites.push({ id: f.id, png: c.toDataURL('image/png'), without, rect: [RECT[0] + x0 * rw / PW, RECT[1] + y0 * rh / PH, rw * w / PW, rh * h / PH],
+      feet: { left: P2(bx0, (bz0 + bz1) / 2), right: P2(bx1, (bz0 + bz1) / 2), front: P2((bx0 + bx1) / 2, bz1), back: P2((bx0 + bx1) / 2, bz0) },
+      ySort: proj((bx0 + bx1) / 2, 0, (bz0 + bz1) / 2)[1] });
+  }
+
+  // doors open (owner 2026-12-12): the same plate with every door leaf hidden, for scenes where someone walks in or out
+  let doorsOpen = null; { const lv = []; S.traverse(o => { if (o.userData.doorLeaf) lv.push(o); }); if (lv.length) { lv.forEach(o => { o.visible = false; }); EDGE = null; doorsOpen = shoot().jpg; lv.forEach(o => { o.visible = true; }); EDGE = null; } }   // fresh lines: none left where the door leaf was
+  // several movable pieces in one shot (2026-12-08, c07: the bucket swings, then the rig falls): a plate without all of them
+  let withoutAll = null; { const mv = k.R.furniture.filter(f => f.movable); if (mv.length > 1) { mv.forEach(f => { f.group.visible = false; }); withoutAll = shoot().jpg; mv.forEach(f => { f.group.visible = true; }); } }
+  // the front of the stage floor: the depth whose centre floor point reaches the bottom of a neutral frame (y = 1080)
+  const R0 = k.R.room; let lo = R0.zB, hi = cam.position.z - 0.3; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (proj((R0.xL + R0.xR) / 2, 0, m)[1] < 1080) lo = m; else hi = m; }
+  const stage = { version: 1, room: name, time: mod.time || 'day', recipe: HOUSE ? 'house' : mod.recipe || null, plate: { rect: RECT, w: PW, h: PH }, P, personM: k.R.personM,
+    floor: { xL: R0.xL, xR: R0.xR, zB: R0.zB, zF: lo, h: R0.h },
+    doors: k.R.doors, furniture: k.R.furniture.map(f => ({ id: f.id, box: f.box, top: f.top, seat: f.seat, block: f.block, pad: f.pad })),
+    marks: k.R.marks, camera: cv, motions: Object.fromEntries(Object.entries(k.R.motion || {}).map(([id, m]) => [id, Object.keys(m.moves)])) };
+  stage.tone = tone; stage.fill = fill;
+  // structure check (owner 2026-12-08: "the chair doesn't have legs"): every solid (box / cylinder / ball) must rest on
+  // the floor, hang on a wall or the ceiling, or touch a chain of solids that does. A floating solid = a chair seat
+  // with no legs, a lamp hovering over a desk. tools/room3d.mjs fails the room on any.
+  const solids = []; S.traverse(o => { if (o.isMesh && !o.userData.ink && !o.userData.backdrop && o.geometry && !(o.geometry.type === 'PlaneGeometry')) { o.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(o);
+    // sparks, embers, bulbs: tiny unlit glowing bits are effects, meant to hang in the air (2026-12-12 fire garage)
+    if (o.material && o.material.isMeshBasicMaterial && Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) < 0.12) return;
+    let n = o.name || ''; for (let q = o.parent; q && q !== S && !n; q = q.parent) n = q.name || ''; solids.push({ bb, name: n || 'loose', o }); } });
+  const E = 0.02, RR = k.R.room, anchored = solids.map(s => s.bb.min.y <= E || s.bb.max.y >= RR.h - 0.05 || s.bb.min.x <= RR.xL + 0.06 || s.bb.max.x >= RR.xR - 0.06 || s.bb.min.z <= RR.zB + 0.06);
+  const touch = (a, b) => a.min.x <= b.max.x + E && b.min.x <= a.max.x + E && a.min.y <= b.max.y + E && b.min.y <= a.max.y + E && a.min.z <= b.max.z + E && b.min.z <= a.max.z + E;
+  // resting on any surface, sloped too (2026-12-12 hill road: cars, bins and the coach on the sloped road plane counted as
+  // floating because only boxes / cylinders held things up): a ray straight down near the piece's base hits a surface (15 cm above it to 9 cm below)
+  { const surf = []; S.traverse(o => { if (o.isMesh && o.visible && !o.userData.ink && !o.userData.backdrop) surf.push(o); }); const rc = new THREE.Raycaster();
+    solids.forEach((s, i) => { if (anchored[i]) return; const b = s.bb, cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+      for (const [x, z] of [[cx, cz], [b.min.x + 0.02, cz], [b.max.x - 0.02, cz], [cx, b.min.z + 0.02], [cx, b.max.z - 0.02]]) { rc.set(new THREE.Vector3(x, b.min.y + 0.15, z), new THREE.Vector3(0, -1, 0)); rc.far = 0.24;   // from 15 cm up: a post set a little into a slope stands on it
+        const h = rc.intersectObjects(surf, false).find(q => q.object !== s.o && !s.o.children.includes(q.object)); if (h) { anchored[i] = true; break; } } }); }
+  const ok = anchored.slice(), queue = ok.map((v, i) => v ? i : -1).filter(i => i >= 0);
+  while (queue.length) { const i = queue.pop(); solids.forEach((s, j) => { if (!ok[j] && touch(solids[i].bb, s.bb)) { ok[j] = true; queue.push(j); } }); }
+  stage.floaters = solids.filter((s, i) => !ok[i]).map(s => ({ in: s.name, at: [s.bb.min.x, s.bb.min.y, s.bb.min.z].map(v => +v.toFixed(2)), size: [s.bb.max.x - s.bb.min.x, s.bb.max.y - s.bb.min.y, s.bb.max.z - s.bb.min.z].map(v => +v.toFixed(2)) }));
+  // walk check (owner 2026-12-09: Dad and Mike walked in through the garden house wall): a solid standing on the walkable
+  // floor that is not furniture is drawn but not blocked, so people walk through it. tools/room3d.mjs fails the room on any.
+  const fgroups = new Set(k.R.furniture.map(f => f.group)), inF = o => { for (let q = o; q; q = q.parent) if (fgroups.has(q)) return true; return false; };
+  stage.unblocked = []; S.traverse(o => { if (!o.isMesh || o.userData.ink || o.userData.backdrop || !o.geometry || o.geometry.type === 'PlaneGeometry' || inF(o)) return;
+    const bb = new THREE.Box3().setFromObject(o), w = bb.max.x - bb.min.x, d = bb.max.z - bb.min.z;
+    if (bb.min.y <= 0.05 && bb.max.y - bb.min.y >= 0.6 && w * d >= 0.3 && bb.max.x > RR.xL + 0.3 && bb.min.x < RR.xR - 0.3 && bb.max.z > RR.zB + 0.3 && bb.min.z < lo - 0.3)
+      stage.unblocked.push({ at: [bb.min.x, bb.min.z, bb.max.x, bb.max.z].map(v => +v.toFixed(2)), h: +(bb.max.y - bb.min.y).toFixed(2) }); });
+  return { plate, occluders, sprites, stage, withoutAll, doorsOpen };
+};
+window.READY = true;
+</script></body></html>

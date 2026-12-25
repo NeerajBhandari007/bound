@@ -1,0 +1,4 @@
+# a slice of toast burned black, drawn bigger than real so it reads in a hand; it stands up, front = -y (what-if-crush-secret-villain 2026-12-20)
+crust = add([box(0.15,0.026,0.12,at=(0,0,0.06)), cyl(0.045,0.026,segs=24,axis=y) | move(-0.04,0,0.12), cyl(0.045,0.026,segs=24,axis=y) | move(0.04,0,0.12), box(0.08,0.026,0.04,at=(0,0,0.14))]) | mat("crust",color=(0.30,0.17,0.10),roughness=0.95)
+black = add([box(0.126,0.032,0.1,at=(0,0,0.064)), cyl(0.034,0.032,segs=24,axis=y) | move(-0.038,0,0.12), cyl(0.034,0.032,segs=24,axis=y) | move(0.038,0,0.12)]) | mat("black",color=(0.10,0.085,0.09),roughness=1.0)
+brown = add([cyl(0.013,0.035,segs=12,axis=y) | move(-0.03,0,0.04), cyl(0.009,0.035,segs=12,axis=y) | move(0.035,0,0.095), cyl(0.01,0.035,segs=12,axis=y) | move(0.02,0,0.03)]) | mat("brown",color=(0.50,0.29,0.15),roughness=1.0)

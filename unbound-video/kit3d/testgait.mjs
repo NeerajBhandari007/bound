@@ -1,0 +1,9 @@
+// Knee bend over one step cycle, our walk next to the hand-animated walks:  node kit3d/testgait.mjs
+// real people: 5 at heel landing, 15-20 just after, 0-8 in the middle of the standing step, about 60 in the swing
+import path from 'node:path'; import fs from 'node:fs'; import { ROOT, browser, open } from './page.mjs';
+const page0 = path.join(ROOT, 'kit3d/testgait.html'); fs.writeFileSync(page0, '<!doctype html><script type="importmap">{"imports":{"three":"http://local/three/build/three.module.js","three/addons/":"http://local/three/examples/jsm/"}}</script><script type="module">window.W = await import("http://local/kit3d/walker.js"); window.MV = await import("http://local/kit3d/moves.js"); window.PART = (await import("http://local/kit3d/mike3d.js")).PART; window.THREE = await import("three"); window.READY = true;</script>');
+const B = await browser(); try { const page = await open(B, page0, '', {}, [320, 200]);
+  const R = await page.evaluate(async () => { const { L1, L2 } = PART, out = {}, knee = p => { const d = Math.min(L1 + L2, p.length()); return Math.round(180 - Math.acos((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)) * 57.3); }, row = p => knee(p.foot) + (p.foot.z > 0 ? 'f' : 'b');
+    const M = await MV.loadMoves('http://local/assets/library/moves3d/quaternius.glb', 'ual'); for (const n of ['Walk_Loop', 'Walk_Formal_Loop']) { const c = M[n]; out[n + ' ' + c.dur.toFixed(2) + 's ' + MV.groundSpeed(c).toFixed(2)] = Array.from({ length: 16 }, (_, i) => row(MV.frameAt(c, i / 16 * c.dur)[1])); }
+    const w = W.makeWalker(() => 0); for (const v of [0.8, 1.1, 1.4]) { const g = w.bake({ way: t => new THREE.Vector3(0, 0, Math.max(0, t) * v), from: -0.4, go: 0, to: 5, S: 0.845, face: 0, faceEnd: 0 }); out['ours ' + v] = Array.from({ length: 30 }, (_, i) => row(g.at(2 + i / 30).f[1])); } return out; });
+  for (const k in R) console.log(k.padEnd(30), R[k].join(' ')); } finally { await B.close(); fs.rmSync(page0, { force: true }); }

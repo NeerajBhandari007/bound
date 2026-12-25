@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body><canvas id="out" width="960" height="540"></canvas>
+<script src="http://local/engine/lib/util.js"></script><script src="http://local/engine/lib/character.js"></script><script src="http://local/engine/lib/character_extra.js"></script>
+<script type="module">
+// the own 3D motions of a room's pieces (kit.js motion), moment by moment: kit3d/motionsheet.mjs
+import { openRoom } from 'http://local/kit3d/stage3d.js';
+const q = new URLSearchParams(location.search), st = await openRoom(q.get('room')), M = st.kit.R.motion || {}, F = st.kit.R.furniture.filter(f => f.movable).map(f => f.group), c = q.get('cam') ? JSON.parse(q.get('cam')) : st.ROOM.camera;
+st.ready({ moving: F }); { const w = st.kit.R.street; if (w) { w.g.position.z = -(c.street || 0); w.copies.forEach(x => { x.visible = !!c.street || !!w.always; }); } } st.look(c.pos, c.at, c.fov); if (q.get('haze') === '0') (await import('http://local/kit3d/haze.js')).hazeOff(st);
+window.moment = (list, f) => { for (const m of Object.values(M)) m.rest(); for (const [id, anim, t, p] of list) M[id].moves[anim](t, p || {}); st.scene.updateMatrixWorld(true); st.draw('', f); }; Object.assign(window, { st, M }); window.READY = true;
+</script></body></html>

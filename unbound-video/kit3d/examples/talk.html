@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script src="http://local/engine/lib/util.js"></script><script src="http://local/engine/lib/character.js"></script>
+<script type="module">
+// the shortest whole scene: a room, Mike, a move, the face, the talking mouth and the small life (made-up mouth times: real ones come from kit3d/lips.py)
+import * as THREE from 'three';
+import { openRoom } from 'http://local/kit3d/stage3d.js'; import { makeMike, FACE } from 'http://local/kit3d/mike3d.js'; import { loadMoves, frameAt, applyMove } from 'http://local/kit3d/moves.js'; import { Faces } from 'http://local/kit3d/face2d.js'; import { life, nodHead } from 'http://local/kit3d/life.js';
+const cues = [[0.3, 0.6, 1], [0.6, 0.8, 2], [0.8, 0.9, 0], [0.9, 1.4, 1], [1.4, 1.7, 3], [1.7, 2.2, 2], [2.2, 2.4, 0], [2.4, 3.2, 1], [3.2, 3.5, 3], [3.5, 5, 2]], words = 'Right now, your IQ is exactly one hundred, ok. Tomorrow everybody remembers it.'.split(' ').map((w, i) => ({ w, s: 0.3 + i * 0.35, e: 0.6 + i * 0.35 }));
+const st = await openRoom('bedroom_day'), mike = await makeMike(), M = await loadMoves('http://local/assets/library/moves3d/quaternius.glb', 'ual'), CAST = await (await fetch('http://local/kit3d/characters/mike/cast.json')).json(), FS = new Faces(THREE, CAST, FACE, 1024);
+const L = life({ id: 'pike', dur: 10, words, cues, lines: [[0.3, 5]], turns: [6] }), list = L.faces('happy'); await FS.load(list);
+const at = t => { applyMove(mike, frameAt(M.Idle_Talking_Loop, t), { level: 0.75 }); nodHead(mike, L.nod(t)); mike.root.position.set(0.6, 0, -0.6); mike.wear(FS.get(L.face('happy', t))); mike.root.updateMatrixWorld(true); st.look([0.6, 1.3, 1.5], [0.6, 1.1, -0.6], 34); };
+st.ready({ people: [mike], views: { a: () => at(0) } }); for (let t = 0; t < 10; t += 1 / 30) at(t);
+window.renderFrame = f => { at(f / 30); st.draw('a', f); }; window.BAKE = st.joined; window.FOCUS = { pictures: list.length, nods: L.hits.map(w => w.w), blinks: L.blinks.map(b => +b.toFixed(2)), darts: L.darts.map(d => [+d[0].toFixed(1), +d[1].toFixed(1), d[2]]) }; window.FRAMES = 300; window.READY = true;
+</script></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script src="http://local/engine/lib/util.js"></script>
+<script src="http://local/engine/lib/character.js"></script>
+<script type="module">
+// MOVES + PROPS TEST (2026-12-15): Mike comes into his bedroom, sits down, talks with his hands, takes the mug. Ready-made
+// moves (Quaternius, moves.js) and ready-made props (Polyfork + one Sculta, props.js) in our own room and look.
+import * as THREE from 'three';
+import { openRoom } from 'http://local/kit3d/stage3d.js';
+import { makeMike, BK, FACE } from 'http://local/kit3d/mike3d.js';
+import { loadMoves, frameAt, blend, applyMove, groundSpeed, reach } from 'http://local/kit3d/moves.js';
+import { Faces } from 'http://local/kit3d/face2d.js';
+import { loadProp } from 'http://local/kit3d/props.js';
+const FPS = 30;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------------------------------------------------------------- moves first: where he stands and reaches decides where things go
+const mike = await makeMike(), C = await loadMoves('http://local/assets/library/moves3d/quaternius.glb', 'ual');
+const SIT = C.Sitting_Enter, IDLE = C.Idle_Loop, TALK = C.Sitting_Talking_Loop, SITI = C.Sitting_Idle_Loop, WALK = C.Walk_Loop, PICK = C.PickUp_Table;
+const first = SIT.F[0], last = SIT.F[SIT.F.length - 1], back = (first.hips.z - last.hips.z) * BK, VW = groundSpeed(WALK) * BK;
+applyMove(mike, last, { travel: true }); mike.root.updateMatrixWorld(true); const seatH = mike.hips.getWorldPosition(V()).y - 0.075 * BK;
+const CHAIR = { x: 0.32, z: -1.42 }, STAND = V(CHAIR.x, 0, CHAIR.z + 0.09 - last.hips.z * BK);
+// the mug: he stands at the desk, a little turned, right hand
+const DESK = 0.765, MUG = V(0.84, DESK, -2.3), PROOT = V(0.66, 0, -1.93), PRY = Math.PI - 0.4, HOLD = V(0.88, 0.86, -2.2), GRIP = 0.055, HS = -1;
+window.INFO = { seatH, back, VW, STAND };
+
+// ---------------------------------------------------------------- the room + props
+const st = await openRoom('bedroom_day', { without: ['chair'] }), { scene, camera } = st;         // our box chair makes way for the ready-made one
+const PF = 'http://local/assets/library/props3d/', put = async (url, x, y, z, ry, o) => { const p = await loadProp(url, o); p.position.set(x, y, z); p.rotation.y = ry; scene.add(p); return p; };
+const chair = await put(PF + 'chair.glb', CHAIR.x, 0, CHAIR.z, 0, { h: 0.8 });
+{ // the seat as high as his knees bend
+  chair.updateMatrixWorld(true); const hit = new THREE.Raycaster(V(CHAIR.x, 2, CHAIR.z + 0.06), V(0, -1, 0)).intersectObject(chair, true)[0]; window.INFO.seatWas = hit.point.y; chair.scale.y = seatH / hit.point.y; window.INFO.chairSize = chair.userData.size.toArray(); }
+await put(PF + 'laptop.glb', 0.42, DESK, -2.5, 0); await put(PF + 'globe.glb', 0.08, DESK, -2.56, 0.5, { h: 0.34 });
+await put(PF + 'book_stack.glb', 0.1, DESK, -2.28, 0.25); await put(PF + 'backpack.glb', -1.42, 0, -0.75, 1.15, { h: 0.42 });
+await put(PF + 'houseplant.glb', -1.35, 0, -2.4, 0.3, { h: 1.05 }); await put(PF + 'waste_basket.glb', 1.6, 0, -2.45, 0, { h: 0.3 });
+await put('http://local/assets/library/props3d/alarm_clock.glb', 0.74, DESK, -2.6, -0.1, { h: 0.18 });
+const mug = await put(PF + 'mug.glb', MUG.x, DESK, MUG.z, 0.6, { h: 0.115 });
+// ---------------------------------------------------------------- what happens (seconds)
+const LINE = [V(2.55, 0, -1.75), V(1.5, 0, -1.2), V(STAND.x + 0.1, 0, STAND.z - 0.12), STAND], path = u => { const a = 1 - u; return V(0, 0, 0).addScaledVector(LINE[0], a * a * a).addScaledVector(LINE[1], 3 * a * a * u).addScaledVector(LINE[2], 3 * a * u * u).addScaledVector(LINE[3], u * u * u); };
+const PL = []; { let d = 0, p = path(0); for (let i = 0; i <= 200; i++) { const q = path(i / 200); d += q.distanceTo(p); PL.push(d); p = q; } } const LEN = PL[200];
+const at = d => { let i = PL.findIndex(x => x >= d); if (i < 0) i = 200; if (i < 1) i = 1; return (i - 1 + (d - PL[i - 1]) / Math.max(1e-6, PL[i] - PL[i - 1])) / 200; };
+const SP = VW * 1.15, TW = LEN / SP, A = { sit: TW + 0.12 }; A.seated = A.sit + SIT.dur; A.talk = A.seated + 0.25; A.pick = A.talk + 2.9; A.end = A.pick + 2.6;
+function pose(t) {
+  mug.position.copy(MUG); mug.rotation.set(0, 0.6, 0); mug.scale.setScalar(1);
+  if (t < A.pick) { let f, pos, ry;
+    if (t < A.sit) { const d = Math.min(LEN, t * SP), u = clamp(at(d), 0, 1), e = 0.02, dir = path(Math.min(1, u + e)).sub(path(Math.max(0, u - e))); pos = path(u); ry = lerp(Math.atan2(dir.x, dir.z), 0, smooth(LEN - 0.75, LEN - 0.05, d)); f = frameAt(WALK, t * 1.15); f = blend(f, first, smooth(TW - 0.25, A.sit, t)); }
+    else { pos = STAND.clone(); ry = 0; f = frameAt(SIT, t - A.sit, false); if (t > A.seated - 0.1) f = blend(f, frameAt(SITI, t - A.seated), smooth(A.seated - 0.1, A.seated + 0.15, t)); if (t > A.talk) f = blend(f, frameAt(TALK, t - A.talk), smooth(A.talk, A.talk + 0.35, t)); }
+    mike.root.position.copy(pos); mike.root.rotation.y = ry; applyMove(mike, f, { travel: t > TW - 0.25, lean: t > A.sit ? 0.8 : null, level: 0.75 * smooth(A.seated - 0.4, A.seated + 0.1, t) }); if (t <= TW - 0.25) mike.hips.position.z = 0; else if (t < A.sit) mike.hips.position.z *= smooth(TW - 0.25, A.sit, t);
+    mike.face(t > A.talk && (t - A.talk) % 1.7 > 1.55 ? 'blink' : t > A.seated ? 'smile' : 'neutral');
+  } else { const q = t - A.pick, go = smooth(0.2, 0.65, q), down = smooth(0.5, 1.0, q), up = smooth(1.15, 1.85, q), lean = go * (1 - up), f = frameAt(IDLE, q), tip = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), 0.34 * lean);
+    mike.root.position.copy(PROOT); mike.root.rotation.y = PRY; applyMove(mike, { ...f, cq: tip.clone().multiply(f.cq), dq: tip.clone().multiply(f.dq) }, { level: 0.3 });
+    const c = V(MUG.x, DESK + GRIP, MUG.z), side = V(0.035, 0, 0.045), over = V(0.86, 0.95, -2.06), to = over.lerp(c, down).lerp(HOLD, up).add(side), short = reach(mike, HS, to, go); if (go > 0.98) window.INFO.short = Math.max(window.INFO.short || 0, short);
+    if (q > 1.05) { const p = mike['hand' + HS].getWorldPosition(V()).sub(side); mug.position.set(p.x, p.y - GRIP, p.z); }
+    mike.face(up > 0.6 ? 'smile' : 'neutral'); }
+  mike.root.updateMatrixWorld(true); mug.updateMatrixWorld(true);
+}
+const cam = (a, b, fov) => u => { camera.position.copy(a[0]).lerp(b[0], u); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(a[1].clone().lerp(b[1], u)); camera.updateMatrixWorld(); };
+const SHOTS = [
+  { a: 0, b: A.sit + 0.1, name: 'walk', cam: cam([V(-1.0, 1.35, 2.5), V(1.0, 0.85, -1.5)], [V(-1.0, 1.35, 2.5), V(0.45, 0.85, -1.5)], 42) },
+  { a: A.sit + 0.1, b: A.talk + 0.5, name: 'sit', cam: cam([V(-1.45, 1.0, 0.75), V(0.22, 0.78, -1.4)], [V(-1.35, 0.98, 0.65), V(0.22, 0.74, -1.4)], 42) },
+  { a: A.talk + 0.5, b: A.pick, name: 'talk', cam: cam([V(0.8, 1.12, 0.55), V(0.32, 0.95, -1.4)], [V(0.76, 1.11, 0.4), V(0.32, 0.95, -1.4)], 34) },
+  { a: A.pick, b: A.end, name: 'mug', cam: cam([V(2.5, 1.45, -2.2), V(0.76, 1.06, -2.08)], [V(2.4, 1.43, -2.2), V(0.74, 1.07, -2.08)], 42) }];
+function setScene(t) { const sh = SHOTS.find(x => t >= x.a && t < x.b) || SHOTS[SHOTS.length - 1]; pose(t); sh.cam(smooth(0, 1, (t - sh.a) / (sh.b - sh.a))); return sh; }
+st.ready({ people: [mike], moving: [mug], views: Object.fromEntries(SHOTS.map(sh => [sh.name, () => setScene(sh.a + 0.001)])) }); window.BAKE = st.joined; const FOCUS = st.focus;
+window.renderFrame = f => { const sh = setScene(f / FPS); st.draw(sh.name, f); return sh.name; };
+window.setLight = ([b, n]) => { scene.traverse(o => { if (o.isLight && o.castShadow) { o.shadow.bias = b; o.shadow.normalBias = n; } }); renderView([[0.9, 1.35, -1.2], [0.45, 0.8, -2.5], 45, 0]); };
+window.LIGHTS = []; scene.traverse(o => { if (o.isLight) LIGHTS.push([o.type, o.intensity, o.castShadow, o.shadow && [o.shadow.bias, o.shadow.normalBias, o.shadow.mapSize.x, o.shadow.camera.near, o.shadow.camera.far]]); });
+window.renderView = ([p, a, fov, t]) => { pose(t || 0); cam([V(...p), V(...a)], [V(...p), V(...a)], fov)(0); st.draw('walk', 0); };
+// do the planted feet stay put? metres a second, while an ankle is down
+const SLIDE = (() => { const v = []; let prev = null; for (let f = 0; f < (TW - 0.3) * FPS; f++) { pose(f / FPS); const now = {}; for (const s of [1, -1]) { const p = mike['an' + s].getWorldPosition(V()); now[s] = p; if (prev && p.y < 0.085 && prev[s].y < 0.085) v.push(Math.hypot(p.x - prev[s].x, p.z - prev[s].z) * FPS); } prev = now; } v.sort((a, b) => a - b); return { n: v.length, middle: v[v.length >> 1], worst: v[v.length - 1], body: SP }; })();
+for (let q = 1; q < 2.6; q += 0.05) pose(A.pick + q);      // how far the hand falls short of the mug
+window.FOCUS = { SHORT: window.INFO.short, SLIDE, ...FOCUS, INFO: window.INFO, A }; // the faces sheet: one expression, close up, in the real light. [face state, turn of the camera in degrees]
+const CAST = await (await fetch('http://local/kit3d/characters/mike/cast.json')).json(), FS = new Faces(THREE, CAST, FACE);
+window.renderFace = async ([o, turn = 12, dist = 1.5]) => { pose(A.talk + 1.2); FS.drop(); await FS.load([o]); mike.wear(FS.get(o)); const h = mike.headAt(), a = turn * Math.PI / 180; h.y -= 0.02; cam([V(h.x + Math.sin(a) * dist, h.y + 0.03, h.z + Math.cos(a) * dist), h], [V(h.x + Math.sin(a) * dist, h.y + 0.03, h.z + Math.cos(a) * dist), h], 30)(0); st.draw('talk', 0); };
+window.FRAMES = Math.round(A.end * FPS); window.READY = true;
+</script></body></html>

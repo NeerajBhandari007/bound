@@ -1,0 +1,13 @@
+/* Unbound fonts.
+   Drop OFL-licensed font files into engine/fonts/ (see references/setup.md):
+     Display.ttf  - big captions, stamps, titles (e.g. "Luckiest Guy" or "Bangers")
+     Body.ttf     - labels, fact cards (e.g. "Nunito ExtraBold")
+   If the files are missing, the fallbacks below are used. */
+@font-face { font-family: "UBDisplay"; src: url("fonts/Display.ttf"); }
+@font-face { font-family: "UBBody"; src: url("fonts/Body.ttf"); }
+@font-face { font-family: "UBHeavy"; src: url("fonts/Heavy.ttf"); }
+:root {
+  --ub-display: "UBDisplay", "Arial Black", "Impact", "DejaVu Sans", sans-serif;
+  --ub-body: "UBBody", "Arial", "DejaVu Sans", sans-serif;
+  --ub-heavy: "UBHeavy", "UBDisplay", "Arial Black", sans-serif;
+}

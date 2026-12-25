@@ -1,0 +1,9 @@
+# a cup full of pencils, 20 cm high with the pencils; front = -y
+cup = cyl(0.040,0.095,segs=32) | move(0,0,0.0475) | mat("cup",color=(0.36,0.62,0.66),roughness=0.6)
+band = cyl(0.0412,0.018,segs=32) | move(0,0,0.06) | mat("band",color=(0.95,0.93,0.86))
+p1 = cyl(0.0065,0.13,segs=8) | rotate(0,10,0) | move(0.014,0,0.135) | mat("yellow",color=(0.97,0.76,0.24))
+p2 = cyl(0.0065,0.13,segs=8) | rotate(0,-12,0) | move(-0.015,0.006,0.135) | mat("red",color=(0.86,0.28,0.28))
+p3 = cyl(0.0065,0.14,segs=8) | rotate(8,0,0) | move(0.0,-0.012,0.14) | mat("green",color=(0.34,0.66,0.38))
+t1 = cone(0.0066,0.0006,0.018,segs=8) | rotate(0,10,0) | move(0.027,0,0.207) | mat("tip1",color=(0.97,0.87,0.70))
+t2 = cone(0.0066,0.0006,0.018,segs=8) | rotate(0,-12,0) | move(-0.031,0.006,0.207) | mat("tip2",color=(0.97,0.87,0.70))
+t3 = cone(0.0066,0.0006,0.018,segs=8) | rotate(8,0,0) | move(0.0,-0.022,0.218) | mat("tip3",color=(0.97,0.87,0.70))

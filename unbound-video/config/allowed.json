@@ -1,0 +1,66 @@
+[
+ {
+  "rule": "Anyone cut by a frame edge (side, top or bottom) is framing, not an error.",
+  "owner": "2026-12-09: according to the camera anyone can be cut half due to framing"
+ },
+ {
+  "rule": "A head close to the top of the frame is framing, not an error.",
+  "owner": "2026-12-09: make it generic"
+ },
+ {
+  "rule": "One person partly behind another at a different depth is depth, not an error. It is a no only when the speaker or the person the line is about is hidden, or two people stand inside each other.",
+  "owner": "2026-12-09: overlapped one above another could be accepted, not something totally wrong like wrong direction"
+ },
+ {
+  "rule": "When a character's age jumps, an age caption (\"15 -> 19\" style) shows it; the caption counts as the age cue.",
+  "owner": "2026-12-09 bunker c04 item 2: caption 15->19, yes"
+ },
+ {
+  "rule": "A small year or day stamp in the corner is fine; it does not have to be big.",
+  "owner": "2026-12-09 bunker c04 item 1 (year stamp small, in the corner): keep"
+ },
+ {
+  "rule": "Night in a windowless room is shown by a dim night tint, not by a window or lamps.",
+  "owner": "2026-12-09 bunker c05 item b: keep"
+ },
+ {
+  "rule": "Only a negation or comparison (what something is NOT, e.g. 'not a diary') needs no picture. A thought or plan that has something to draw (counting on fingers, looking at someone, muttering) must be shown.",
+  "owner": "2026-12-09 bunker c05 item f: show 'talking to himself', 'you count back', 'you could wake him'; accept only 'not a diary'"
+ },
+ {
+  "rule": "A narrator's joke or aside over the current shot needs no picture of its own.",
+  "owner": "2026-12-09 bunker c05 item g (the joke not visible): keep"
+ },
+ {
+  "rule": "A year or day stamp that changes number must show the new number by the line's board moment (pin it on the new number, or roll early).",
+  "owner": "2026-12-09 bunker c06 item 1: fix. Land the year stamp on 8 by the board moment."
+ },
+ {
+  "rule": "A sound or machine change the line names (a fan stops, a motor dies) gets a visible cue: a light or part changes on screen and the character reacts.",
+  "owner": "2026-12-09 bunker c06 item 7: fix. Show the fan stopping with a visible cue (suit lights go dark, Mike reacts)."
+ },
+ {
+  "rule": "Taking a hanging thing off a hook: it visibly drops into the character's arms (a big move), not a small lift.",
+  "owner": "2026-12-09 bunker c06: \"Yes to all four: A drop the suit into his arms, B accept the rim, C accept, D Mike on the floor with Dad kneeling.\" (A)"
+ },
+ {
+  "rule": "A hand on a high object (a hatch wheel) may touch its rim when the rig's arm cannot reach further without the object covering the face.",
+  "owner": "2026-12-09 bunker c06: \"Yes to all four: A drop the suit into his arms, B accept the rim, C accept, D Mike on the floor with Dad kneeling.\" (B)"
+ },
+ {
+  "rule": "In a long line with several actions in a row, an action shown on screen before the line's one board moment is accepted (check limit), when the film shows it.",
+  "owner": "2026-12-09 bunker c06: \"Yes to all four: A drop the suit into his arms, B accept the rim, C accept, D Mike on the floor with Dad kneeling.\" (C)"
+ },
+ {
+  "rule": "Someone held while they gasp/recover 'on the floor' sits on the floor, with the helper kneeling beside and holding them (not a standing hug).",
+  "owner": "2026-12-09 bunker c06: \"Yes to all four: A drop the suit into his arms, B accept the rim, C accept, D Mike on the floor with Dad kneeling.\" (D)"
+ },
+ {
+  "rule": "A closed or ajar notebook reads as its real look (black cover with a sliver of lined page), not as a blank box.",
+  "owner": "2026-12-09 bunker c05: \"c, d, e fix\" (c: black cover, a sliver of page; e: hand-overs + the page close-up as an insert on the held notebook)"
+ },
+ {
+  "rule": "A handed-over or read object stays visibly in the hand through the hand-over; a page close-up is shown as an insert on the held object, not floating.",
+  "owner": "2026-12-09 bunker c05: \"c, d, e fix\" (c: black cover, a sliver of page; e: hand-overs + the page close-up as an insert on the held notebook)"
+ }
+]

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#b9b2c4;overflow:hidden}canvas{position:absolute;left:0;top:0}#n{position:absolute;left:0;top:0;width:1920px;height:1080px;font:15px sans-serif;color:#2a2342}#n div{position:absolute;text-align:center;width:160px}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body><canvas id="out" width="1920" height="1080"></canvas><div id="n"></div>
+<script src="http://local/engine/lib/util.js"></script><script src="http://local/engine/lib/character.js"></script><script src="http://local/engine/lib/character_extra.js"></script><script src="http://local/engine/lib/props.js"></script>
+<script type="module">
+import * as THREE from 'three'; import { propSolid, KIND } from 'http://local/kit3d/prop3d.js';
+const only = new URLSearchParams(location.search).get('only'), names = window.NAMES = Object.keys(Props.D).filter(n => (!KIND[n] || KIND[n][0] !== 'air') && (!only || only.split(',').includes(n)));
+window.AIR = Object.keys(Props.D).filter(n => KIND[n] && KIND[n][0] === 'air'); window.bad = []; window.ms = 0;
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), antialias: true, stencil: true, preserveDrawingBuffer: true }); R.setSize(1920, 1080, false);
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#b9b2c4'); const L = new THREE.DirectionalLight('#fff', 2.6); L.position.set(-3, 5, 6); L.layers.enableAll(); sc.add(L);
+const cam = new THREE.OrthographicCamera(-9.6, 9.6, 5.4, -5.4, 0.1, 50); cam.position.set(0, 4.2, 14); cam.lookAt(0, 0, 0); cam.layers.enableAll();
+window.drawProps = async (from, per) => { sc.children.filter(o => o.userData.it).forEach(o => sc.remove(o)); const lab = document.getElementById('n'); lab.innerHTML = ''; const cols = 8, rows = per / cols;
+  for (let i = 0; i < per && from + i < names.length; i++) { const n = names[from + i]; let v = null; const t0 = performance.now(); try { v = await propSolid(n, Props.draw(n, { _t: 0.3, text: 'HELLO', lines: ['HELLO'] })); } catch (e) { bad.push(n + ': ' + e.message); } ms += performance.now() - t0; if (!v) { bad.push(n + ': nothing drawn'); continue; }
+    const x = -9.6 + (i % cols + 0.5) * 2.4, y = 5.4 - (Math.floor(i / cols) + 0.46) * 10.8 / rows, s = 1.15 / Math.max(v.w, v.h);
+    for (const [k, a] of [[-0.56, 0], [0.56, 0.75]]) { const m = v.mesh.clone(); m.userData.it = 1; m.visible = true; m.matrixAutoUpdate = true; m.position.set(x + k, y, 0); m.rotation.y = a; m.scale.setScalar(s); m.traverse(o => o.layers.set(1)); sc.add(m); }
+    const d = document.createElement('div'); d.style.left = (i % cols + 0.5) * 240 - 80 + 'px'; d.style.top = (Math.floor(i / cols) + 0.86) * 1080 / rows + 'px'; d.textContent = n + ' · ' + v.kind; lab.append(d); }
+  R.render(sc, cam); }; window.READY = true;
+</script></body></html>

@@ -1,0 +1,4 @@
+golem	Sketchfab	9383d3630e2945c5bdac5f7063308037	CC Attribution (as shown on Sketchfab, 2026-12-20)
+  CREDIT NEEDED IN THE VIDEO DESCRIPTION: "Character Free Golem Rock By Oscar Creativo" by OSCAR CREATIVO, https://sketchfab.com/3d-models/character-free-golem-rock-by-oscar-creativo-9383d3630e2945c5bdac5f7063308037 , CC BY 4.0, colours and face changed.
+  Note: the maker's own description also says "All rights reserved"; the owner was told on 2026-12-20.
+  Made with: python -I kit3d/build_creature.py <lava.glb> golem

@@ -1,0 +1,26 @@
+{
+  "note": "tools/block.py: from where blocks must come through it. off = episodes made before the rule (2026-12-19) and test folders; every new episode is on",
+  "off": [
+    "demo-infinite-iq",
+    "sample-overlays",
+    "test-kitchen",
+    "what-if-bunker",
+    "what-if-crush-3am-wrong-girl",
+    "what-if-crush-feels-everything",
+    "what-if-every-laugh",
+    "what-if-scariest-girl-every-sleep",
+    "what-if-smarter-every-day",
+    "what-if-trained-secret-10-years",
+    "what-if-weakest-secretly-strongest"
+  ],
+  "strict": {
+    "what-if-crush-secret-villain": "c04",
+    "what-if-drunk-crush-taxi": "z"
+  },
+  "from": {
+    "what-if-drunk-crush-taxi": {
+      "chapter": "c08",
+      "block": 8
+    }
+  }
+}

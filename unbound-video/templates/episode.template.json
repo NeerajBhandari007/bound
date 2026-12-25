@@ -1,0 +1,44 @@
+{
+ "title": "What If You ...?",
+ "slug": "",
+ "altTitles": [],
+ "description": "",
+ "tags": [],
+ "sources": [],
+ "music": null,
+ "cast": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Hook",
+   "narration": "Write the narration for this chapter here.",
+   "shots": [
+    {
+     "set": "bedroom",
+     "actors": [
+      {
+       "who": "you",
+       "x": 960,
+       "y": 900,
+       "pose": "idle",
+       "face": "neutral"
+      }
+     ],
+     "camera": {
+      "frame": "ms",
+      "move": "push"
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [],
+ "thumbnails": [],
+ "style": {
+  "look": "miko",
+  "people": "3d",
+  "cameraMotive": true,
+  "floorFrame": true
+ },
+ "reviewSound": true
+}

@@ -1,0 +1,13 @@
+# Python packages the Unbound tools use (versions as installed on 2026-12-23)
+# install: python -m pip install -r requirements.txt
+#          python -m spacy download en_core_web_sm
+# node:    npm i  in engine/  and in locations/w3d/ ;  then  npx playwright install chromium  in engine/
+pillow==11.1.0
+numpy==1.26.4
+scipy==1.15.3
+soundfile==0.13.1
+edge-tts==7.4.2
+kokoro==0.9.4
+faster-whisper==1.1.1
+spacy==3.8.4
+tokenizers==0.22.2

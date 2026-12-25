@@ -1,0 +1,510 @@
+{
+  "channel": "Unbound",
+  "fps": 30,
+  "watermark": null,
+  "captions": "auto",
+  "captionStyle": {
+    "mode": "line",
+    "maxWords": 6,
+    "maxChars": 32,
+    "size": 56,
+    "color": "#fff6e0",
+    "outline": "#1d1612",
+    "highlightActive": false,
+    "highlight": "#ffd84a"
+  },
+  "shortsCaptionStyle": {
+    "maxWords": 2,
+    "highlight": "#ffd84a",
+    "size": 92,
+    "mode": "pop"
+  },
+  "voice": {
+    "provider": "cast",
+    "voice_id": "",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.25,
+      "use_speaker_boost": true
+    },
+    "kokoro_voice": "am_michael",
+    "wpm": 155,
+    "cast": {
+      "_note": "Owner picks 2026-12-07 from references/voice_samples/videos/ALL_voices.mp4 (numbers = voices.json). All free.",
+      "narrator": {
+        "n": 1,
+        "engine": "edge",
+        "voice": "en-US-AndrewNeural"
+      },
+      "male1": {
+        "n": 13,
+        "engine": "kokoro",
+        "voice": "am_adam"
+      },
+      "male2": {
+        "n": 8,
+        "engine": "edge",
+        "voice": "en-GB-RyanNeural"
+      },
+      "female1": {
+        "n": 10,
+        "engine": "edge",
+        "voice": "en-US-AvaNeural"
+      },
+      "female2": {
+        "n": 21,
+        "engine": "kokoro",
+        "voice": "af_bella"
+      },
+      "backup_narrator": {
+        "n": 12,
+        "engine": "kokoro",
+        "voice": "am_michael"
+      },
+      "backup_female": {
+        "n": 47,
+        "engine": "edge",
+        "voice": "en-US-AriaNeural"
+      },
+      "dad_bunker": {
+        "engine": "elevenlabs",
+        "voice": "jRAAK67SEFE9m7ci5DhD",
+        "model": "eleven_multilingual_v2",
+        "_note": "Ollie - Natural & Relaxed British (ElevenLabs library). Owner chose 2026-12-09 for Dad in what-if-bunker (\"2 ollie\", over Christopher)."
+      },
+      "mum_bunker": {
+        "engine": "elevenlabs",
+        "voice": "3XD5qTvPWht0mpTnYXY0",
+        "model": "eleven_multilingual_v2",
+        "_note": "Lily - Warm British (ElevenLabs library). Owner chose 2026-12-09 for Mum in what-if-bunker (\"mum 3\")."
+      },
+      "teen_m1": {
+        "engine": "elevenlabs",
+        "voice": "ujcXHLWtGPYXnqBoMBgg",
+        "model": "eleven_multilingual_v2",
+        "_note": "LOCKED by owner 2026-12-07 (\"use ElevenLabs, this voice ujcXHLWtGPYXnqBoMBgg\"). Lines cached in assets/voice_cache/. Rejected before: Kokoro (robotic, incl. Fenrir), Edge, rubberband pitch (vibration), Qwen design, real-teen clones (sound like children), Gemini (free tier 10/day)."
+      },
+      "woman_f1": {
+        "engine": "elevenlabs",
+        "voice": "EXAVITQu4vr4xnSDxMaL",
+        "model": "eleven_multilingual_v2",
+        "_note": "Sarah - mature, confident American woman (ElevenLabs premade). Owner picked 2026-12-12 for Ms Rook in what-if-weakest-secretly-strongest (\"1\"), after rejecting Alice and 4 British voices: the cast is American, so side voices are American too."
+      },
+      "male_us_teacher": {
+        "engine": "edge",
+        "voice": "en-US-GuyNeural",
+        "note": "owner pick 2026-12-13 for Mr Doyle (American, warm middle-aged; British Ryan rejected: side voices are American)"
+      },
+      "jace_us_austin": {
+        "engine": "elevenlabs",
+        "voice": "7fBwqIVI6wI1B4MuKqQi",
+        "model": "eleven_v4",
+        "_note": "Austin - tough Detroit young male (ElevenLabs library). Owner picked 2026-12-13 for Jace in what-if-weakest-secretly-strongest (\"jace austin\"). American only. Model eleven_v4 = the model of the preview the owner picked (on multilingual_v2 it \"doesn't sound same\", 2026-12-13)."
+      },
+      "tyler12_us_jeffery": {
+        "engine": "elevenlabs",
+        "voice": "xsYWBkbz4Rx81JLaT6yH",
+        "model": "eleven_v4",
+        "raise": 4,
+        "tempo": 0.93,
+        "_note": "Jeffery S raised 4 semitones (American). Owner picked 2026-12-15 for Tyler at 12 in what-if-trained-secret-10-years (\"b\"), the plain take \"sound old\"."
+      },
+      "tyler_us_jeffery": {
+        "engine": "elevenlabs",
+        "voice": "xsYWBkbz4Rx81JLaT6yH",
+        "model": "eleven_v4",
+        "_note": "Jeffery S - Cool, Expressive & Excited (ElevenLabs library, American). Owner picked 2026-12-15 for Tyler in what-if-trained-secret-10-years (\"tyler -> b\"). Model eleven_v4: as for Jace, where multilingual_v2 did not sound like the preview."
+      },
+      "mom_us_juliet": {
+        "engine": "elevenlabs",
+        "voice": "tsbhFO2bJJJOVV5mYQis",
+        "model": "eleven_v4",
+        "_note": "Juliet - Warm, Approachable and Friendly (ElevenLabs library, American). Owner picked 2026-12-15 for Mom in what-if-trained-secret-10-years (\"mom -> juliet\"). Model eleven_v4: as for Jace, where multilingual_v2 did not sound like the preview."
+      },
+      "dad_us_boyd": {
+        "engine": "elevenlabs",
+        "voice": "gfRt6Z3Z8aTbpLfexQ7N",
+        "model": "eleven_v4",
+        "_note": "Boyd - Versatile, Fatherly and Natural (ElevenLabs library, American). Owner picked 2026-12-15 for Dad in what-if-trained-secret-10-years (\"dad-> boyd\"). Model eleven_v4: as for Jace, where multilingual_v2 did not sound like the preview."
+      },
+      "doyle_us_connery": {
+        "engine": "elevenlabs",
+        "voice": "BIDecpCwOWfm9O9hqJ2Q",
+        "model": "eleven_multilingual_v2",
+        "_note": "Connery - grumpy, gritty middle-aged American (ElevenLabs library). Owner picked 2026-12-13 for Mr Doyle in what-if-weakest-secretly-strongest (\"doyle 6\"), replacing Edge Guy."
+      },
+      "kofi_us_ryanquin": {
+        "engine": "elevenlabs",
+        "voice": "tJHJUEHzOkMoPmJJ5jo2",
+        "model": "eleven_v3",
+        "_note": "Ryan Quin - gentle American boy (ElevenLabs library). Owner picked 2026-12-14 for Kofi in what-if-crush-feels-everything (\"kofi -> ryan\"), replacing British Ryan Neural (draft 1: \"I want the voice of a mid teen, not a grown man\"). Model eleven_v3 = the model of the sample the owner picked."
+      },
+      "walt_us_spuds": {"engine": "elevenlabs", "voice": "NOpBlnGInO9m6vDvFkFC", "model": "eleven_v4", "_note": "Spuds Oxley - Grandpa (ElevenLabs library, American). Owner picked 2026-12-18 for Walt in what-if-drunk-crush-taxi (\"for voice a\")."},
+      "ivy_us_sloane": {"engine": "elevenlabs", "voice": "TPPp5Y7VlA8wm6T8DFrK", "model": "eleven_v4", "_note": "Sloane Madison - Gen Z, Edgy & Playful (ElevenLabs library, American). Owner picked 2026-12-17 for Ivy in what-if-scariest-girl-every-sleep (\"Sloane , Timmy\")."},
+      "gus_us_timmy": {"engine": "elevenlabs", "voice": "mrQhZWGbb2k9qWJb5qeA", "model": "eleven_v4", "_note": "Timmy - Anxious Nerd (ElevenLabs library, American). Owner picked 2026-12-17 for Gus in what-if-scariest-girl-every-sleep (\"Sloane , Timmy\")."},
+      "bruno_us_brooks": {"engine": "elevenlabs", "voice": "Bgw58qkHsWSBMfNpAwop", "model": "eleven_v4", "_note": "Brooks - Jovial, Energetic and Fun (ElevenLabs library, American). Owner picked 2026-12-17 for Bruno in what-if-scariest-girl-every-sleep (\"bruno -> brooks\")."},
+      "lab_us_drew": {"engine": "elevenlabs", "voice": "lCfIptVKzlPoj4vLmTLz", "model": "eleven_v4", "_note": "Drew - Deadpan Narrator (ElevenLabs library, American). Owner picked 2026-12-17 for the sleep guy in what-if-scariest-girl-every-sleep (\"slepy giy drew\")."},
+      "doctor_us_jerryb": {"engine": "elevenlabs", "voice": "q0PCqBlLEWqtUZJ2DYn7", "model": "eleven_v4", "_note": "Jerry B. - Trusted Doctor & Therapist (counts 2x credits) (ElevenLabs library, American). Owner picked 2026-12-17 for the doctor in what-if-scariest-girl-every-sleep (\"doctore jery\")."},
+      "hazel_us_amanda": {
+        "engine": "elevenlabs",
+        "voice": "QzgYVYSNBgksoEWDkpKt",
+        "model": "eleven_v4",
+        "_note": "Amanda Beans - Kind, Quirky and Heartfelt (ElevenLabs library, American). Owner picked 2026-12-20 for Hazel in what-if-crush-secret-villain (\"your pick 3 1 5\")."
+      },
+      "ox_us_alexander": {
+        "engine": "elevenlabs",
+        "voice": "ZcfESFah430aVbL0swSA",
+        "model": "eleven_v4",
+        "_note": "Alexander - Pleasant (deep, gravelly, gentle) (ElevenLabs library, American). Owner picked 2026-12-20 for Ox in what-if-crush-secret-villain (\"your pick 3 1 5\")."
+      },
+      "smith_us_vespa": {
+        "engine": "elevenlabs",
+        "voice": "se27iS9Lb39T3OleYx3p",
+        "model": "eleven_v4",
+        "_note": "Vespa - Intimate, Assured, Elite (ElevenLabs library, American). Owner picked 2026-12-20 for Director Smith in what-if-crush-secret-villain (\"your pick 3 1 5\")."
+      }
+    }
+  },
+  "mix": {
+    "voice": 1.0,
+    "music": 0.16,
+    "sfx": 0.7,
+    "ambience": 0.18,
+    "musicUnderVoiceDb": 24,
+    "ambienceUnderVoiceDb": 23,
+    "bedTrimDb": {
+      "bed_gym_murmur": -7,
+      "bed_party_street": 6,
+      "bed_party_phone": 9,
+      "bed_car": 5
+    }
+  },
+  "style": {
+    "onTwos": true,
+    "handheld": 0.4,
+    "vignette": 0.4,
+    "grain": 4,
+    "dof": true,
+    "defaultMove": "auto",
+    "cssFilter": "contrast(1.04) saturate(1.06) sepia(0.06)",
+    "autoForeground": false
+  },
+  "cast": {
+    "you": {
+      "rig": "v2",
+      "build": "hero",
+      "shape2": "clean",
+      "view": "front",
+      "hands": "ball",
+      "shoeStyle": "oval",
+      "hoodCollar": false,
+      "skin": "#f7f3ee",
+      "outfit2": "cardigan",
+      "top": "#28604D",
+      "strings": "#f4efe4",
+      "pants": "#B49A73",
+      "shoes": "#F3EBDD",
+      "sole": "#3a3530",
+      "thinCuff": true,
+      "lineW": 3.4,
+      "faceX": 0.42,
+      "hair": "#222222",
+      "hairLight": "#4a4652",
+      "pocket": true,
+      "dims": {
+        "R": 66,
+        "neckW": 13,
+        "neckL": 12,
+        "tw": 97,
+        "ww": 97,
+        "th": 136,
+        "rs": 30,
+        "shDrop": -3,
+        "armW": [
+          28,
+          25,
+          23
+        ],
+        "a1": 64,
+        "a2": 58,
+        "shB": 46,
+        "shF": 46,
+        "legW": [
+          25,
+          25,
+          24
+        ],
+        "hipX": 26,
+        "l1": 76,
+        "l2": 72,
+        "hand": 13.5,
+        "handOpen": 20,
+        "shoe": 0.85
+      },
+      "hairStyle2": "spikeback",
+      "cuffs": true,
+      "buckle": "#c9a050",
+      "browStyle": "medium",
+      "browColor": "#1c1a20",
+      "inner": "#F3EBDD",
+      "collarShirt": false,
+      "cuff": "#1f4d3e",
+      "raglan": false
+    },
+    "you_old": {
+      "skin": "#f6e9d4",
+      "hair": "#2a1d17",
+      "head": "iconic",
+      "body": "average",
+      "outfit": "hoodie",
+      "top": "#3b4c94",
+      "top2": "#f6e9d4",
+      "pants": "#2b2f3a",
+      "shoes": "#2a2320",
+      "accessory": "scarf",
+      "accent": "#29d3e6"
+    },
+    "teacher": {
+      "rig": "v2",
+      "shape2": "clean",
+      "view": "front",
+      "hands": "ball",
+      "shoeStyle": "oval",
+      "lineW": 3.4,
+      "faceX": 0.42,
+      "cuffs": true,
+      "thinCuff": true,
+      "raglan": false,
+      "buckle": "#c9a050",
+      "build": "hero",
+      "dims": {
+        "R": 64,
+        "neckW": 13,
+        "neckL": 12,
+        "tw": 118,
+        "ww": 126,
+        "th": 128,
+        "rs": 30,
+        "shDrop": -3,
+        "armW": [
+          28,
+          25,
+          23
+        ],
+        "a1": 64,
+        "a2": 58,
+        "shB": 56,
+        "shF": 56,
+        "legW": [
+          27,
+          27,
+          25
+        ],
+        "hipX": 26,
+        "l1": 70,
+        "l2": 66,
+        "hand": 13.5,
+        "handOpen": 20,
+        "shoe": 0.85,
+        "belly": 14
+      },
+      "skin": "#f0c8a0",
+      "hair": "#8a8a8a",
+      "hairStyle2": "bald",
+      "outfit2": "overshirt",
+      "top": "#6b4a2b",
+      "inner": "#f3efe6",
+      "collarShirt": "#ffffff",
+      "tie": "#b8343b",
+      "pants": "#2e3442",
+      "shoes": "#3a2a22",
+      "sole": "#1e1612",
+      "glasses2": "#2b2b33",
+      "mustache2": "#9a9a9a",
+      "browStyle": "bushy",
+      "browColor": "#8a8a8a",
+      "wrinkles": true,
+      "nose2": "button",
+      "voice": "male2"
+    },
+    "mom": {
+      "rig": "v2",
+      "shape2": "clean",
+      "view": "front",
+      "hands": "ball",
+      "shoeStyle": "oval",
+      "lineW": 3.4,
+      "faceX": 0.42,
+      "cuffs": true,
+      "thinCuff": true,
+      "raglan": false,
+      "buckle": "#c9a050",
+      "build": "hero",
+      "dims": {
+        "R": 64,
+        "neckW": 13,
+        "neckL": 12,
+        "tw": 92,
+        "ww": 92,
+        "th": 128,
+        "rs": 30,
+        "shDrop": -3,
+        "armW": [
+          28,
+          25,
+          23
+        ],
+        "a1": 64,
+        "a2": 58,
+        "shB": 46,
+        "shF": 46,
+        "legW": [
+          25,
+          25,
+          24
+        ],
+        "hipX": 26,
+        "l1": 76,
+        "l2": 72,
+        "hand": 13.5,
+        "handOpen": 20,
+        "shoe": 0.85
+      },
+      "skin": "#c98d63",
+      "hair": "#3a2418",
+      "hairStyle2": "bun",
+      "outfit2": "sweater",
+      "top": "#d6506b",
+      "skirt": "#d6506b",
+      "skirtLen": 74,
+      "pants": "#c98d63",
+      "shoes": "#3a2418",
+      "sole": "#1e1612",
+      "lashes": true,
+      "browStyle": "arched",
+      "lips": "#b5485a",
+      "voice": "female1"
+    },
+    "guard": {
+      "rig": "v2",
+      "shape2": "clean",
+      "view": "front",
+      "hands": "ball",
+      "shoeStyle": "oval",
+      "lineW": 3.4,
+      "faceX": 0.42,
+      "cuffs": true,
+      "thinCuff": true,
+      "raglan": false,
+      "buckle": "#c9a050",
+      "build": "hero",
+      "dims": {
+        "R": 66,
+        "neckW": 13,
+        "neckL": 12,
+        "tw": 124,
+        "ww": 120,
+        "th": 140,
+        "rs": 30,
+        "shDrop": -3,
+        "armW": [
+          32,
+          29,
+          26
+        ],
+        "a1": 64,
+        "a2": 58,
+        "shB": 58,
+        "shF": 58,
+        "legW": [
+          30,
+          30,
+          28
+        ],
+        "hipX": 26,
+        "l1": 80,
+        "l2": 76,
+        "hand": 13.5,
+        "handOpen": 20,
+        "shoe": 0.85
+      },
+      "skin": "#a8704a",
+      "hair": "#2a1a10",
+      "hairStyle2": "buzz",
+      "outfit2": "overshirt",
+      "top": "#3f5f8a",
+      "inner": "#3f5f8a",
+      "badge": "#e3b341",
+      "cap2": "#2c3e5c",
+      "mustache2": "#2a1a10",
+      "mustacheW": 1.2,
+      "pants": "#2c3e5c",
+      "shoes": "#1d1d22",
+      "sole": "#0e0e12",
+      "browStyle": "thick",
+      "voice": "male1"
+    },
+    "friend": {
+      "rig": "v2",
+      "shape2": "clean",
+      "view": "front",
+      "hands": "ball",
+      "shoeStyle": "oval",
+      "lineW": 3.4,
+      "faceX": 0.42,
+      "cuffs": true,
+      "thinCuff": true,
+      "raglan": false,
+      "buckle": "#c9a050",
+      "build": "hero",
+      "dims": {
+        "R": 66,
+        "neckW": 13,
+        "neckL": 12,
+        "tw": 90,
+        "ww": 90,
+        "th": 124,
+        "rs": 30,
+        "shDrop": -3,
+        "armW": [
+          28,
+          25,
+          23
+        ],
+        "a1": 64,
+        "a2": 58,
+        "shB": 46,
+        "shF": 46,
+        "legW": [
+          25,
+          25,
+          24
+        ],
+        "hipX": 26,
+        "l1": 76,
+        "l2": 72,
+        "hand": 13.5,
+        "handOpen": 20,
+        "shoe": 0.85
+      },
+      "skin": "#f2c9a8",
+      "hair": "#c0662e",
+      "hairStyle2": "pony",
+      "outfit2": "hoodie",
+      "top": "#4fa36b",
+      "strings": "#f4efe4",
+      "pants": "#3d4a6b",
+      "shoes": "#f3ebdd",
+      "sole": "#3a3530",
+      "lashes": true,
+      "browStyle": "medium",
+      "freckles2": true,
+      "voice": "female2"
+    }
+  },
+  "descriptionFooter": "Unbound explores what happens when one limit disappears. Stories are dramatised; facts are sourced above.\nAnimation made with code by the Unbound team.",
+  "shortsCaptions": "off",
+  "subtitlesFile": false
+}

@@ -1,0 +1,6 @@
+.env
+engine/node_modules/
+episodes/*/build/
+episodes/*/final/
+episodes/*/audio/
+__pycache__/

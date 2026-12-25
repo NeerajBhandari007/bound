@@ -1,0 +1,2 @@
+import { browser, open } from '../../kit3d/page.mjs'; import path from 'node:path'; import fs from 'node:fs'; const b=await browser(); const p=await open(b,path.resolve('build/carlook/convert.html'));
+for (const [n,i] of [['premium_car',false],['premium_car_shell',true]]) { const f=`assets/library/props3d/${n}.glb`; fs.writeFileSync(f,Buffer.from(await p.evaluate(`conv(${i})`),'base64')); console.log(f,fs.statSync(f).size>>10,'KB'); } await b.close();

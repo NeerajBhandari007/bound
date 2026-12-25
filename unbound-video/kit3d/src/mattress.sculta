@@ -1,0 +1,4 @@
+# a single mattress standing on its long side, 1.9 m long, 1 m high, 20 cm thick
+body = box(1.9,0.2,1.0,at=(0,0,0.5)) | bevel(all,0.06,segs=4) | mat("cloth",color=(0.93,0.91,0.96),roughness=0.95)
+band = box(1.91,0.21,0.03,at=(0,0,0.5)) | mat("nothing",color=(0.62,0.70,0.88))
+piping = add([box(1.86,0.215,0.018,at=(0,0,0.12)),box(1.86,0.215,0.018,at=(0,0,0.31)),box(1.86,0.215,0.018,at=(0,0,0.69)),box(1.86,0.215,0.018,at=(0,0,0.88))]) | mat("stripe",color=(0.62,0.70,0.88),roughness=0.95)

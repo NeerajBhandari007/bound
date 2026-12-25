@@ -1,0 +1,206 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 1,
+ "cast": {
+  "F": {
+   "rig": "v2",
+   "build": "hero",
+   "shape2": "clean",
+   "view": "front",
+   "hands": "ball",
+   "shoeStyle": "oval",
+   "hoodCollar": false,
+   "skin": "#f7f3ee",
+   "outfit2": "jacket",
+   "top": "#5d6a44",
+   "strings": "#f4efe4",
+   "pants": "#3d4548",
+   "shoes": "#f4f1ea",
+   "sole": "#f6f2ea",
+   "thinCuff": true,
+   "lineW": 3.4,
+   "faceX": 0.42,
+   "hair": "#1c1a20",
+   "hairLight": "#4a4652",
+   "pocket": true,
+   "dims": {
+    "R": 66,
+    "neckW": 13,
+    "neckL": 12,
+    "tw": 97,
+    "ww": 97,
+    "th": 136,
+    "rs": 30,
+    "shDrop": 10,
+    "armW": [
+     31,
+     27,
+     25
+    ],
+    "a1": 64,
+    "a2": 58,
+    "shB": 54,
+    "shF": 38,
+    "legW": [
+     34,
+     36,
+     30
+    ],
+    "hipX": 34,
+    "l1": 76,
+    "l2": 72,
+    "hand": 13.5,
+    "handOpen": 20,
+    "shoe": 0.85
+   },
+   "hairStyle2": "shaggy",
+   "emblemColor": "#ffc94a",
+   "inner": "#d9c8a4",
+   "rib": "#4e5a38",
+   "collar": "#4e5a38",
+   "cuffs": false,
+   "underCuff": "#d9c8a4",
+   "shoulderPatch": "#b85c2c",
+   "highCollar": true,
+   "chestFlaps": true,
+   "belt": "#6b4226",
+   "buckle": "#c9a050",
+   "cargo": true,
+   "emblem": "chain",
+   "emblemPatch": "#b85c2c",
+   "emblemX": -0.3,
+   "emblemY": 0.38,
+   "browStyle": "medium",
+   "browColor": "#1c1a20"
+  },
+  "G": {
+   "rig": "v2",
+   "build": "hero",
+   "shape2": "clean",
+   "view": "front",
+   "hands": "ball",
+   "shoeStyle": "oval",
+   "hoodCollar": false,
+   "skin": "#f7f3ee",
+   "outfit2": "jacket",
+   "top": "#5d6a44",
+   "strings": "#f4efe4",
+   "pants": "#3d4548",
+   "shoes": "#f4f1ea",
+   "sole": "#f6f2ea",
+   "thinCuff": true,
+   "lineW": 3.4,
+   "faceX": 0.42,
+   "hair": "#1c1a20",
+   "hairLight": "#4a4652",
+   "pocket": true,
+   "dims": {
+    "R": 66,
+    "neckW": 13,
+    "neckL": 12,
+    "tw": 97,
+    "ww": 97,
+    "th": 136,
+    "rs": 30,
+    "shDrop": 10,
+    "armW": [
+     31,
+     27,
+     25
+    ],
+    "a1": 64,
+    "a2": 58,
+    "shB": 54,
+    "shF": 38,
+    "legW": [
+     34,
+     36,
+     30
+    ],
+    "hipX": 34,
+    "l1": 76,
+    "l2": 72,
+    "hand": 13.5,
+    "handOpen": 20,
+    "shoe": 0.85
+   },
+   "hairStyle2": "spikeback",
+   "emblemColor": "#ffc94a",
+   "inner": "#d9c8a4",
+   "rib": "#4e5a38",
+   "collar": "#4e5a38",
+   "cuffs": false,
+   "underCuff": "#d9c8a4",
+   "shoulderPatch": "#b85c2c",
+   "highCollar": true,
+   "chestFlaps": true,
+   "belt": "#6b4226",
+   "buckle": "#c9a050",
+   "cargo": true,
+   "emblem": "chain",
+   "emblemPatch": "#b85c2c",
+   "emblemX": -0.3,
+   "emblemY": 0.38,
+   "browStyle": "medium",
+   "browColor": "#1c1a20"
+  }
+ },
+ "style": {
+  "vignette": 0
+ },
+ "captions": "off",
+ "shots": [
+  {
+   "set": {
+    "time": "day",
+    "items": [
+     {
+      "type": "custom",
+      "z": 0.02,
+      "svg": "<rect x=\"-2000\" y=\"-2000\" width=\"6000\" height=\"5000\" fill=\"#e9e4d8\"/>"
+     }
+    ]
+   },
+   "start": 0,
+   "end": 1,
+   "camera": {
+    "frame": "ews",
+    "move": "none"
+   },
+   "actors": [
+    {
+     "who": "G",
+     "id": "G1",
+     "x": 560,
+     "y": 1000,
+     "pose": "idle",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    },
+    {
+     "who": "G",
+     "id": "G2",
+     "x": 960,
+     "y": 1000,
+     "pose": "talk",
+     "face": "happy",
+     "facing": "right",
+     "act": false
+    },
+    {
+     "who": "G",
+     "id": "G3",
+     "x": 1360,
+     "y": 1000,
+     "pose": "shrug",
+     "face": "happy",
+     "facing": "left",
+     "act": false
+    }
+   ]
+  }
+ ]
+}

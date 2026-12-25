@@ -1,0 +1,4 @@
+# a judge's hammer: thick turned head across the handle, brass bands (what-if-crush-secret-villain 2026-12-20; the one before was a builder's claw hammer)
+handle = add([cyl(0.013,0.21,segs=20,at=(0,0,0.105)), sphere(0.019,segs=20) | move(0,0,0.006)]) | mat("handle",color=(0.50,0.27,0.16),roughness=0.6)
+head = add([cyl(0.043,0.085,segs=32), cyl(0.051,0.028,segs=32) | move(0,0,0.056), cyl(0.051,0.028,segs=32) | move(0,0,-0.056)]) | rot(0,90,0) | move(0,0,0.235) | mat("head",color=(0.60,0.33,0.19),roughness=0.6)
+bands = add([cyl(0.047,0.010,segs=32) | move(0,0,0.033), cyl(0.047,0.010,segs=32) | move(0,0,-0.033)]) | rot(0,90,0) | move(0,0,0.235) | mat("bands",color=(0.88,0.66,0.28))

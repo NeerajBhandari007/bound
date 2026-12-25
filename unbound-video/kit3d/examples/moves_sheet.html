@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#cfc6d8;overflow:hidden}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.min.js","three/addons/":"http://local/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// a quick look at any move on 3D Mike: renderMove(source, clip, n, angle) draws n moments side by side
+import * as THREE from 'three';
+import { makeMike } from 'http://local/kit3d/mike3d.js';
+import { loadMoves, frameAt, applyMove } from 'http://local/kit3d/moves.js';
+const W = 1920, H = 1080, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#cfc6d8'); const L = new THREE.DirectionalLight('#fff', 2.2); L.position.set(2, 4, 4); L.layers.enable(1); scene.add(L);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshBasicMaterial({ color: '#b9aec6' })); floor.rotation.x = -Math.PI / 2; floor.layers.set(1); scene.add(floor);
+const mike = await makeMike(); scene.add(mike.root);
+const M = { ual: await loadMoves('http://local/assets/library/moves3d/quaternius.glb', 'ual') };
+window.CLIPS = Object.fromEntries(Object.entries(M).map(([k, c]) => [k, Object.values(c).map(x => x.name + ' ' + x.dur.toFixed(2))]));
+const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 60); cam.layers.set(1);
+window.renderMove = (rows) => { r.setScissorTest(true); const rh = H / rows.length;
+  rows.forEach(([src, clip, n, ang, o], j) => { const w = W / n, c = M[src][clip]; if (!c) throw new Error('no clip ' + clip);
+    for (let i = 0; i < n; i++) { applyMove(mike, frameAt(c, c.dur * i / (o && o.once ? n - 1 : n), !(o && o.once)), o || {}); mike.root.updateMatrixWorld(true); const a = ang * Math.PI / 180; cam.aspect = w / rh; cam.position.set(Math.sin(a) * 5, 1.0, Math.cos(a) * 5); cam.lookAt(0, 0.82, 0); cam.updateProjectionMatrix();
+      r.setViewport(i * w, H - (j + 1) * rh, w, rh); r.setScissor(i * w, H - (j + 1) * rh, w, rh); r.render(scene, cam); } }); };
+{ const pit = q => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(q); return Math.atan2(v.z, v.y) * 57.3; }, av = (c, k) => +(c.F.reduce((a, f) => a + pit(f[k]), 0) / c.F.length).toFixed(1);
+  window.FOCUS = Object.fromEntries(['Walk_Loop', 'Walk_Formal_Loop', 'Idle_Loop', 'Idle_Talking_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop', 'Sitting_Idle_Loop', 'Sitting_Talking_Loop', 'Interact', 'Sitting_Enter'].map(n => [n, { hips: av(M.ual[n], 'hq'), chest: av(M.ual[n], 'cq'), head: av(M.ual[n], 'dq') }])); }
+window.READY = true;
+</script></body></html>

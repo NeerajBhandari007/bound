@@ -1,0 +1,233 @@
+{
+ "whoosh": {
+  "text": "fast cartoon whoosh, air swipe",
+  "dur": 0.8
+ },
+ "swish": {
+  "text": "quick cloth swish",
+  "dur": 0.4
+ },
+ "pop": {
+  "text": "cartoon pop bubble",
+  "dur": 0.4
+ },
+ "click": {
+  "text": "single mouse click",
+  "dur": 0.3
+ },
+ "ding": {
+  "text": "bright idea ding bell",
+  "dur": 1.2
+ },
+ "thud": {
+  "text": "body falls on wooden floor thud",
+  "dur": 0.8
+ },
+ "boom": {
+  "text": "deep cinematic boom impact",
+  "dur": 2.0
+ },
+ "riser": {
+  "text": "tension riser whoosh building up",
+  "dur": 2.5
+ },
+ "glitch": {
+  "text": "digital glitch stutter",
+  "dur": 0.6
+ },
+ "tick": {
+  "text": "clock tick",
+  "dur": 0.5
+ },
+ "heartbeat": {
+  "text": "slow tense heartbeat",
+  "dur": 2.0
+ },
+ "shimmer": {
+  "text": "magic sparkle shimmer",
+  "dur": 1.5
+ },
+ "power_up": {
+  "text": "superpower activation energy charge up",
+  "dur": 1.8
+ },
+ "buzz_wrong": {
+  "text": "wrong answer buzzer cartoon",
+  "dur": 0.8
+ },
+ "cash_register": {
+  "text": "cash register cha-ching",
+  "dur": 1.2
+ },
+ "coins": {
+  "text": "pile of coins pouring",
+  "dur": 1.5
+ },
+ "door_open": {
+  "text": "wooden door creak open",
+  "dur": 1.5
+ },
+ "door_slam": {
+  "text": "door slam",
+  "dur": 1.0
+ },
+ "footsteps": {
+  "text": "footsteps on wooden floor, walking",
+  "dur": 3.0,
+  "loop": true
+ },
+ "running": {
+  "text": "fast running footsteps on pavement",
+  "dur": 3.0,
+  "loop": true
+ },
+ "crowd_gasp": {
+  "text": "crowd gasp surprised",
+  "dur": 1.5
+ },
+ "crowd_cheer": {
+  "text": "crowd cheering applause",
+  "dur": 3.0
+ },
+ "crowd_laugh": {
+  "text": "small crowd laughing",
+  "dur": 2.0
+ },
+ "phone_buzz": {
+  "text": "phone vibrating on table",
+  "dur": 1.2
+ },
+ "notification": {
+  "text": "smartphone notification ping",
+  "dur": 0.6
+ },
+ "typing": {
+  "text": "fast keyboard typing",
+  "dur": 2.0,
+  "loop": true
+ },
+ "paper": {
+  "text": "paper rustle",
+  "dur": 0.8
+ },
+ "punch": {
+  "text": "cartoon punch impact",
+  "dur": 0.5
+ },
+ "slip": {
+  "text": "cartoon slip and fall",
+  "dur": 1.2
+ },
+ "record_scratch": {
+  "text": "vinyl record scratch",
+  "dur": 0.8
+ },
+ "camera_shutter": {
+  "text": "camera shutter click",
+  "dur": 0.5
+ },
+ "jail_door": {
+  "text": "metal jail cell door slam",
+  "dur": 1.5
+ },
+ "siren": {
+  "text": "distant police siren",
+  "dur": 3.0
+ },
+ "time_freeze": {
+  "text": "time stops, reverse whoosh into silence",
+  "dur": 1.5
+ },
+ "rewind": {
+  "text": "tape rewind sound",
+  "dur": 1.2
+ },
+ "amb_room": {
+  "text": "quiet room tone",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_city": {
+  "text": "city street ambience traffic",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_night": {
+  "text": "night crickets ambience",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_rain": {
+  "text": "steady rain ambience",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_wind": {
+  "text": "wind howling ambience",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_crowd": {
+  "text": "indoor crowd murmur",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_casino": {
+  "text": "casino ambience slot machines",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_prison": {
+  "text": "prison ambience distant echoes",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_ocean": {
+  "text": "ocean waves on beach",
+  "dur": 10,
+  "loop": true
+ },
+ "amb_forest": {
+  "text": "forest birds ambience",
+  "dur": 10,
+  "loop": true
+ },
+ "whistle_referee": {
+  "text": "one sharp loud referee whistle blast in an indoor school sports hall",
+  "dur": 1.2
+ },
+ "scrape_lorry_drag": {
+  "text": "a heavy steel lorry trailer being dragged and scraping along a tarmac road, grinding metal",
+  "dur": 3.5
+ },
+ "tv_news_chatter": {
+  "text": "a television news presenter talking in the background, heard from across a room, muffled, no music",
+  "dur": 8,
+  "loop": true
+ },
+ "engine_lorry_idle": {
+  "text": "a big lorry diesel engine idling and rumbling at night",
+  "dur": 5,
+  "loop": true
+ },
+ "metal_door_tear": {
+  "text": "a metal garage door ripped off its rails, screeching metal tearing then a clattering crash",
+  "dur": 2.0
+ },
+ "beams_cracking": {
+  "text": "burning wooden roof beams cracking and creaking under weight, fire crackling",
+  "dur": 3.0
+ },
+ "roof_collapse_crash": {
+  "text": "a burning wooden roof section crashing down onto a car, heavy wood and metal crash with debris",
+  "dur": 2.5
+ },
+ "car_pull_up": {
+  "text": "a small family car drives up fast and brakes to a stop on a street, then the engine cuts and a car door opens and slams shut",
+  "dur": 4.0
+ },
+ "streetlight_on": {
+  "text": "outdoor street lamps flickering on at dusk, an electrical click and a soft rising buzz hum",
+  "dur": 2.0
+ }
+}

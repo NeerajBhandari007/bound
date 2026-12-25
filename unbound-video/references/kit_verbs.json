@@ -1,0 +1,233 @@
+{
+ "_why": "Verb -> the poses / faces / anims that SHOW it (2026-12-08 post-mortem of what-if-every-laugh: 'climb' was staged as a run, 'sit' as lying flat, 'calls' as a neutral face, 'lift' as a still hand; the show table accepted any act for any word). Idea from reference/vanshs22__2dstick3d kit_verbs.json. A show row that maps one of these words to an act/face/cast target must use one listed here; 'none' means the kit has no pose for it: decide at script time in episode canshow (build: / have: / none:) or add a 'skip' with the owner's words.",
+ "climb|climbs|climbed|climbing": {
+  "act": [
+   "climb"
+  ],
+  "show": "hands and a foot on the ladder or wreck, body rising between frames",
+  "none": "no climb pose yet"
+ },
+ "sit|sits|sat|sitting": {
+  "act": [
+   "sit",
+   "sitThink",
+   "sitFloor",
+   "sitFloorBreathe"
+  ],
+  "show": "bottom on the seat or floor, back upright, knees bent"
+ },
+ "lie|lies|lay|lying": {
+  "act": [
+   "lie",
+   "lieFwd"
+  ],
+  "show": "body flat on the floor"
+ },
+ "nod|nods|nodded|nodding": {
+  "act": [
+   "nod",
+   "sitFloorNod"
+  ],
+  "show": "head dips and comes back up",
+  "_nod": "crush 2026-12-14: the rig has a nod pose (character.js: two dips a second)"
+ },
+ "cough|coughs|coughed": {
+  "act": [],
+  "show": "hand to mouth, shoulders jerk",
+  "none": "no cough pose"
+ },
+ "shake|shakes|shaking|shook|tremble|trembling": {
+  "act": [
+   "shiver",
+   "tremble",
+   "collarHeld",
+   "sitTremble",
+   "shakeHands"
+  ],
+  "show": "visible shiver lines or jitter",
+  "_tremble": "crush 2026-12-14: tremble = only the hands shake, held out (owner 2026-12-11 rule)",
+  "_scary_girl": "2026-12-17: collarHeld = held by the collar, both palms trembling; sitTremble = seated, the hands in the lap shake",
+  "_villain": "2026-12-20: shakeHands (hands really shaken / the radio goes up / a person picked up, the fist pulled back)"
+ },
+ "shove|shoves|shoved|push|pushes|pushed": {
+  "act": [
+   "shove",
+   "push"
+  ],
+  "show": "both arms out, hands ON the other body, the other moves away"
+ },
+ "lift|lifts|lifted|lifting|raise|raises": {
+  "act": [
+   "strain",
+   "carry",
+   "power",
+   "hold",
+   "hemLift",
+   "phoneHem",
+   "radioTalk",
+   "liftByBadge"
+  ],
+  "show": "the object leaves the ground between frames, arms under it",
+  "_scary_girl": "2026-12-17: hemLift = the hem of the own shirt goes up a little",
+  "_villain": "2026-12-20: radioTalk, liftByBadge (hands really shaken / the radio goes up / a person picked up, the fist pulled back)"
+ },
+ "pull|pulls|pulled|pulling|drag|drags|dragged": {
+  "act": [
+   "strain",
+   "reach",
+   "push",
+   "liftByBadge"
+  ],
+  "show": "hands on the thing, body leaning back, the thing moves",
+  "_villain": "2026-12-20: liftByBadge (hands really shaken / the radio goes up / a person picked up, the fist pulled back)"
+ },
+ "trip|trips|tripped": {
+  "act": [
+   "trip",
+   "fallFwd"
+  ],
+  "show": "the foot out, the other body pitching forward"
+ },
+ "fall|falls|fell|falling|tumble": {
+  "act": [
+   "fall",
+   "fallFwd",
+   "lie",
+   "lieFwd",
+   "sleepShoulder"
+  ],
+  "show": "body going down between frames",
+  "_scary_girl": "2026-12-17: sleepShoulder = fell asleep sitting up, the head has dropped on the neighbour"
+ },
+ "call|calls|called|shout|shouts|shouted|yell|yells": {
+  "act": [
+   "talk",
+   "wave",
+   "sitWave",
+   "pointUp",
+   "point",
+   "phoneTalk",
+   "sitPhone"
+  ],
+  "face": [
+   "shock",
+   "angry",
+   "determined",
+   "happy"
+  ],
+  "show": "mouth open or a hand up toward the listener",
+  "_scary_girl": "2026-12-17: a phone call: the phone at the ear"
+ },
+ "catch|catches|caught": {
+  "act": [
+   "catch",
+   "reach",
+   "pinned"
+  ],
+  "show": "hands closing on the thing",
+  "_pinned": "2026-12-16: an arm \"caught\" in a gap is a trapped arm"
+ },
+ "reach|reaches|reached|open|opens|turn|turns": {
+  "act": [
+   "reach",
+   "twistCap",
+   "strain",
+   "push",
+   "hold",
+   "pressButton"
+  ],
+  "show": "hand on the handle or object, close enough to see the hand",
+  "_pressButton": "2026-12-16: a number on a panel is turned back with the finger",
+  "face": [
+   "oneEye"
+  ],
+  "_scary_girl": "2026-12-17: an eye opens: the face with one eye open"
+ },
+ "grab|grabs|grabbed": {
+  "act": [
+   "reach",
+   "catch",
+   "hold",
+   "sitKnee",
+   "sitGrip",
+   "sitReach",
+   "collarGrab"
+  ],
+  "show": "hand closed on the arm or object",
+  "_sitKnee": "crush 2026-12-14: sitKnee is the seated knee grab (\"Nia grabs her knee\", owner-approved on crush sheet 3)",
+  "_sitGrip": "crush 2026-12-14: sitGrip is the seated grab of a desk or table edge (\"Nia grabs the edge of the desk\")",
+  "_scary_girl": "2026-12-17: collarGrab = a fist closed on the collar"
+ },
+ "swing|swings|swung|punch|punches|punched": {
+  "act": [
+   "punch",
+   "punchShoulder"
+  ],
+  "show": "fist travelling toward the target",
+  "_scary_girl": "2026-12-17: punchShoulder = the friendly punch, the fist travels to the shoulder"
+ },
+ "run|runs|ran|running|race|races": {
+  "act": [
+   "run"
+  ],
+  "show": "legs in stride, moving across the frame"
+ },
+ "walk|walks|walked|walking": {
+  "act": [
+   "walk",
+   "sneak"
+  ],
+  "show": "legs in stride, moving"
+ },
+ "jump|jumps|jumped": {
+  "act": [
+   "jump"
+  ],
+  "show": "feet off the ground"
+ },
+ "wave|waves|waved": {
+  "act": [
+   "wave",
+   "sitWave"
+  ],
+  "show": "raised hand"
+ },
+ "point|points|pointed": {
+  "act": [
+   "point",
+   "pointUp",
+   "pointDown"
+  ],
+  "show": "arm toward the target"
+ },
+ "dance|dances|danced": {
+  "act": [
+   "dance"
+  ],
+  "show": "arms out, body moving"
+ },
+ "crouch|crouches|crouched|kneel|kneels": {
+  "act": [
+   "crouch"
+  ],
+  "show": "knees bent low"
+ },
+ "cry|cries|cried|crying": {
+  "act": [
+   "cry"
+  ],
+  "face": [
+   "cry",
+   "sad"
+  ],
+  "show": "tears or crying face"
+ },
+ "handed|hands over|give|gives": {
+  "act": [
+   "give",
+   "hold"
+  ],
+  "show": "object passing between two hands"
+ },
+ "_sitReach": "crush 2026-12-14: sitReach is the seated grab of a standing person next to you (arm straight out at shoulder height: \"Kofi grabs your sleeve\")"
+}

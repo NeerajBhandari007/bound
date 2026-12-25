@@ -1,0 +1,1273 @@
+{
+ "_note": "Action moves for 3D people: name -> clip (library/Clip). A new action = one line here; kit3d/actions.js, the checks, the word list and the sound plan all read it. strike = the hand or foot that lands (the hit falls 0.42 s after the pose key, or on the contact). loop; end: stay (keeps the last moment) or goes back to standing; walk = legs follow the ground covered; legs = may travel without walking; sound = [family, seconds after the key]. See every clip: python kit3d/posesheet.py --clips fx = the effects that come with it (kit3d/fx3d.js). gap = metres kept from the one it hits. \"also\" = effects for ordinary poses.",
+ "libs": {
+  "ual": [
+   "quaternius.glb",
+   "ual"
+  ],
+  "ual2": [
+   "ual2/UAL2_Standard.glb",
+   "ual2"
+  ],
+  "kaykit": [
+   "kaykit/Rogue.glb",
+   "kaykit"
+  ],
+  "skel": [
+   "kaykit/Skeleton.glb",
+   "kaykit"
+  ],
+  "cmu": [
+   "cmu/",
+   "cmu"
+  ]
+ },
+ "also": {
+  "lieFwd": {
+   "fx": {
+    "dust": [
+     0.15
+    ]
+   }
+  },
+  "fallFwd": {
+   "fx": {
+    "dust": [
+     0.45
+    ]
+   }
+  },
+  "skidBack": {
+   "fx": {
+    "dust": [
+     0.05,
+     0.2,
+     0.35,
+     0.5,
+     0.65
+    ]
+   }
+  }
+ },
+ "effects": {
+  "explosion": {
+   "dur": 2.0,
+   "words": [
+    "explodes",
+    "exploded",
+    "explosion",
+    "explode",
+    "blows",
+    "blew"
+   ],
+   "sound": "crash_heavy"
+  },
+  "fire": {
+   "stay": true,
+   "words": [
+    "fire",
+    "flames",
+    "burning",
+    "burns",
+    "flame"
+   ],
+   "sound": null
+  },
+  "lightning": {
+   "dur": 0.6,
+   "words": [
+    "lightning",
+    "thunder"
+   ],
+   "sound": "thunder"
+  },
+  "electric": {
+   "stay": true,
+   "words": [
+    "electric",
+    "electricity",
+    "shock",
+    "sparks"
+   ],
+   "sound": "zap"
+  },
+  "splash": {
+   "dur": 1.4,
+   "words": [
+    "splash",
+    "splashes",
+    "splashed"
+   ],
+   "sound": "splash"
+  },
+  "shield": {
+   "stay": true,
+   "words": [
+    "shield",
+    "forcefield",
+    "bubble"
+   ],
+   "sound": "zap"
+  },
+  "portal": {
+   "stay": true,
+   "words": [
+    "portal"
+   ],
+   "sound": "whoosh_big"
+  },
+  "ice": {
+   "stay": true,
+   "words": [
+    "freezes",
+    "froze",
+    "frozen",
+    "ice"
+   ],
+   "sound": "icecrack"
+  },
+  "shockwave": {
+   "dur": 1.0,
+   "words": [
+    "shockwave"
+   ],
+   "sound": "whoosh_big"
+  },
+  "whirlwind": {
+   "stay": true,
+   "words": [
+    "tornado",
+    "whirlwind",
+    "spins"
+   ],
+   "sound": "whoosh_big"
+  },
+  "laser": {
+   "dur": 1.2,
+   "words": [
+    "laser"
+   ],
+   "sound": "zap"
+  },
+  "teleport": {
+   "dur": 1.4,
+   "words": [
+    "teleport",
+    "teleports",
+    "teleported",
+    "vanish",
+    "vanishes",
+    "vanished"
+   ],
+   "sound": "zap"
+  },
+  "groundCrack": {
+   "stay": true,
+   "words": [
+    "cracks",
+    "cracked"
+   ],
+   "sound": "icecrack"
+  },
+  "aura": {
+   "stay": true,
+   "words": [
+    "aura",
+    "shimmers",
+    "shimmering"
+   ],
+   "sound": null
+  },
+  "steam": {
+   "stay": true,
+   "words": [
+    "steam",
+    "steaming"
+   ],
+   "sound": null
+  },
+  "handGlow": {
+   "stay": true,
+   "words": [
+    "glow",
+    "glows",
+    "glowing"
+   ],
+   "sound": null
+  },
+  "softLight": {
+   "stay": true,
+   "words": [],
+   "sound": null
+  },
+  "waterJet": {
+   "stay": true,
+   "words": [],
+   "sound": null
+  },
+  "embers": {
+   "stay": true,
+   "words": [
+    "ashes",
+    "ash"
+   ],
+   "sound": null
+  },
+  "bubbles": {
+   "stay": true,
+   "words": [
+    "underwater"
+   ],
+   "sound": "bubbles"
+  },
+  "impactFrame": {
+   "dur": 0.6,
+   "words": [
+    "impact"
+   ],
+   "sound": null
+  },
+  "speedLines": {
+   "dur": 0.8,
+   "words": [
+    "streaks"
+   ],
+   "sound": null
+  },
+  "debris": {
+   "dur": 2.6,
+   "words": [
+    "debris",
+    "rubble"
+   ],
+   "sound": "crash_heavy"
+  },
+  "stormBolt": {
+   "dur": 0.6,
+   "words": [
+    "bolt",
+    "bolts"
+   ],
+   "sound": "zap"
+  },
+  "forcePush": {
+   "stay": true,
+   "words": [
+    "force"
+   ],
+   "sound": "whoosh_big"
+  },
+  "quake": {
+   "stay": true,
+   "words": [
+    "rumbles",
+    "rumble",
+    "quakes"
+   ],
+   "sound": null
+  },
+  "dash": {
+   "stay": true,
+   "words": [
+    "dashes",
+    "dash"
+   ],
+   "sound": null
+  }
+ },
+ "actions": {
+  "punch": {
+   "clip": "ual/Punch_Cross",
+   "strike": "hand",
+   "words": [
+    "punch",
+    "punches",
+    "punched"
+   ],
+   "sound": [
+    "punch",
+    0.42
+   ],
+   "fx": {
+    "trail": true,
+    "big": true
+   },
+   "gap": 0.72
+  },
+  "jab": {
+   "clip": "ual/Punch_Jab",
+   "strike": "hand",
+   "words": [
+    "jab",
+    "jabs",
+    "jabbed"
+   ],
+   "sound": [
+    "punch",
+    0.42
+   ],
+   "fx": {
+    "trail": true
+   },
+   "gap": 0.74
+  },
+  "hook": {
+   "clip": "ual/Punch_Cross",
+   "strike": "hand",
+   "round": -1,
+   "words": [
+    "hook punch",
+    "swings at"
+   ],
+   "sound": [
+    "punch",
+    0.42
+   ],
+   "fx": {
+    "trail": true,
+    "big": true
+   },
+   "gap": 0.72
+  },
+  "kick": {
+   "clip": "kaykit/Unarmed_Melee_Attack_Kick",
+   "strike": "foot",
+   "words": [
+    "kick",
+    "kicks",
+    "kicked"
+   ],
+   "sound": [
+    "punch",
+    0.42
+   ],
+   "fx": {
+    "trail": true,
+    "big": true
+   },
+   "gap": 0.86
+  },
+  "fightStance": {
+   "clip": "ual/Punch_Enter",
+   "end": "stay"
+  },
+  "block": {
+   "clip": "kaykit/Block",
+   "end": "stay",
+   "words": [
+    "block",
+    "blocks",
+    "blocked"
+   ],
+   "sound": [
+    "cloth",
+    0.1
+   ]
+  },
+  "blockHit": {
+   "clip": "kaykit/Block_Hit",
+   "sound": [
+    "punch",
+    0.1
+   ]
+  },
+  "dodgeBack": {
+   "speed": 0.65,
+   "clip": "kaykit/Dodge_Backward",
+   "words": [
+    "dodge",
+    "dodges",
+    "dodged"
+   ],
+   "sound": [
+    "whoosh",
+    0.05
+   ],
+   "fx": {
+    "dust": [
+     0.3
+    ]
+   }
+  },
+  "dodgeLeft": {
+   "speed": 0.65,
+   "clip": "kaykit/Dodge_Left",
+   "sound": [
+    "whoosh",
+    0.05
+   ],
+   "fx": {
+    "dust": [
+     0.3
+    ]
+   }
+  },
+  "dodgeRight": {
+   "speed": 0.65,
+   "clip": "kaykit/Dodge_Right",
+   "sound": [
+    "whoosh",
+    0.05
+   ],
+   "fx": {
+    "dust": [
+     0.3
+    ]
+   }
+  },
+  "hitFace": {
+   "clip": "ual/Hit_Head"
+  },
+  "hitBody": {
+   "clip": "ual/Hit_Chest"
+  },
+  "hitHard": {
+   "clip": "kaykit/Hit_B",
+   "push": 0.12
+  },
+  "knockback": {
+   "clip": "ual2/Hit_Knockback",
+   "end": "stay",
+   "sound": [
+    "thud",
+    0.5
+   ],
+   "fx": {
+    "dust": [
+     0.45
+    ]
+   },
+   "push": 0.9
+  },
+  "knockedOut": {
+   "clip": "ual/Death01",
+   "end": "stay",
+   "sound": [
+    "thud",
+    1.2
+   ],
+   "fx": {
+    "dust": [
+     1.1
+    ]
+   }
+  },
+  "dropDown": {
+   "clip": "kaykit/Death_B",
+   "end": "stay",
+   "sound": [
+    "thud",
+    1.0
+   ],
+   "fx": {
+    "dust": [
+     1.8
+    ]
+   }
+  },
+  "getUp": {
+   "clip": "cmu/140_08",
+   "cut": [
+    0.6,
+    5.3
+   ],
+   "turn": 180,
+   "fromLie": true,
+   "end": "stay",
+   "speed": 1.5,
+   "sound": [
+    "cloth",
+    0.2
+   ],
+   "_was": "ual2/LayToIdle from 0.9: the body swung up off the floor like a board (owner 2026-12-22: a human cannot get up like that); now a recorded get-up from lying on the back (CMU 140_08): sits up, crouches, stands"
+  },
+  "roll": {
+   "clip": "ual/Roll",
+   "legs": true,
+   "words": [
+    "roll",
+    "rolls",
+    "rolled"
+   ],
+   "sound": [
+    "cloth",
+    0.2
+   ],
+   "fx": {
+    "dust": [
+     0.55
+    ]
+   }
+  },
+  "slide": {
+   "clip": "ual2/Slide_Loop",
+   "loop": true,
+   "words": [
+    "slide",
+    "slides",
+    "slid"
+   ],
+   "sound": [
+    "cloth",
+    0.1
+   ],
+   "fx": {
+    "dust": [
+     0.1,
+     0.35,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "swordSwing": {
+   "clip": "ual/Sword_Attack",
+   "strike": "hand",
+   "words": [
+    "swing",
+    "swings",
+    "swung"
+   ],
+   "sound": [
+    "whoosh",
+    0.35
+   ],
+   "fx": {
+    "sweep": true
+   },
+   "gap": 1.05
+  },
+  "swordCombo": {
+   "clip": "ual2/Sword_Regular_Combo",
+   "sound": [
+    "whoosh",
+    0.35
+   ],
+   "fx": {
+    "sweep": true
+   }
+  },
+  "swordHeavy": {
+   "clip": "ual2/Sword_Heavy_Combo",
+   "sound": [
+    "whoosh_big",
+    0.6
+   ],
+   "fx": {
+    "sweep": true
+   }
+  },
+  "swordBlock": {
+   "clip": "ual2/Sword_Block",
+   "end": "stay"
+  },
+  "swordDash": {
+   "clip": "ual2/Sword_Dash",
+   "sound": [
+    "whoosh_big",
+    0.5
+   ],
+   "fx": {
+    "sweep": true,
+    "dust": [
+     0.2
+    ]
+   }
+  },
+  "stab": {
+   "clip": "kaykit/1H_Melee_Attack_Stab",
+   "strike": "hand",
+   "sound": [
+    "whoosh",
+    0.42
+   ],
+   "fx": {
+    "trail": true
+   },
+   "gap": 1.05
+  },
+  "punchSlow": {
+   "clip": "ual/Punch_Cross",
+   "cut": [
+    0.15,
+    0.235
+   ],
+   "speed": 0.0085,
+   "end": "stay",
+   "_note": "slow motion (owner 2026-12-22): the fist comes from the guard to full reach in about 8 s (the reach of the recording is 0.15-0.235 s, without the slow last bit, measured with testsmooth on the whole clip; 0.28-0.52 was already at full reach and the hand stood still) and stays there; 'speed' = clip seconds per real second; the cut snaps to the recording's 30 frames a second (0.167-0.233 s = 0.067 s), so 0.0085 spreads it over 7.9 s"
+  },
+  "smash": {
+   "clip": "kaykit/2H_Melee_Attack_Chop",
+   "strike": "hand",
+   "words": [
+    "smash",
+    "smashes",
+    "smashed"
+   ],
+   "sound": [
+    "thud",
+    0.42
+   ],
+   "fx": {
+    "trail": true,
+    "big": true
+   },
+   "gap": 1.05
+  },
+  "spinAttack": {
+   "clip": "kaykit/2H_Melee_Attack_Spin",
+   "sound": [
+    "whoosh_big",
+    0.3
+   ],
+   "fx": {
+    "sweep": true
+   }
+  },
+  "swordReady": {
+   "clip": "ual/Sword_Idle",
+   "loop": true
+  },
+  "shield": {
+   "clip": "ual2/Idle_Shield_Loop",
+   "loop": true
+  },
+  "shieldDash": {
+   "clip": "ual2/Shield_Dash",
+   "sound": [
+    "whoosh",
+    0.2
+   ],
+   "fx": {
+    "dust": [
+     0.15
+    ]
+   }
+  },
+  "chopWood": {
+   "clip": "ual2/TreeChopping_Loop",
+   "loop": true,
+   "words": [
+    "chop",
+    "chops",
+    "chopped"
+   ],
+   "sound": [
+    "thud",
+    0.5
+   ],
+   "fx": {
+    "sweep": true
+   }
+  },
+  "aim": {
+   "clip": "ual/Pistol_Idle_Loop",
+   "loop": true,
+   "words": [
+    "aim",
+    "aims",
+    "aimed"
+   ]
+  },
+  "shoot": {
+   "clip": "ual/Pistol_Shoot"
+  },
+  "powerCharge": {
+   "clip": "kaykit/Spellcasting",
+   "loop": true,
+   "sound": [
+    "zap",
+    0.1
+   ],
+   "fx": {
+    "power": "charge"
+   }
+  },
+  "powerBlast": {
+   "clip": "ual/Spell_Simple_Shoot",
+   "strike": "hand",
+   "words": [
+    "blast",
+    "blasts",
+    "blasted"
+   ],
+   "sound": [
+    "whoosh_big",
+    0.42
+   ],
+   "fx": {
+    "power": "blast",
+    "big": true
+   },
+   "far": true
+  },
+  "powerRaise": {
+   "clip": "kaykit/Spellcast_Raise",
+   "sound": [
+    "zap",
+    0.2
+   ],
+   "fx": {
+    "power": "rise"
+   }
+  },
+  "powerSummon": {
+   "clip": "skel/Spellcast_Summon",
+   "sound": [
+    "zap",
+    0.2
+   ],
+   "fx": {
+    "power": "rise"
+   }
+  },
+  "powerBig": {
+   "clip": "kaykit/Spellcast_Long",
+   "sound": [
+    "whoosh_big",
+    0.8
+   ],
+   "fx": {
+    "power": "charge"
+   }
+  },
+  "powerHold": {
+   "clip": "ual/Spell_Simple_Idle_Loop",
+   "loop": true,
+   "sound": [
+    "zap",
+    0.1
+   ],
+   "fx": {
+    "power": "charge"
+   }
+  },
+  "superJump": {
+   "clip": "ual2/NinjaJump_Start",
+   "sound": [
+    "whoosh_big",
+    0.4
+   ],
+   "fx": {
+    "dust": [
+     0.3
+    ],
+    "big": true
+   }
+  },
+  "superFall": {
+   "clip": "ual2/NinjaJump_Idle_Loop",
+   "loop": true
+  },
+  "superLand": {
+   "clip": "ual2/NinjaJump_Land",
+   "words": [
+    "land",
+    "lands",
+    "landed"
+   ],
+   "sound": [
+    "thud",
+    0.15
+   ],
+   "fx": {
+    "dust": [
+     0.12
+    ],
+    "ring": [
+     0.12
+    ],
+    "big": true
+   }
+  },
+  "taunt": {
+   "clip": "skel/Taunt",
+   "words": [
+    "taunt",
+    "taunts",
+    "taunted"
+   ],
+   "fx": {
+    "dust": [
+     0.8
+    ]
+   }
+  },
+  "jump": {
+   "clip": "kaykit/Jump_Full_Short",
+   "fx": {
+    "dust": [
+     0.85
+    ]
+   },
+   "sound": [
+    "thud",
+    0.85
+   ]
+  },
+  "throw": {
+   "clip": "ual2/OverhandThrow",
+   "strike": "hand",
+   "words": [
+    "throw",
+    "throws",
+    "threw",
+    "thrown",
+    "toss",
+    "tosses",
+    "tossed",
+    "hurl",
+    "hurls",
+    "hurled"
+   ],
+   "sound": [
+    "whoosh",
+    0.42
+   ],
+   "fx": {
+    "trail": true,
+    "burst": false
+   },
+   "far": true,
+   "throws": true
+  },
+  "pickUp": {
+   "clip": "kaykit/PickUp",
+   "words": [
+    "pick",
+    "picks",
+    "picked"
+   ],
+   "sound": [
+    "cloth",
+    0.3
+   ]
+  },
+  "climbUp": {
+   "clip": "ual2/ClimbUp_1m",
+   "sound": [
+    "cloth",
+    0.2
+   ]
+  },
+  "swim": {
+   "clip": "ual/Swim_Fwd_Loop",
+   "loop": true,
+   "legs": true,
+   "words": [
+    "swim",
+    "swims",
+    "swam",
+    "swimming"
+   ]
+  },
+  "treadWater": {
+   "clip": "ual/Swim_Idle_Loop",
+   "loop": true
+  },
+  "stomp": {
+   "clip": "cmu/138_01",
+   "cut": [
+    2.25,
+    3.0
+   ],
+   "speed": 0.75,
+   "words": [
+    "stomp",
+    "stomps",
+    "stamps"
+   ],
+   "sound": [
+    "thud",
+    0.75
+   ],
+   "fx": {
+    "dust": [
+     0.75
+    ]
+   }
+  },
+  "sneak": {
+   "clip": "ual/Crouch_Fwd_Loop",
+   "loop": true,
+   "walk": true,
+   "words": [
+    "sneak",
+    "sneaks",
+    "slip",
+    "slips"
+   ]
+  },
+  "crouchWalk": {
+   "clip": "ual/Crouch_Fwd_Loop",
+   "loop": true,
+   "walk": true
+  },
+  "crouchHide": {
+   "clip": "ual/Crouch_Idle_Loop",
+   "loop": true
+  },
+  "carryWalk": {
+   "clip": "ual2/Walk_Carry_Loop",
+   "loop": true,
+   "walk": true,
+   "upright": true
+  },
+  "pushWalk": {
+   "clip": "ual/Push_Loop",
+   "loop": true,
+   "walk": true
+  },
+  "walkBack": {
+   "clip": "kaykit/Walking_Backwards",
+   "loop": true,
+   "walk": true
+  },
+  "zombieWalk": {
+   "clip": "ual2/Zombie_Walk_Fwd_Loop",
+   "loop": true,
+   "walk": true
+  },
+  "zombieIdle": {
+   "clip": "ual2/Zombie_Idle_Loop",
+   "loop": true
+  },
+  "zombieAttack": {
+   "clip": "ual2/Zombie_Scratch",
+   "sound": [
+    "whoosh",
+    0.4
+   ],
+   "fx": {
+    "sweep": true
+   }
+  },
+  "lieDown": {
+   "clip": "kaykit/Lie_Down",
+   "end": "stay",
+   "sound": [
+    "cloth",
+    0.4
+   ],
+   "fx": {
+    "dust": [
+     1.6
+    ]
+   }
+  },
+  "standUp": {
+   "clip": "kaykit/Lie_StandUp",
+   "sound": [
+    "cloth",
+    0.3
+   ]
+  },
+  "pressButton": {
+   "calm": true,
+   "clip": "ual/Interact",
+   "words": [
+    "press",
+    "presses",
+    "pressed"
+   ],
+   "sound": [
+    "tap",
+    0.6
+   ]
+  },
+  "openChest": {
+   "calm": true,
+   "clip": "ual2/Chest_Open"
+  },
+  "drink": {
+   "calm": true,
+   "clip": "ual2/Consume",
+   "words": [
+    "drink",
+    "drinks",
+    "drank"
+   ]
+  },
+  "fixKneeling": {
+   "clip": "ual/Fixing_Kneeling",
+   "loop": true
+  },
+  "drive": {
+   "calm": true,
+   "clip": "ual/Driving_Loop",
+   "loop": true
+  },
+  "plantSeed": {
+   "calm": true,
+   "clip": "ual2/Farm_PlantSeed"
+  },
+  "harvest": {
+   "calm": true,
+   "clip": "ual2/Farm_Harvest"
+  },
+  "waterPlants": {
+   "calm": true,
+   "clip": "ual2/Farm_Watering"
+  },
+  "phoneTalkClip": {
+   "calm": true,
+   "clip": "ual2/Idle_TalkingPhone_Loop",
+   "loop": true
+  },
+  "holdLantern": {
+   "calm": true,
+   "clip": "ual2/Idle_Lantern_Loop",
+   "loop": true
+  },
+  "refuse": {
+   "calm": true,
+   "clip": "ual2/Idle_No_Loop",
+   "loop": true
+  },
+  "leanRail": {
+   "calm": true,
+   "clip": "ual2/Idle_Rail_Loop",
+   "loop": true
+  },
+  "cheer": {
+   "clip": "kaykit/Cheer"
+  },
+  "prowl": {
+   "clip": "skel/Idle_Combat",
+   "loop": true
+  },
+  "cartwheel": {
+   "clip": "cmu/49_06",
+   "cut": [
+    0.9,
+    3.2
+   ],
+   "words": [
+    "cartwheel",
+    "cartwheels",
+    "cartwheeled"
+   ]
+  },
+  "backflip": {
+   "clip": "cmu/88_01",
+   "words": [
+    "backflip",
+    "backflips"
+   ]
+  },
+  "drunkWalk": {
+   "clip": "cmu/137_16",
+   "cut": [
+    2.2,
+    5.6
+   ],
+   "words": [
+    "stagger",
+    "staggers",
+    "staggered"
+   ]
+  },
+  "sweepFloor": {
+   "calm": true,
+   "clip": "cmu/14_16",
+   "cut": [
+    0.6,
+    6.6
+   ],
+   "loop": true,
+   "words": [
+    "sweep",
+    "sweeps",
+    "swept"
+   ]
+  },
+  "crawl": {
+   "clip": "cmu/111_03",
+   "cut": [
+    4.6,
+    9.5
+   ],
+   "loop": true,
+   "look": true,
+   "words": [
+    "crawl",
+    "crawls",
+    "crawled"
+   ]
+  },
+  "liftOneArm": {
+   "clip": "cmu/02_06",
+   "cut": [
+    14.8,
+    16.2
+   ],
+   "end": "stay",
+   "up": -1,
+   "lifts": true,
+   "gap": 0.95,
+   "sound": [
+    "whoosh",
+    0.7
+   ],
+   "words": [
+    "lift",
+    "lifts",
+    "lifted",
+    "hoists",
+    "overhead"
+   ]
+  },
+  "throwDown": {
+   "clip": "kaykit/2H_Melee_Attack_Chop",
+   "cut": [
+    0.25,
+    1.4
+   ],
+   "sound": [
+    "whoosh_big",
+    0.3
+   ]
+  },
+  "holdOverhead": {
+   "clip": "ual/Idle_Loop",
+   "loop": true,
+   "up": -1,
+   "lifts": true,
+   "words": [
+    "overhead"
+   ]
+  },
+  "holdUpBoth": {
+   "clip": "ual/Idle_Loop",
+   "loop": true,
+   "up": 2,
+   "words": [
+    "overhead",
+    "hold up",
+    "holds up",
+    "held up"
+   ]
+  },
+  "walkOverhead": {
+   "clip": "ual/Walk_Loop",
+   "loop": true,
+   "walk": true,
+   "up": -1,
+   "lifts": true,
+   "words": [
+    "overhead"
+   ]
+  },
+  "liftBox": {
+   "clip": "cmu/115_06"
+  },
+  "heavy": {
+   "clip": "cmu/115_06",
+   "cut": [
+    0.15,
+    0.6
+   ],
+   "speed": 0.4,
+   "end": "stay",
+   "words": [
+    "heavy",
+    "heavier",
+    "weigh",
+    "weighs",
+    "bend",
+    "bends"
+   ]
+  },
+  "setDown": {
+   "clip": "cmu/115_06",
+   "cut": [
+    0.0,
+    0.75
+   ],
+   "speed": 0.3,
+   "end": "stay",
+   "words": [
+    "set",
+    "sets",
+    "lower",
+    "lowers",
+    "gently"
+   ]
+  },
+  "wallRun": {
+   "clip": "ual/Sprint_Loop",
+   "wall": 2,
+   "pull": 0.3,
+   "end": "stay",
+   "sound": [
+    "thud",
+    0.98
+   ],
+   "fx": {
+    "dust": [
+     0.98
+    ]
+   },
+   "words": [
+    "wall",
+    "pulls",
+    "runs"
+   ]
+  },
+  "diveBush": {
+   "along": true,
+   "clip": "cmu/128_11",
+   "cut": [
+    0,
+    0.74
+   ],
+   "end": "stay",
+   "words": [
+    "jumps",
+    "dives"
+   ]
+  },
+  "jumpOver": {
+   "along": true,
+   "clip": "cmu/127_28",
+   "cut": [
+    0.3,
+    1.2
+   ],
+   "rise": 0.6,
+   "air": 0.9,
+   "words": [
+    "leaps",
+    "vaults"
+   ]
+  },
+  "carryPerson": {
+   "clip": "ual2/Walk_Carry_Loop",
+   "loop": true,
+   "walk": true,
+   "lifts": true,
+   "cradle": true,
+   "words": [
+    "carried",
+    "carries",
+    "carry"
+   ]
+  },
+  "liftByBadge": {
+   "clip": "ual/Idle_Loop",
+   "loop": true,
+   "lifts": true,
+   "badge": true,
+   "gap": 1.1,
+   "sound": [
+    "cloth",
+    0.1
+   ],
+   "words": [
+    "picks",
+    "pulls",
+    "lifts"
+   ]
+  }
+ }
+}

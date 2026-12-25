@@ -1,0 +1,5 @@
+// node kit3d/motionsheet.mjs <room> <out folder> '<[[label, [[piece, motion, seconds, {options}], ...]], ...]>' [camera json] : a room's moving pieces, one picture per moment. LOOK at it after adding a motion.
+import fs from 'node:fs'; import path from 'node:path'; import { ROOT, browser, open } from './page.mjs';
+const [room, out, list, cam] = process.argv.slice(2), L = JSON.parse(fs.existsSync(list) ? fs.readFileSync(list, 'utf8') : list), b = await browser(); fs.mkdirSync(out, { recursive: true });
+try { const p = await open(b, path.join(ROOT, 'kit3d/motionsheet.html'), 'room=' + room + (cam ? '&cam=' + encodeURIComponent(cam) : '') + (process.env.HAZE === '0' ? '&haze=0' : ''), {}, [960, 540]);
+  for (let i = 0; i < L.length; i++) { await p.evaluate(([m, i]) => window.moment(m, i), [L[i][1], i]); const u = await p.evaluate(() => document.querySelector('body > canvas:last-of-type').toDataURL('image/png')); fs.writeFileSync(path.join(out, String(i).padStart(2, '0') + '.png'), Buffer.from(u.split(',')[1], 'base64')); } fs.writeFileSync(path.join(out, 'names.json'), JSON.stringify(L.map(x => x[0]))); } finally { await b.close(); }

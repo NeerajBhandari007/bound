@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+import * as THREE from 'http://local/three.module.min.js';
+const W = 1920, H = 1080;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+document.body.appendChild(r.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color('#2a1d3a');
+const grad = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 1; const g = c.getContext('2d');
+  ['#555', '#999', '#ddd', '#fff'].forEach((col, i) => { g.fillStyle = col; g.fillRect(i, 0, 1, 1); });
+  const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.NearestFilter; return t; })();
+const M = (color, extra = {}) => new THREE.MeshToonMaterial(Object.assign({ color, gradientMap: grad }, extra));
+const canvasTex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } t.anisotropy = 8; return t; };
+const outline = (mesh, w = 1.035) => { const o = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: '#1b1325', side: THREE.BackSide }));
+  if (typeof w === 'number') o.scale.setScalar(w); else o.scale.set(...w); mesh.add(o); return mesh; };
+const box = (w, h, d, mat, x, y, z, line = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true; if (line) outline(m, [(w + 0.05) / w, (h + 0.05) / h, (d + 0.05) / d]); S.add(m); return m; };
+
+// room 14 x 4.2 x 12
+const floorTex = canvasTex(256, 256, (g, w, h) => { const cs = ['#f6c9a8', '#8fd3c7']; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { g.fillStyle = cs[(i + j) % 2]; g.fillRect(i * 128, j * 128, 128, 128); }
+  g.strokeStyle = '#d99a86'; g.lineWidth = 4; g.strokeRect(0, 0, 256, 256); }, [9, 8]);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), M('#ffffff', { map: floorTex })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+const wallTex = canvasTex(256, 256, (g) => { g.fillStyle = '#ffe3a8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#ffd18a'; for (let x = 0; x < 256; x += 32) g.fillRect(x, 0, 14, 256); }, [10, 2]);
+const wallM = M('#ffffff', { map: wallTex });
+const back = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.2), wallM); back.position.set(0, 2.1, -6); back.receiveShadow = true; S.add(back);
+const left = new THREE.Mesh(new THREE.PlaneGeometry(12, 4.2), wallM); left.rotation.y = Math.PI / 2; left.position.set(-7, 2.1, 0); left.receiveShadow = true; S.add(left);
+const right = new THREE.Mesh(new THREE.PlaneGeometry(12, 4.2), wallM); right.rotation.y = -Math.PI / 2; right.position.set(7, 2.1, 0); right.receiveShadow = true; S.add(right);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), M('#fff4dc')); ceil.rotation.x = Math.PI / 2; ceil.position.y = 4.2; S.add(ceil);
+// wainscot
+box(14, 1.0, 0.06, M('#2fb3a3'), 0, 0.5, -5.97, false); box(0.06, 1.0, 12, M('#2fb3a3'), -6.97, 0.5, 0, false); box(0.06, 1.0, 12, M('#2fb3a3'), 6.97, 0.5, 0, false);
+box(14, 0.08, 0.1, M('#1f7f75'), 0, 1.02, -5.95, false); box(0.1, 0.08, 12, M('#1f7f75'), -6.95, 1.02, 0, false);
+// chalkboard
+const boardTex = canvasTex(1024, 400, (g, w, h) => { g.fillStyle = '#245c3e'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4f4f4'; g.font = 'bold 64px Comic Sans MS, sans-serif';
+  g.fillText('HEAT TRANSFER', 120, 120); g.font = '44px Comic Sans MS'; g.fillText('Q = m c ΔT', 160, 220); g.strokeStyle = '#ffe066'; g.lineWidth = 6; g.beginPath(); g.arc(760, 250, 70, 0, 6.3); g.stroke();
+  g.fillStyle = '#ff8fa3'; g.fillText('☀ → 🌍', 640, 340); });
+box(5.2, 2.0, 0.08, M('#ffffff', { map: boardTex }), -2.2, 2.3, -5.92); box(5.4, 0.1, 0.25, M('#a0643a'), -2.2, 1.25, -5.85);
+// window
+const skyTex = canvasTex(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5ec8ff'); gr.addColorStop(1, '#c9f1ff'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#fff'; [[90, 70], [300, 50], [420, 110]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 28, 0, 7); g.arc(x + 30, y - 10, 34, 0, 7); g.arc(x + 62, y, 26, 0, 7); g.fill(); });
+  g.fillStyle = '#5bbf5b'; g.fillRect(0, 200, w, 56); g.fillStyle = '#2e8b57'; for (let x = 20; x < w; x += 70) { g.beginPath(); g.arc(x, 200, 30, 0, 7); g.fill(); } });
+box(3.0, 1.7, 0.05, new THREE.MeshBasicMaterial({ map: skyTex }), 3.6, 2.5, -5.96, false);
+const fr = M('#ffffff'); box(3.2, 0.1, 0.12, fr, 3.6, 3.4, -5.9); box(3.2, 0.1, 0.12, fr, 3.6, 1.6, -5.9); box(0.1, 1.9, 0.12, fr, 2.0, 2.5, -5.9); box(0.1, 1.9, 0.12, fr, 5.2, 2.5, -5.9); box(0.06, 1.8, 0.1, fr, 3.6, 2.5, -5.9); box(3.1, 0.06, 0.1, fr, 3.6, 2.5, -5.9);
+// clock + posters on back/left wall
+const clockTex = canvasTex(256, 256, (g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.lineWidth = 14; g.strokeStyle = '#e63946'; g.stroke(); g.strokeStyle = '#222'; g.lineWidth = 10;
+  g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 50); g.moveTo(128, 128); g.lineTo(180, 150); g.stroke(); });
+const clock = new THREE.Mesh(new THREE.CircleGeometry(0.4, 40), new THREE.MeshBasicMaterial({ map: clockTex })); clock.position.set(1.0, 3.5, -5.95); S.add(clock);
+const poster = (x, y, z, ry, c1, c2, label) => { const t = canvasTex(256, 340, (g, w, h) => { g.fillStyle = c1; g.fillRect(0, 0, w, h); g.fillStyle = c2; g.beginPath(); g.arc(128, 140, 80, 0, 7); g.fill();
+  g.fillStyle = '#fff'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.fillText(label, 128, 300); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.33), new THREE.MeshBasicMaterial({ map: t })); m.position.set(x, y, z); m.rotation.y = ry; S.add(m); };
+poster(1.0, 2.2, -5.95, 0, '#7b2cbf', '#ffd60a', 'SPACE'); poster(-6.95, 2.4, -3.5, Math.PI / 2, '#ef476f', '#06d6a0', 'ATOMS'); poster(-6.95, 2.4, -1.6, Math.PI / 2, '#118ab2', '#ffd166', 'READ!');
+// bookshelf on left wall
+box(0.5, 2.2, 2.4, M('#9c5b2e'), -6.7, 1.1, 1.5);
+const bookCols = ['#e63946', '#ffb703', '#219ebc', '#8ac926', '#9b5de5', '#f15bb5', '#fb8500'];
+for (let sh = 0; sh < 4; sh++) { box(0.55, 0.06, 2.4, M('#7a4420'), -6.65, 0.25 + sh * 0.52, 1.5, false);
+  for (let b = 0; b < 9; b++) { const hgt = 0.3 + ((b * 7 + sh * 3) % 5) * 0.03; box(0.35, hgt, 0.18, M(bookCols[(b + sh * 2) % 7]), -6.6, 0.28 + sh * 0.52 + hgt / 2, 0.45 + b * 0.24, false); } }
+// plants
+const plant = (x, z) => { box(0.5, 0.5, 0.5, M('#e76f51'), x, 0.25, z); for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), M(i % 2 ? '#52b788' : '#2d6a4f')); l.position.set(x + Math.sin(i * 1.3) * 0.25, 0.75 + (i % 3) * 0.2, z + Math.cos(i * 1.3) * 0.25); l.castShadow = true; outline(l, 1.06); S.add(l); } };
+plant(6.3, -5.3); plant(-6.3, -5.3);
+// teacher desk
+box(2.2, 0.1, 1.0, M('#c77d3a'), -3.5, 0.95, -4.4); box(2.1, 0.85, 0.9, M('#a0612b'), -3.5, 0.47, -4.4);
+box(0.3, 0.35, 0.3, M('#ff006e'), -3.0, 1.18, -4.4); // apple-ish mug
+// student desks + chairs
+const deskTop = M('#3d4a5c'), deskLeg = M('#55657a'), chairCols = ['#ffb703', '#2ec4b6', '#ff6b6b', '#8ecae6'];
+for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
+  const x = -4.2 + col * 2.6, z = -2.4 + row * 2.0;
+  box(1.5, 0.08, 0.8, deskTop, x, 0.8, z); box(0.08, 0.78, 0.08, deskLeg, x - 0.65, 0.4, z - 0.3, false); box(0.08, 0.78, 0.08, deskLeg, x + 0.65, 0.4, z - 0.3, false);
+  box(0.08, 0.78, 0.08, deskLeg, x - 0.65, 0.4, z + 0.3, false); box(0.08, 0.78, 0.08, deskLeg, x + 0.65, 0.4, z + 0.3, false);
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), M('#ffffff')); paper.rotation.x = -Math.PI / 2; paper.rotation.z = (row * col) % 3 * 0.2; paper.position.set(x + 0.2, 0.85, z); S.add(paper);
+  const cc = M(chairCols[(row + col) % 4]); box(0.6, 0.07, 0.55, cc, x, 0.5, z + 0.75); box(0.6, 0.6, 0.07, cc, x, 0.82, z + 1.02);
+}
+// ceiling lights
+for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.08, 0.4), new THREE.MeshBasicMaterial({ color: '#fffbe6' })); l.position.set(-4 + i * 4, 4.15, -3 + j * 4); S.add(l); }
+// lights: warm key from window, cool fill
+S.add(new THREE.HemisphereLight('#fff1d6', '#7a5cff', 1.3));
+const sun = new THREE.DirectionalLight('#ffd9a0', 2.6); sun.position.set(6, 9, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); sun.shadow.bias = -0.0008; S.add(sun);
+const p1 = new THREE.PointLight('#ff9ec4', 6, 9); p1.position.set(-5, 3, 3); S.add(p1);
+const cams = { low: [[-4.5, 1.3, 5.5], [1.5, 1.6, -5], 58], wide: [[5.8, 3.0, 5.5], [-1.5, 1.4, -3.5], 55], board: [[1.5, 1.7, 0.5], [-2.2, 2.0, -5.9], 45] };
+window.shoot = (name) => { const [p, t, fov] = cams[name]; const c = new THREE.PerspectiveCamera(fov, W / H, 0.1, 100); c.position.set(...p); c.lookAt(...t); const t0 = performance.now(); r.render(S, c); return performance.now() - t0; };
+window.info = () => { const gl = r.getContext(); const d = gl.getExtension('WEBGL_debug_renderer_info'); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'n/a'; };
+window.READY = true;
+</script></body></html>
